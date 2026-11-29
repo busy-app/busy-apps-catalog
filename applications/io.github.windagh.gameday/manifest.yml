@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 9b6e565bb4ada347226e7dc194ec2c685624353d
+    commit_sha: 4270fb74950d41e480470afb1e956433e904e986
     subdir: gameday
 
 category: info-feeds
@@ -12,7 +12,7 @@ short_description: NFL game day as a live score strip with the field, timeouts, 
 description: "@CATALOG.md"
 
 changelog: |
-  First release: live NFL score strips with the field, the ball and the line to gain, timeouts, red zone, halftime and kick-off countdowns; broadcast-style signs for touchdowns, field goals, turnovers and sacks with the player's number and name; a short player card for every gain of 20 yards or more; each play in a word over the clock (Pass +12, Run -2, Sack -8, Punt 42, Flag -15, the yards green for a first down); the chains as two yellow poles, the ball as one orange dot, and lights on the field from a white dot where the drive began; a carousel of the week's finished and coming games; a champions' banner and an offseason countdown after the season; the kick-off's flight and return, team and officials' timeouts, a countdown line before the game, and team marks or tall letters with OK.
+  First release: live NFL score strips with the field, the ball and the line to gain, timeouts, red zone, halftime and kick-off countdowns; broadcast-style signs for touchdowns, field goals, turnovers and sacks with the player's number and name; a short player card for every gain of 20 yards or more; each play in a word over the clock (Pass +12, Run -2, Sack -8, Punt 42, Flag -15, the yards green for a first down); the chains as two yellow poles, the ball as one orange dot, and lights on the field from a white dot where the drive began; a carousel of the week's finished and coming games; a champions' banner and an offseason countdown after the season; the kick-off's flight and return, team and officials' timeouts, a countdown line before the game, and team marks or tall letters with OK. A quicker start: finished games are kept on the bar and shown at once; the first round asks for the games being played first.
 
 screenshots:
   - screenshots/1.png
