@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 4d19b2519b4ab940b14d4683c206b52134ee3709
+    commit_sha: 86bf08e51b0b2c53630a6aefd1e0109f4e1e3439
     subdir: gameday
 
 category: info-feeds
