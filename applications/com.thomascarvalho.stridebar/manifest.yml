@@ -38,6 +38,10 @@ description: |
 
   The stats are refreshed every 10 minutes and as soon as Strava announces a new activity. Running, cycling or both, optional weekly and yearly goals and auto rotate are in the settings. Stride Bar is not made by or affiliated with Strava.
 
+  ## Privacy
+
+  Connecting Strava goes through Stride Bar's own server, [stridebar.app](https://stridebar.app): it keeps your Strava access encrypted and sends the bar a summary of your stats, nothing else. Unlinking the bar deletes it all. Read the [privacy policy](https://stridebar.app/privacy).
+
 changelog: |
   First release in the Apps Catalog: the week, 12 weeks, month, year, streak and last activity from your Strava activities, each screen in its own colour, paired from a phone in thirty seconds.
 
