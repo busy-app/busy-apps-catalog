@@ -1,0 +1,14 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/torm89/busybar-alerter.git
+    commit_sha: 34ec860d33264333ba12b77dab6b51a5b0dc8d55  # 1.0.0
+category: productivity
+short_description: A train driver's vigilance alarm for your desk. Press START to show you are still focused.
+description: "@README.md"
+changelog: "First release: a countdown to the next check, an alarm that escalates in four steps until you press START, and a time after which it falls silent."
+screenshots:
+  - catalog/front-1.png
+  - catalog/front-2.png
+  - catalog/front-3.png
+  - catalog/front-4.png
