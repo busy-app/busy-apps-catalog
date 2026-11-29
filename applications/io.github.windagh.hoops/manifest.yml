@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 8c28282909e1218a7d629859e8fd144540d03e8e  # v1.0.1
+    commit_sha: 4270fb74950d41e480470afb1e956433e904e986  # v1.0.1
     subdir: hoops
 
 category: info-feeds
@@ -12,7 +12,7 @@ short_description: NBA game night as a live score strip with timeouts, runs, fou
 description: "@CATALOG.md"
 
 changelog: |
-  Fix: with the teams shown as their three letters alone (OK), the tall letters stand one row higher - two dark rows above them and two between them and the line along the bottom, in every state of a game. They sat one row too low, almost on the countdown line before a game. New: the game clock now ticks between updates, a second a second, down to the value last received, and the game on screen is checked every 2 seconds instead of 8. The line along the bottom takes the colour of the team that has the ball, with a light running the way it attacks; who has it is read from the plays and the score, also when several plays come in at once; while the clock is stopped the line stands still in both colours. Each new play shows for three seconds as one word over the clock (Miss, Reb, Steal, Block, Foul, +2 ...), and every basket of two gets the shooter's card with his number and name. The team fouls are shown only while the clock is stopped. The app opens with a short author's mark. Fix: on a night with many games the app now starts on your team's game, not on the first game that answers; a request that gets no answer no longer stops the display.
+  Fix: with the teams shown as their three letters alone (OK), the tall letters stand one row higher - two dark rows above them and two between them and the line along the bottom, in every state of a game. They sat one row too low, almost on the countdown line before a game. New: the game clock now ticks between updates, a second a second, down to the value last received, and the game on screen is checked every 2 seconds instead of 8. The line along the bottom takes the colour of the team that has the ball, with a light running the way it attacks; who has it is read from the plays and the score, also when several plays come in at once; while the clock is stopped the line stands still in both colours. Each new play shows for three seconds as one word over the clock (Miss, Reb, Steal, Block, Foul, +2 ...), and every basket of two gets the shooter's card with his number and name. The team fouls are shown only while the clock is stopped. The app opens with a short author's mark. Fix: on a night with many games the app now starts on your team's game, not on the first game that answers; a request that gets no answer no longer stops the display. A quicker start: finished games are kept on the bar and shown at once; the first round asks for the games being played first.
 
 screenshots:
   - screenshots/1.png
