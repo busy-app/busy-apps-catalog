@@ -10,9 +10,9 @@ description: |
 
   ## Features
 
-  - **Two stops:** Set two stops in the app settings (default `Steintor` and `Doberaner Platz`, just type the name, no city needed; the search is limited to Rostock and its surroundings). Leave the second one empty for a single stop.
+  - **Two stops:** Set two stops in the app settings (default "Steintor" and "Doberaner Platz", just type the name, no city needed; the search is limited to Rostock and its surroundings). Leave the second one empty for a single stop.
   - **Colour-coded lines:** Tram (blue), bus (purple), S-Bahn and rail (green), ferry (teal).
-  - **Live times:** Scrolling destination, a `NOW` / minutes countdown, and the delay (`+2m`) or the departure time.
+  - **Live times:** Scrolling destination, a "NOW" / minutes countdown, and the delay ("+2m") or the departure time.
   - **Back display:** Shows the stop name and the next four departures at a glance.
 
   ## Controls
