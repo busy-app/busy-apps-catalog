@@ -1,0 +1,16 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/dmitry-buykin/busybar-apps.git
+    commit_sha: abb0cf9058345e565a3025514c5fb94221788afb
+    subdir: kettlebell
+category: utilities
+short_description: Turn the minutes left on a desk break into a guided workout with one kettlebell.
+description: '@catalog.md'
+changelog: First release with 20 one-bell programs fitted to a break of 5 to 20 minutes, animated movement figures,
+  pause, skip and program switching, and exact time, repetitions and form cues on the back.
+screenshots:
+- screenshots/movement-front.png
+- screenshots/program-front.png
+back_screenshots:
+- screenshots/movement-back.png
