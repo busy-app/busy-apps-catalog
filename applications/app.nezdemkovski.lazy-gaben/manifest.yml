@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/nezdemkovski/busy-bar-playdamnit.git
-    commit_sha: 381b62c40a98b59f169b1095269b7b7e5119bea1
+    commit_sha: 9876ad7ccf33e37552c43f4b4a409e461b9706ad
 category: social
 short_description: Your Steam status, online friends, and wishlist deals at a glance.
 description: |-
