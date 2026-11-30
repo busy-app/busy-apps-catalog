@@ -1,0 +1,16 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/dmitry-buykin/busybar-apps.git
+    commit_sha: abb0cf9058345e565a3025514c5fb94221788afb
+    subdir: bellodoro
+category: productivity
+short_description: Make the workday more active with a focus timer and guided kettlebell breaks.
+description: '@catalog.md'
+changelog: First release with a focus timer that follows the BUSY timer theme, 20 guided one-kettlebell break programs,
+  automatic or manual looping, an optional long break and an offer to resume an interrupted focus.
+screenshots:
+- screenshots/focus-front.png
+- screenshots/invite-front.png
+back_screenshots:
+- screenshots/invite-back.png
