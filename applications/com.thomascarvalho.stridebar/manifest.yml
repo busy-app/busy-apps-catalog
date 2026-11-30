@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/thomascarvalho/busy-stride-bar.git
-    commit_sha: 1795f6fb271a6ab4294c07f41926257f06065537  # 0.2.3
+    commit_sha: b16d1615c73848008d625e95fa15823afc5d77bc  # 0.2.4
 
 category: info-feeds
 
