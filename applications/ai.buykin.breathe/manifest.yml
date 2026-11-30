@@ -1,0 +1,16 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/dmitry-buykin/busybar-apps.git
+    commit_sha: abb0cf9058345e565a3025514c5fb94221788afb
+    subdir: breathe
+category: productivity
+short_description: Take a quiet minute with a visual breathing pacer, from box breathing to guided rounds.
+description: '@catalog.md'
+changelog: First release with 20 breathing programs from box breathing to guided rounds, breath sounds, tone cues or
+  silent pacing, light cues for phase changes and a setting that hides the fast programs.
+screenshots:
+- screenshots/pacing-front.png
+- screenshots/program-front.png
+back_screenshots:
+- screenshots/pacing-back.png
