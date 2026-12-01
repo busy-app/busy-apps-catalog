@@ -19,6 +19,7 @@ description: |
   - **Alarm:** three wrong numbers trip the alarm and the level starts over.
   - **Best times:** cracked levels show an open safe and your best time.
   - **Sound test:** turn left past level 1 to hear every sound before you play.
+  - **LED:** The status LED lights up green when a number locks in and when the safe opens. It lights red on a miss and when the wheels reset, and red several times for about 4 seconds when the alarm goes off. In levels 1 and 2 it lights amber on warm clicks near the gate.
   - **Back display:** found numbers, time, misses and the direction to turn.
 
   ## Controls
