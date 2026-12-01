@@ -1,0 +1,19 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/theendlessgamer3-boop/flybar.git
+    commit_sha: 08ae7734b23400e5c6fc28701dd2f0c8535bf06e
+category: info-feeds
+short_description: "The plane flying over you right now: airline, route, aircraft and where to look."
+description: "FlyBar shows the plane flying over your home right now, like a flight board for your own sky. The front display shows the airline in its colors, the route, how far along the trip it is, the aircraft, its altitude and which way to look. A plane about to pass over gets a countdown; low planes near an airport say they are landing or just departed. The back display has a live radar of every plane nearby, next to the full details of the one overhead. Rare planes like the A380 and 747, military flights and emergencies get a colored tag, a blink of the light and an optional cabin-style chime. When the sky is quiet, it shows today's highlights. It finds your area automatically, or you can enter a postal code. Settings cover chime volume, no-chime hours at night, quiet hours, which planes to show, the overhead radius and metric units. Free flight data from adsb.fi and adsbdb, no account needed; your exact location never leaves the bar. What is sent where: https://github.com/theendlessgamer3-boop/flybar#privacy"
+changelog: First release.
+screenshots:
+  - screenshots/front-11.png
+  - screenshots/front-5.png
+  - screenshots/front-4.png
+  - screenshots/front-7.png
+  - screenshots/front-10.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
