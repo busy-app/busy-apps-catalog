@@ -28,6 +28,8 @@ description: |-
 
   Set a reminder interval and work hours. Reminders stay quiet outside those hours and wait while the BUSY timer is actively running. The app works offline; it uses the bar's local clock and stores break totals on the bar.
 
+  The LED glows green when a break is due, repeating every 30 seconds until you start a routine, snooze, or leave Desk Stretch. **Glow when a break is due** in settings disables this reminder glow. Finishing a routine always triggers one amber LED glow, even when that setting is off.
+
   Move gently and stop if anything hurts. Desk Stretch is not medical advice.
 changelog: "First release: four routines, nine animated moves, a 20-20-20 eye break, work-hour reminders, BUSY timer awareness, and daily break tracking."
 screenshots:
