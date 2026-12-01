@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/dmitry-buykin/busybar-apps.git
-    commit_sha: abb0cf9058345e565a3025514c5fb94221788afb
+    commit_sha: d500dd39a59eb67e2a766940e9ffbed35b38ce20
     subdir: kettlebell
 category: utilities
 short_description: Turn the minutes left on a desk break into a guided workout with one kettlebell.
