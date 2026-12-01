@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/dmitry-buykin/busybar-apps.git
-    commit_sha: abb0cf9058345e565a3025514c5fb94221788afb
+    commit_sha: d500dd39a59eb67e2a766940e9ffbed35b38ce20
     subdir: breathe
 category: productivity
 short_description: Take a quiet minute with a visual breathing pacer, from box breathing to guided rounds.
