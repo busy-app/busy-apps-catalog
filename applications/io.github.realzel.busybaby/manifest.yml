@@ -1,0 +1,21 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/RealZel/BusyBaby.git
+    commit_sha: 7810b1e21f8ef795fd95fbe6094a7c53cc48ff45
+category: clocks
+short_description: A one-button sleep and awake timer with local history for BUSY Bar.
+description: |
+  BusyBaby tracks how long your child has been awake or asleep. Press Start to begin tracking awake time, and press it again at each change of state. The front display shows the current state and elapsed time. The rear display shows when it started.
+
+  Turn the wheel to browse the last 100 events by local date and time. Each event also shows the length of the previous interval when available. Press OK to return to the timer.
+
+  The timer resumes from its saved start time when the app is reopened. History stays on BUSY Bar.
+changelog: |
+  Initial release with one-button switching, sleep and awake timers, and a local history of up to 100 events.
+screenshots:
+  - screenshots/asleep.png
+  - screenshots/awake.png
+back_screenshots:
+  - screenshots/timer.png
+  - screenshots/history.png
