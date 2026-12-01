@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/dmitry-buykin/busybar-apps.git
-    commit_sha: abb0cf9058345e565a3025514c5fb94221788afb
+    commit_sha: d500dd39a59eb67e2a766940e9ffbed35b38ce20
     subdir: iron
 category: utilities
 short_description: Keep your head in the workout with a gym clock for sets, rests and intervals that you can read from
