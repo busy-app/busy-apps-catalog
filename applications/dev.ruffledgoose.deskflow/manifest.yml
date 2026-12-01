@@ -15,7 +15,10 @@ description: |
   - **Works with any desk:** Manual mode is the default. At 00:00, DeskFlow prompts **UP** or **DOWN** until you adjust your desk and confirm with **OK** (or turn the wheel to snooze).
   - **Home screen setup:** View and adjust Sit and Stand durations with the wheel and pick your starting position.
   - **BUSY-style progress badge:** The **SIT** (blue) and **STAND** (orange) badge fills as time elapses, with a glowing border and optional animated or calm mode.
-  - **Visual pre-warning and LED:** Configurable countdown warning (default 30 s) turns the right side into a textured hazard sign (yellow, then red in the final 5 s) with matching status LED and priority 100.
+  - **Visual pre-warning and LED:** Configurable countdown warning (default 30 s) turns the right side into a textured hazard sign (yellow, then red in the final 5 s) with matching status LED (see **LED** and **Screen priority** below).
+  - **LED:** The status LED is lit yellow during the pre-warning and red in its final 5 s. It is also red the whole time the desk is moving, and in manual mode it pulses red every 2 seconds at 00:00 until you confirm with **OK**. At all other times the app does not touch the LED.
+  - **Screen priority:** Normally DeskFlow draws with priority 50 and only shows its screen while no BUSY session is active. During the pre-warning, while the desk is moving and while it waits for **OK** at 00:00 it draws with priority 100. An active BUSY session draws with priority 90, so in these cases DeskFlow covers the BUSY screen, in manual mode until you press **OK**.
+  - **Network:** Only if **Move Desk (ESPHome)** is enabled, the app talks to the ESPHome address you set, in your own network. Nothing else leaves the bar.
   - **Meeting lock:** Hold **START** to lock the current phase with a padlock icon so the desk stays put at 00:00 until you unlock it.
   - **Back display summary:** Shows today's standing and sitting totals, desk height or mode, and current state.
 
