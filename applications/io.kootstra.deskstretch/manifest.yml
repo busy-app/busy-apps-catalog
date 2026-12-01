@@ -1,0 +1,46 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/nkootstra/busybar-desk-stretch.git
+    commit_sha: 0f4944e558a11fc28fbd18cb383f23b1819c98ed
+category: productivity
+short_description: Equipment-free desk mobility and eye breaks, with workday-aware reminders.
+description: |-
+  # Desk Stretch
+
+  Short, guided, equipment-free mobility breaks for people who sit at a desk. Press **Start** any time to begin one.
+
+  A pixel person demonstrates gentle movements for your neck, shoulders, wrists and back. Each move has a countdown and a plain-language instruction on the back display. The 20-20-20 eye break gives you a moment to look far away.
+
+  ## Controls
+
+  - **Start:** begin a routine now; pause or resume while it is running.
+  - **Wheel:** choose a routine while idle, or skip forward and back through moves.
+  - **OK:** snooze a due reminder for 10 minutes, or advance to the next move.
+  - **Back:** stop a routine without counting it, or leave the app.
+
+  ## Routines
+
+  - **Quick:** neck tilt, shoulder shrug, reach up and an eye break.
+  - **Wrists & hands:** wrist circles, chest opener, shoulder shrug and an eye break.
+  - **Full reset:** all nine moves.
+  - **Eyes only:** a 20-second far-away focus break.
+
+  Set a reminder interval and work hours. Reminders stay quiet outside those hours and wait while the BUSY timer is actively running. The app works offline; it uses the bar's local clock and stores break totals on the bar.
+
+  Move gently and stop if anything hurts. Desk Stretch is not medical advice.
+changelog: "First release: four routines, nine animated moves, a 20-20-20 eye break, work-hour reminders, BUSY timer awareness, and daily break tracking."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
+  - screenshots/back-5.png
+  - screenshots/back-6.png
