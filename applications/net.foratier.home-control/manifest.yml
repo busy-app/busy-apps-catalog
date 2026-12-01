@@ -21,6 +21,8 @@ description: |
 
   Whatever acts on the whole house asks first, with Yes and No on pills: one press never moves the whole house.
 
+  **Shutters means every Home Assistant cover**: shutters and blinds, but also garage doors, gates and doors. In a room or on the device itself, one press of Start opens or closes them from the bar, with no question asked. To keep a garage door or a gate off the bar, hide it in Home Assistant.
+
   ## Alerts and notifications
 
   A triggered alarm, smoke, a water leak, a garage left open or a low battery takes the screen, the most serious first; urgent ones stay until a press. A doorbell and the automations you choose show a short notification.
