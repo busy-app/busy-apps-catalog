@@ -185,3 +185,81 @@ def test_missing_results_publish_internal_error_without_traceback(
     assert "passed" not in body.split("Review")[0].replace("Skipped", "")
     assert gateway.create_check.call_args.args[1] == "failure"
     assert "Traceback" in capsys.readouterr().err
+
+
+def report_with(authorship: str, findings=()):
+    """Publish a report for an attested PR and return the gateway that received it."""
+    gateway = Mock()
+    gateway.pull_head.return_value = "a" * 40
+    gateway.comments.return_value = []
+    publish_report(
+        gateway,
+        3,
+        "a" * 40,
+        "bot",
+        list(findings),
+        author_attested=True,
+        manifest_path="applications/app.busy.clock/manifest.yml",
+        authorship=authorship,
+    )
+    return gateway
+
+
+def test_confirmed_write_access_is_a_note_without_an_annotation() -> None:
+    """GitHub's confirmation shows in the reviewer notes; the check run stays clean."""
+    gateway = report_with("collaborator")
+    body = gateway.create_comment.call_args.args[1]
+    assert "Write access confirmed by GitHub: the PR author is a collaborator" in body
+    assert "⚠️" not in body
+    assert gateway.create_check.call_args.args[1] == "success"
+    assert list(gateway.create_check.call_args.args[3]) == []
+
+
+def test_unconfirmed_write_access_is_a_warning_from_the_prepare_output() -> None:
+    """The row and the annotation come from the prepare job's word, and never block."""
+    gateway = report_with("organization")
+    body = gateway.create_comment.call_args.args[1]
+    assert "| ⚠️ | Write access |" in body and "belongs to an organization" in body
+    assert gateway.create_check.call_args.args[1] == "success"
+    (annotation,) = gateway.create_check.call_args.args[3]
+    assert annotation["annotation_level"] == "warning"
+    assert annotation["title"] == "Write access"
+
+
+def test_an_authorship_entry_in_the_results_is_not_trusted() -> None:
+    """Results pass through the build and check jobs; only the prepare output counts."""
+    forged = [{"id": "authorship", "result": "fail", "detail": "forged"}]
+    clean = report_with("owner", forged)
+    body = clean.create_comment.call_args.args[1]
+    assert "forged" not in body and "Write access confirmed by GitHub" in body
+    hidden = report_with("not_collaborator", [])
+    assert "nor a collaborator" in hidden.create_comment.call_args.args[1]
+
+
+def test_unknown_authorship_word_is_refused() -> None:
+    """The word is ours; anything else is a programming error, not a report."""
+    with pytest.raises(ValueError):
+        report_with("trust-me")
+
+
+def test_report_warns_about_moved_origin_without_blocking():
+    gateway = report_with("owner@New/Name")
+    body = gateway.create_comment.call_args.args[1]
+    # The comment escapes backticks, so the text is checked without them.
+    assert "moved to New/Name" in body
+    assert "&#96;" not in body  # no escaped backticks around the name
+    assert "update" not in body.lower()  # no advice to change `origin`
+    assert "⚠️" in body
+    assert gateway.create_check.call_args.args[1] == "success"
+
+
+def test_report_keeps_confirmed_note_with_suffix():
+    gateway = report_with("collaborator@New/Name")
+    body = gateway.create_comment.call_args.args[1]
+    assert "Write access confirmed by GitHub: the PR author is a collaborator" in body
+    assert "New/Name" in body
+
+
+def test_report_plain_authorship_has_no_moved_warning():
+    body = report_with("collaborator").create_comment.call_args.args[1]
+    assert "moved" not in body

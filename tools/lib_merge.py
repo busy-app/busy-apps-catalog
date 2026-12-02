@@ -1,6 +1,13 @@
-"""Select the approved pull request and trusted artifacts for a merge."""
+"""Select the merged pull request and its current approval; name the build artifact."""
 
 from collections.abc import Collection, Mapping, Sequence
+
+NO_APPROVAL = "No current approval from another human reviewer"
+CHANGES_REQUESTED = "A reviewer requested changes; resolve and obtain a new approval"
+
+
+class ApprovalError(ValueError):
+    """The merged PR has no usable approval; `str(error)` is `NO_APPROVAL` or `CHANGES_REQUESTED`."""
 
 
 def select_merged_pr(
@@ -52,13 +59,11 @@ def select_approver(
         if previous is None or timestamp > previous["submitted_at"]:
             latest[login.lower()] = review
     if any(review.get("state") == "CHANGES_REQUESTED" for review in latest.values()):
-        raise ValueError(
-            "A reviewer requested changes; resolve and obtain a new approval"
-        )
+        raise ApprovalError(CHANGES_REQUESTED)
     for review in latest.values():
         if review.get("state") == "APPROVED" and review.get("commit_id") == head_sha:
             return review["user"]["login"]
-    raise ValueError("No current approval from another human reviewer")
+    raise ApprovalError(NO_APPROVAL)
 
 
 def build_artifact_name(names: Collection[object], head_sha: str) -> str | None:
@@ -71,44 +76,3 @@ def build_artifact_name(names: Collection[object], head_sha: str) -> str | None:
         if name in names:
             return name
     return None
-
-
-def select_artifact_run(runs: Sequence[Mapping[str, object]], head_sha: str) -> int:
-    """
-    Select the newest successful pipeline run containing both expected artifacts.
-
-    The caller must supply artifact lists read from the matching trusted workflow runs.
-    """
-    candidates = []
-    for run in runs:
-        artifacts = run.get("artifacts")
-        if (
-            run.get("event") not in {"workflow_run", "workflow_dispatch"}
-            or (
-                run.get("event") == "workflow_dispatch"
-                and run.get("head_branch") != "main"
-            )
-            or run.get("conclusion") != "success"
-            or type(run.get("id")) is not int
-            or not isinstance(artifacts, list)
-        ):
-            continue
-        names = {
-            item.get("name")
-            for item in artifacts
-            if isinstance(item, dict) and item.get("expired") is False
-        }
-        if build_artifact_name(names, head_sha) is not None and (
-            f"results-{head_sha}" in names
-        ):
-            number = run.get("run_number")
-            attempt = run.get("run_attempt")
-            if type(number) is not int or type(attempt) is not int:
-                raise ValueError("Missing pipeline run ordering")
-            candidates.append((number, attempt, run["id"]))
-    if not candidates:
-        raise ValueError("No successful run with approved artifacts")
-    candidates.sort(reverse=True)
-    if len(candidates) > 1 and candidates[0][:2] == candidates[1][:2]:
-        raise ValueError("Ambiguous pipeline run ordering")
-    return candidates[0][2]

@@ -2,9 +2,10 @@
 
 from unittest.mock import patch
 
+import httpx2
 import pytest
 
-from tools.lib_github import GitHubGateway
+from tools.lib_github import GitHubError, GitHubGateway, paged
 
 
 def test_comment_pagination_and_check() -> None:
@@ -109,3 +110,175 @@ def test_owner_login_keeps_github_capitalization() -> None:
         pytest.raises(ValueError),
     ):
         gateway.owner_login()
+
+
+
+def assignee_gateway(mock_http, status: int):
+    """A gateway whose assignee lookups answer with one status; returns it and the paths."""
+    import httpx2
+
+    paths: list[str] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        paths.append(request.url.path)
+        return httpx2.Response(status)
+
+    sleeps = mock_http(handler)
+    return GitHubGateway("owner/repository", "fake"), paths, sleeps
+
+
+@pytest.mark.parametrize(("status", "expected"), [(204, True), (404, False)])
+def test_can_be_assigned_reads_the_status_only(mock_http, status, expected) -> None:
+    """204 has no body, so the answer is read from the status, not parsed as JSON."""
+    gateway, paths, _ = assignee_gateway(mock_http, status)
+    assert gateway.can_be_assigned("Co-Author") is expected
+    assert paths == ["/repos/owner/repository/assignees/Co-Author"]
+
+
+@pytest.mark.parametrize("status", [200, 202, 403])
+def test_can_be_assigned_raises_on_other_answers(mock_http, status) -> None:
+    """Only 204 is yes and only 404 is no; any other answer is an error with its status."""
+    from tools.lib_github import GitHubError
+
+    gateway, paths, _ = assignee_gateway(mock_http, status)
+    with pytest.raises(GitHubError, match=f"HTTP {status}") as caught:
+        gateway.can_be_assigned("author")
+    assert caught.value.status == status
+    assert len(paths) == 1
+
+
+@pytest.mark.parametrize("login", ["", "-author", "a/b", "../x", "a" * 40])
+def test_can_be_assigned_rejects_impossible_logins(mock_http, login) -> None:
+    """A login that GitHub cannot have is no, without a request."""
+    gateway, paths, _ = assignee_gateway(mock_http, 204)
+    assert gateway.can_be_assigned(login) is False
+    assert paths == []
+
+
+def test_repository_returns_the_object() -> None:
+    """The repository answer is a JSON object; owner_login keeps its ValueError."""
+    gateway = GitHubGateway("owner/repository", "fake")
+    data = {"owner": {"id": 1, "login": "Owner", "type": "User"}, "fork": False}
+    with patch.object(gateway, "_request", return_value=data):
+        assert gateway.repository() == data
+        assert gateway.owner_login() == "Owner"
+    with patch.object(gateway, "_request", return_value=[]):
+        with pytest.raises(ValueError):
+            gateway.owner_login()
+
+
+@pytest.mark.parametrize(
+    "repository", ["../user", "./user", "owner/..", "owner/.", "../..", "owner/../x"]
+)
+def test_dot_segments_are_not_a_repository(repository) -> None:
+    """The HTTP client would resolve `..` into another API path, with the token."""
+    with pytest.raises(ValueError):
+        GitHubGateway(repository, "fake")
+
+
+def test_names_with_dots_are_still_repositories() -> None:
+    """Dots inside a name are allowed, as on GitHub."""
+    for repository in ("owner/.github", "owner/app.js", "owner/..x", "my.org/app"):
+        GitHubGateway(repository, "fake")
+
+
+# --- redirects of a renamed repository ---
+
+def gateway_with(mock_http, table):
+    seen = []
+
+    def handler(req: httpx2.Request) -> httpx2.Response:
+        seen.append((req.method, str(req.url), req.headers.get("authorization")))
+        return table[str(req.url)]
+
+    mock_http(handler)
+    return GitHubGateway("Old/Name", "tok"), seen
+
+
+NEW = {
+    "full_name": "New/Name",
+    "owner": {"login": "New", "id": 5, "type": "User"},
+    "fork": False,
+}
+
+
+def test_owner_login_follows_rename(mock_http):
+    """Regression PD-710 #2: 301 to /repositories/<id> is followed."""
+    gateway, seen = gateway_with(
+        mock_http,
+        {
+            "https://api.github.com/repos/Old/Name": httpx2.Response(
+                301, headers={"Location": "https://api.github.com/repositories/123"}
+            ),
+            "https://api.github.com/repositories/123": httpx2.Response(200, json=NEW),
+        },
+    )
+    assert gateway.owner_login() == "New"
+    assert len(seen) == 2 and seen[1][2] == "Bearer tok"
+
+
+def test_repository_follows_rename(mock_http):
+    gateway, _ = gateway_with(
+        mock_http,
+        {
+            "https://api.github.com/repos/Old/Name": httpx2.Response(
+                301, headers={"Location": "https://api.github.com/repositories/123"}
+            ),
+            "https://api.github.com/repositories/123": httpx2.Response(200, json=NEW),
+        },
+    )
+    assert gateway.repository()["full_name"] == "New/Name"
+
+
+def test_foreign_redirect_is_github_error(mock_http):
+    gateway, seen = gateway_with(
+        mock_http,
+        {
+            "https://api.github.com/repos/Old/Name": httpx2.Response(
+                301, headers={"Location": "https://evil.test/x"}
+            )
+        },
+    )
+    with pytest.raises(GitHubError) as error:
+        gateway.owner_login()
+    assert error.value.status == 301 and len(seen) == 1
+
+
+def test_can_be_assigned_after_redirect(mock_http):
+    gateway, _ = gateway_with(
+        mock_http,
+        {
+            "https://api.github.com/repos/Old/Name/assignees/bob": httpx2.Response(
+                301,
+                headers={
+                    "Location": "https://api.github.com/repositories/123/assignees/bob"
+                },
+            ),
+            "https://api.github.com/repositories/123/assignees/bob": httpx2.Response(
+                204
+            ),
+        },
+    )
+    assert gateway.can_be_assigned("bob") is True
+
+
+
+
+def test_paged_reads_every_page_and_keeps_the_collection_key() -> None:
+    """A full page asks for the next one; a short page ends the collection."""
+    pages = [
+        {"items": [{"id": i} for i in range(100)]},
+        {"items": [{"id": 100}]},
+    ]
+    gateway = GitHubGateway("owner/repository", "fake")
+    with patch.object(gateway, "_request", side_effect=pages) as request:
+        assert len(paged(gateway, "things?a=1", "items")) == 101
+    assert request.call_args_list[1].args[1] == "things?a=1&per_page=100&page=2"
+
+
+@pytest.mark.parametrize("answer", [{}, [1], {"items": "x"}])
+def test_paged_refuses_a_malformed_collection(answer) -> None:
+    gateway = GitHubGateway("owner/repository", "fake")
+    with patch.object(gateway, "_request", return_value=answer):
+        with pytest.raises(ValueError, match="Invalid GitHub collection"):
+            paged(gateway, "things", "items")

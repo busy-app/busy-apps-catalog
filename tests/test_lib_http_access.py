@@ -345,3 +345,15 @@ def test_http_error_text_has_no_secrets(token, mock_http) -> None:
     with pytest.raises(HttpError) as error:
         request("GET", f"{BACKEND}/x")
     assert_no_secrets(error.value)
+
+
+def test_access_redirect_is_refused_even_when_redirects_are_followed(token, mock_http) -> None:
+    """With `follow_to` set, a redirect to Access login is still `AccessRefused`."""
+    from tools.lib_http import AccessRefused
+
+    location = "https://team.cloudflareaccess.com/cdn-cgi/access/login/cloud.dev.busy.app?kid=1"
+    handler, seen = recorder([httpx2.Response(302, headers={"Location": location})])
+    mock_http(handler)
+    with pytest.raises(AccessRefused):
+        request("GET", f"{BACKEND}/x", follow_to=f"{BACKEND}/")
+    assert len(seen) == 1

@@ -155,3 +155,39 @@ def test_main_reports_a_failure_without_a_failure_file(monkeypatch, tmp_path) ->
     assert main() == 0
     body = gateway.create_comment.call_args.args[1]
     assert "**Publication not confirmed.**" in body
+
+
+def test_an_empty_discover_reason_still_gives_a_sentence(monkeypatch):
+    """A step after discovery can fail with no `failure` output."""
+    from tools import publish_report
+
+    posted = []
+    monkeypatch.setattr(
+        publish_report,
+        "post_failure",
+        lambda gateway, pr, body, *a: posted.append(body) or True,
+    )
+    monkeypatch.setattr(publish_report, "GitHubGateway", lambda *a: object())
+    monkeypatch.setenv("GITHUB_TOKEN", "t")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "x",
+            "--failed",
+            "discover",
+            "--reason",
+            "",
+            "--pr",
+            "7",
+            "--run-url",
+            "https://github.com/o/r/actions/runs/1",
+            "--merge-sha",
+            "a" * 40,
+        ],
+    )
+    assert publish_report.main() == 0
+    assert (
+        "could not be prepared" in posted[0] and "Publication not started" in posted[0]
+    )
+    assert "could not be prepared" in posted[0]

@@ -94,3 +94,18 @@ def test_scope_cli_emits_actionable_annotation(monkeypatch, capsys):
     assert "::error title=Changed files::" in output.err
     assert "tools/x.py" in output.err and "made by maintainers" in output.err
     assert output.out == ""
+
+
+def test_scope_runs_without_installed_dependencies() -> None:
+    """validate.yml runs the scope selection before installing tools/requirements.txt."""
+    import subprocess
+    import sys
+
+    result = subprocess.run(
+        [sys.executable, "-S", "-c", "import tools.validate_scope"],
+        cwd=Path(__file__).parents[1],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr

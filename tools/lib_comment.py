@@ -32,15 +32,18 @@ SKIP_REASONS = {
     "removal": "nothing is built when an app is removed",
 }
 UNCOUNTED = {
+    "authorship",
     "internal_error",
     "removal_not_owner",
     "removal_not_published",
     "bar_unavailable",
+    "origin_moved",
 }
 REVIEWER_NOTE = (
     "Verify that the PR author is the author of the app or has write access to "
     "its repository."
 )
+CONFIRMED_NOTE = "Write access confirmed by GitHub: {reason}."
 
 
 def trusted(value: str) -> str:
@@ -192,6 +195,7 @@ def render_comment(
     media: Mapping[str, object] | None = None,
     removal: Mapping[str, object] | None = None,
     bar_media: Mapping[str, object] | None = None,
+    confirmed_access: str = "",
 ) -> str:
     """
     Render all checks into one concise PR comment.
@@ -211,7 +215,7 @@ def render_comment(
         *render_checks(findings, skipped, skip_reason=skip_reason,
                        stages=tuple(stage for stage in STAGES if stage != "device")),
     ]
-    notes = ([f"- {REVIEWER_NOTE}"] if author_attested else []) + (
+    notes = ([f"- {authorship_note(confirmed_access)}"] if author_attested else []) + (
         [f"- License: {license_name}"] if license_name else []
     )
     if notes:
@@ -232,6 +236,19 @@ def render_comment(
                 ["", "### Changes", "", f"[Compare with previous version]({safe_url})"]
             )
     return "\n".join(lines) + "\n"
+
+
+def authorship_note(confirmed_access: str) -> str:
+    """
+    The write access GitHub confirmed, or the reminder to check authorship by hand.
+
+    `confirmed_access` is our own reason text (`lib_authorship.REASONS`), empty when
+    nothing was confirmed. This module stays on the standard library: the scope job
+    imports it without installing dependencies.
+    """
+    if confirmed_access:
+        return CONFIRMED_NOTE.format(reason=confirmed_access)
+    return REVIEWER_NOTE
 
 
 def render_removal_checks(findings: Sequence[Mapping[str, str]]) -> list[str]:

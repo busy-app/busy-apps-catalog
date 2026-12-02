@@ -9,6 +9,7 @@ from tools.check_registry import (
     REGISTRY,
     STAGES,
     CheckError,
+    blocks,
     icon,
     outcome,
 )
@@ -74,3 +75,7 @@ def test_checks_are_unique_and_in_known_stages() -> None:
 
     assert len(REGISTRY) == len(CHECKS)
     assert {check.stage for check in CHECKS} <= set(STAGES)
+
+
+def test_origin_moved_is_an_optional_warning_check():
+    assert blocks("origin_moved", "fail") is False

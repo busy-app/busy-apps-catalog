@@ -331,3 +331,24 @@ def test_bar_has_both_time_limits_and_only_the_watchdog_may_cancel() -> None:
         if name != "bar-watchdog":
             assert "actions" not in job.get("permissions", {}), name
     assert "bar" in jobs["report"]["needs"] and "always()" in jobs["report"]["if"]
+
+
+def test_publish_reports_a_failed_discovery_once_the_pr_is_known() -> None:
+    """A discover failure is commented in the PR when pr_number was exported; cancelled is silent."""
+    path = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "publish.yml"
+    workflow = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
+    discover, report = workflow["jobs"]["discover"], workflow["jobs"]["report"]
+    assert {"pr_number", "merge_sha", "failure", "quiet"} <= set(discover["outputs"])
+    condition = " ".join(report["if"].split())
+    assert "always()" in condition
+    assert (
+        "needs.discover.result == 'failure' && needs.discover.outputs.pr_number != '' "
+        "&& needs.discover.outputs.quiet != 'true'" in condition
+    )
+    assert "cancelled" not in condition
+    assert "discover" in report["needs"]
+    step = next(
+        s for s in report["steps"] if s.get("name") == "Update publication confirmation"
+    )
+    assert "--failed discover" in step["run"] and '--reason "$REASON"' in step["run"]
+    assert "secrets." not in str(report)

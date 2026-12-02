@@ -39,6 +39,8 @@ Checks run on every commit in your pull request. If a check fails, you'll see th
 
 A moderator reviews your app, usually within 1–2 business days. They can approve it, request changes, or reject it.
 
+If GitHub doesn't show that you own the app's repository or are a collaborator on it, the `Write access` check shows a warning, and the moderator asks you to prove write access in the pull request.
+
 ### Step 6. Publication
 
 Once your pull request is merged, your app is published in the Apps Catalog. We publish the build from the exact commit approved by the moderator. If publication fails, the bot explains why in the pull request.

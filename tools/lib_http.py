@@ -1,4 +1,4 @@
-"""One HTTP client for the catalog tools: bounded responses, no redirects, retries."""
+"""One HTTP client for the catalog tools: bounded responses, retries, redirects only on request."""
 
 import atexit
 import os
@@ -6,7 +6,7 @@ import random
 import time
 from collections.abc import Callable, Collection, Iterable, Mapping
 from dataclasses import dataclass
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import httpx2
 
@@ -41,6 +41,8 @@ ACCESS_REFUSED = (
 )
 ACCESS_ID, ACCESS_SECRET = "CF_ACCESS_CLIENT_ID", "CF_ACCESS_CLIENT_SECRET"
 DEFAULT_PORTS = {"http": 80, "https": 443}
+REDIRECTS = frozenset({301, 302, 307, 308})
+MAX_REDIRECTS = 3
 
 
 class AccessConfigError(RuntimeError):
@@ -105,6 +107,19 @@ def access_headers(
         "CF-Access-Client-Id": client_id,
         "CF-Access-Client-Secret": client_secret,
     }
+
+
+def redirect_target(url: str, location: str | None, follow_to: str) -> str | None:
+    """
+    Where a redirect from `url` may go: an address on the origin of `follow_to`, else None.
+
+    The origin is compared as the HTTP client parses it, so a lookalike host, another
+    scheme or a port does not pass.
+    """
+    if not location:
+        return None
+    target = urljoin(url, location.strip())
+    return target if origin(target) == origin(follow_to) else None
 
 
 def access_refusal(response: httpx2.Response, sniffed: bytes) -> bool:
@@ -192,6 +207,7 @@ def request(
     accept: Collection[int] = (),
     error_body: int = 0,
     retry_network: bool = True,
+    follow_to: str | None = None,
 ) -> Reply:
     """
     Send one request and return a 2xx answer; anything else raises `HttpError`.
@@ -199,17 +215,22 @@ def request(
     `content` is bytes or a function giving the chunks again for every attempt (set
     `Content-Length` to avoid chunked encoding). `accept` adds success statuses (412 on
     a PUT); `error_body` keeps that many bytes of an error answer in `HttpError.body`.
-    Redirects are not followed. Only idempotent methods are retried by default; with
+    Redirects are not followed unless `follow_to` says so. Only idempotent methods are retried by default; with
     `retry_network=False` a lost connection is final (the request may have been applied).
+    With `follow_to` (an origin such as `https://api.github.com/`) a GET that gets 301, 302,
+    307 or 308 follows it, at most 3 times and only to that origin: the headers, a token
+    included, never go to another host; anything else is the `HttpError` of the redirect (`AccessRefused` for Cloudflare Access).
     """
     allowed = method in IDEMPOTENT if retry is None else retry
     delays = iter(RETRY_DELAYS if allowed else ())
     headers = access_headers(url, headers)
     backend = is_backend(url)
+    hops = 0
     while True:
         response = None
         body = b""
         refused = False
+        moved = None
         try:
             with client().stream(
                 method,
@@ -228,8 +249,15 @@ def request(
                 sniffed = read_limited(response, cap, truncate=True) if cap else b""
                 body = sniffed[:error_body]
                 refused = backend and access_refusal(response, sniffed)
+                if follow_to and method == "GET" and status in REDIRECTS and not refused:
+                    moved = redirect_target(url, response.headers.get("location"), follow_to)
+                    if moved is None or hops >= MAX_REDIRECTS:
+                        raise HttpError(status)
         except httpx2.TransportError:
             status = None
+        if moved is not None:
+            url, hops = moved, hops + 1
+            continue
         if refused:
             raise AccessRefused(status)
         may_retry = retryable(status) and (status is not None or retry_network)

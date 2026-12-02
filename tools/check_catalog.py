@@ -6,6 +6,8 @@ from collections.abc import Mapping
 from typing import Protocol
 from urllib.parse import quote, urlsplit
 
+import yaml
+
 from tools.check_package import SEMVER
 from tools.check_registry import outcome
 from tools.lib_http import ACCESS_REFUSED, AccessRefused, HttpError, request
@@ -174,7 +176,28 @@ def github_repository(origin: object) -> str | None:
         or any(not re.fullmatch(r"[A-Za-z0-9_.-]+", part) for part in parts)
     ):
         return None
-    return f"{parts[0]}/{parts[1].removesuffix('.git')}"
+    owner, repo = parts[0], parts[1].removesuffix(".git")
+    if owner in {".", ".."} or repo in {"", ".", ".."}:
+        return None
+    return f"{owner}/{repo}"
+
+
+def source_repository(manifest: bytes) -> str:
+    """
+    `owner/repo` of the application source named in the manifest, for the GitHub API.
+
+    It is read the way the PR checks read it (`github_repository`): only
+    `https://github.com/<owner>/<repo>`, with `.git` dropped. The template ends the
+    origin in `.git`, and `repos/<owner>/<repo>.git` is 404 in the API. A manifest
+    without that structure raises KeyError or TypeError.
+    """
+    origin = yaml.safe_load(manifest)["sourcecode"]["location"]["origin"]
+    repository = github_repository(origin)
+    if repository is None:
+        raise ValueError(
+            "Invalid source repository: the origin is not https://github.com/<owner>/<repo>"
+        )
+    return repository
 
 
 def repository_key(origin: str) -> str | None:

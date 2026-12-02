@@ -135,8 +135,36 @@ Publish consumes the approved artifact without rebuilding. Backend upload/notify
 ## Publication did not run
 
 If a pull request was merged without an independent approval, or the publication step failed:
-approve the merged pull request, then start `publish.yml` by hand with the `merge_sha` of the merge
-commit.
+approve the merged pull request, then publish it again with the merge commit of the merge:
+
+```sh
+gh workflow run publish.yml -R <repo> --ref main -f merge_sha=<full merge sha>
+```
+
+Publishing the same version again is safe: the backend answers idempotently.
+
+If the discovery step of `publish.yml` fails, the pull request gets the comment "Publication not
+started" with a short reason (a merge that did not come from a pull request gets no comment; the
+run is red). The usual reasons:
+
+- *No pipeline run with the approved artifacts was found*: the artifacts of the checks expired
+  or the run is not a trusted one. The run is looked up only by the artifact `results-<sha>` of
+  the PR head and must be a run of `pipeline.yml` from the default branch. The checks of a merged
+  pull request cannot be restarted (`pipeline.yml` takes an open PR), so the app is published
+  through a new pull request with a newer version. Running the publish command again does not
+  help here: it makes the same lookup. It is for failures that are not permanent, such as GitHub
+  not answering.
+- *The source repository was not found*: the repository in `origin` was deleted or made private.
+  A renamed or moved repository is followed through GitHub's redirect, so the app publishes; the
+  PR check shows a warning with the new name for the reviewer; the published `origin` stays as it
+  is and the author changes nothing (the next update is compared with the published `origin`).
+- *The source repository was transferred to another owner*: the redirect leads to an account other
+  than the one in `origin`. Nothing is published; a maintainer decides (the owner becomes the
+  author and holds the removal rights).
+- *No current approval from another reviewer* / *a reviewer requested changes*: approve the merged
+  pull request, then publish again with the command above.
+- A merge that is not exactly one application (several manifests, say) gets no comment: the run
+  is red.
 
 ## Removing a check
 

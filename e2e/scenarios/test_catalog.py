@@ -208,40 +208,43 @@ def download_build(run, submission):
     """
     import json
 
-    runs = run.author.collection(
-        f"repos/{run.repo}/actions/workflows/pipeline.yml/runs?status=success",
-        "workflow_runs",
-    )
-    name = "build-" + submission["head"]
-    for workflow in runs:
-        artifacts = run.author.collection(
-            f"repos/{run.repo}/actions/runs/{workflow['id']}/artifacts", "artifacts"
+    from tools.lib_pipeline_runs import find_pipeline_run
+
+    class Repository:
+        """The author's GitHub client as the repository gateway the shared lookup reads with."""
+
+        def _request(self, method, path, body=None):
+            return run.author.request(method, f"repos/{run.repo}/{path}")
+
+    try:
+        run_id, name = find_pipeline_run(Repository(), submission["head"])
+    except ValueError as error:
+        raise AssertionError(
+            f"Missing immutable artifact for {submission['head']}: {error}"
+        ) from None
+    with tempfile.TemporaryDirectory() as temporary:
+        subprocess.run(
+            [
+                "gh",
+                "run",
+                "download",
+                str(run_id),
+                "--repo",
+                run.repo,
+                "--name",
+                name,
+                "--dir",
+                temporary,
+            ],
+            env=run.author.environment,
+            check=True,
+            timeout=120,
+            capture_output=True,
         )
-        if any(item["name"] == name and not item["expired"] for item in artifacts):
-            with tempfile.TemporaryDirectory() as temporary:
-                subprocess.run(
-                    [
-                        "gh",
-                        "run",
-                        "download",
-                        str(workflow["id"]),
-                        "--repo",
-                        run.repo,
-                        "--name",
-                        name,
-                        "--dir",
-                        temporary,
-                    ],
-                    env=run.author.environment,
-                    check=True,
-                    timeout=120,
-                    capture_output=True,
-                )
-                path = Path(temporary)
-                return json.loads(
-                    (path / "manifest.resolved.json").read_text()
-                ), hashlib.sha256((path / "package.tgz").read_bytes()).hexdigest()
-    raise AssertionError(f"Missing immutable artifact {name}")
+        path = Path(temporary)
+        return json.loads(
+            (path / "manifest.resolved.json").read_text()
+        ), hashlib.sha256((path / "package.tgz").read_bytes()).hexdigest()
 
 
 @pytest.mark.task("10.26-26")

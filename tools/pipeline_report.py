@@ -13,6 +13,7 @@ from typing import Protocol
 from tools.bar import BINDING, judge, read_json, write_json
 
 from tools.check_registry import REGISTRY, RESULTS, RETIRED, STAGES, blocks, get, outcome
+from tools.lib_authorship import CONFIRMED, REASONS, authorship_finding, split_reason
 from tools.lib_comment import SKIP_REASONS, find_comment, render_comment, verdict
 from tools.lib_github import GitHubGateway
 from tools.lib_license import ALLOWED
@@ -108,15 +109,25 @@ def publish_report(
     media: dict[str, object] | None = None,
     removal: dict[str, object] | None = None,
     bar_media: dict[str, object] | None = None,
+    authorship: str = "",
 ) -> None:
     """
     Publish or update a report and create a matching GitHub check run.
 
     Refuse stale results and never edit a comment written by another user. The check
     fails only when a required check failed; warnings stay green but are annotated.
+    `authorship` comes from the prepare job, so an `authorship` entry in the results
+    of later jobs is dropped rather than trusted.
     """
     if gateway.pull_head(number) != sha:
         raise ValueError("Pull request head changed; refuse stale report")
+    authorship, moved = split_reason(authorship)
+    found = authorship_finding(authorship)
+    text = f"moved to {moved}"
+    stale = [outcome("origin_moved", "fail", text)] if moved else []
+    findings = [item for item in findings if item["id"] not in {"authorship", "origin_moved"}] + (
+        [found] if found is not None else []
+    ) + stale
     body = render_comment(
         findings,
         compare_url,
@@ -128,6 +139,7 @@ def publish_report(
         media,
         removal,
         bar_media,
+        REASONS[authorship] if authorship in CONFIRMED else "",
     )
     comment_id = find_comment(gateway.comments(number), bot_login)
     if comment_id is None:
@@ -433,6 +445,7 @@ def main() -> int:
         args.bot,
         findings,
         **inputs,
+        authorship=os.environ.get("AUTHORSHIP", ""),
     )
     return 0
 

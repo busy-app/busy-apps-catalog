@@ -72,7 +72,7 @@ def failure_body(
     comment says only that nothing was confirmed. The reason is the backend's
     client-visible `detail`, made safe for a comment.
     """
-    if kind not in {"publish", "remove"}:
+    if kind not in {"publish", "remove", "discover"}:
         raise ValueError("Invalid publication kind")
     if not SHA.fullmatch(merge_sha):
         raise ValueError("Invalid merge commit")
@@ -87,7 +87,12 @@ def failure_body(
         raise ValueError("Invalid run URL")
     status, detail = failure.get("status"), failure.get("detail")
     reason = clean_field(detail, MAX_DETAIL) if isinstance(detail, str) else ""
-    if type(status) is int:
+    if kind == "discover":
+        what = (
+            "**Publication not started.** The pull request is merged, but the publication run "
+            "could not find what it needs" + (f": {reason}." if reason else ".")
+        )
+    elif type(status) is int:
         what = (
             "**Not published.** The pull request is merged, but the catalog refused this version"
             if kind == "publish"
@@ -104,13 +109,17 @@ def failure_body(
             "**Removal not confirmed.** The run after the merge failed, "
             "so there is no confirmation that the app was removed."
         )
-    return (
-        f"{MARKER}\n{FAILED}\n{what}\n\n"
+    tail = (
         f"See the [publication run]({run_url}). The maintainers can run *Publish catalog "
         f"application* again for merge commit `{merge_sha}` once the cause is fixed on "
         "their side. If the app itself has to change, open a new pull request with a "
         "newer version.\n"
     )
+    if kind == "discover":
+        tail = (
+            f"See the [publication run]({run_url}).\n"
+        )
+    return f"{MARKER}\n{FAILED}\n{what}\n\n{tail}"
 
 
 def post_failure(
@@ -173,8 +182,9 @@ def main() -> int:
     parser.add_argument("--pr", type=int, required=True)
     outcome = parser.add_mutually_exclusive_group(required=True)
     outcome.add_argument("--result", type=Path, help="backend answer of a success")
-    outcome.add_argument("--failed", choices=("publish", "remove"))
+    outcome.add_argument("--failed", choices=("publish", "remove", "discover"))
     parser.add_argument("--failure", type=Path, help="why it failed, if known")
+    parser.add_argument("--reason", default="", help="why discovery failed (kind discover)")
     parser.add_argument("--run-url", default="")
     parser.add_argument("--merge-sha", default="")
     args = parser.parse_args()
@@ -185,6 +195,12 @@ def main() -> int:
     )
     if args.failed:
         failure = read_failure(args.failure) if args.failure else {}
+        if args.failed == "discover":
+            # A step after the discovery script can fail with no reason exported.
+            failure = {
+                "detail": args.reason
+                or "the publication inputs could not be prepared; see the run log"
+            }
         body = failure_body(args.failed, failure, args.run_url, args.merge_sha)
         if not post_failure(gateway, args.pr, body):
             print("The PR already shows a confirmation; it is left as it is")

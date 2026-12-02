@@ -261,10 +261,20 @@ class FakeApi:
         if path.startswith("contents/"):
             text = base64.b64encode(b"sourcecode: {}\n").decode()
             return {"content": text}
+        if path.startswith("actions/artifacts"):
+            found = [
+                {"name": f"results-{SHA}", "expired": False, "workflow_run": {"id": run_id}}
+                for run_id, names in self.artifacts.items()
+                if any(item["name"] == f"results-{SHA}" for item in names)
+            ]
+            return {"artifacts": found}
         if path.startswith("actions/workflows"):
             return {"workflow_runs": self.runs}
         if path.startswith("actions/runs/"):
-            run_id = int(path.split("/")[2])
+            parts = path.split("?")[0].split("/")
+            run_id = int(parts[2])
+            if len(parts) == 3:
+                return next(run for run in self.runs if run["id"] == run_id)
             return {"artifacts": self.artifacts.get(run_id, [])}
         raise AssertionError(path)
 
@@ -277,6 +287,8 @@ def api(open_state: str = "open", artifacts: dict | None = None, files=None) -> 
     ]
     run = {
         "id": 11,
+        "path": ".github/workflows/pipeline.yml",
+        "head_branch": "main",
         "event": "workflow_run",
         "conclusion": "success",
         "run_number": 3,

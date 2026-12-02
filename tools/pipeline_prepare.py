@@ -7,12 +7,14 @@ import os
 import re
 import sys
 import traceback
+from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import quote
 
 from tools.check_manifest import check_manifest
 from tools.check_registry import CheckError, blocks, outcome
-from tools.lib_github import GitHubGateway
+from tools.lib_authorship import SourceRepository, source_authorship
+from tools.lib_github import LOGIN, GitHubGateway
 from tools.lib_removal import removal_findings
 from tools.validate_scope import SHA_PATTERN, removed_folder, select_from_changes
 
@@ -138,7 +140,7 @@ def human_author(pull: dict) -> str:
     author = user.get("login") if isinstance(user, dict) else None
     if (
         not isinstance(author, str)
-        or re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})", author) is None
+        or LOGIN.fullmatch(author) is None
         or user.get("type") != "User"
     ):
         raise PullSkip("Expected a human pull request author")
@@ -226,12 +228,16 @@ def prepare(
     run_url: str = "",
     results: Path | None = None,
     catalog_url: str = "",
+    source: Callable[[str], SourceRepository] | None = None,
 ) -> dict[str, object]:
     """
     Find the open PR and decide whether the build can start.
 
     The pull-request checkout is never executed in this privileged job. A blocking
     scope or manifest problem is written to `results` and the build is skipped.
+    `source` opens the source repository named in the manifest for the write access
+    check; without it the check is not run. Its result is an output for the report job
+    only, never a finding here, so the build and check jobs cannot change it.
     """
     pull = find_pull(gateway, head_sha)
     number = pull["number"]
@@ -244,6 +250,11 @@ def prepare(
     folder, findings, internal, removal = run_early_checks(
         gateway, number, head_sha, output, categories_url, run_url, author, catalog_url
     )
+    authorship = ""
+    if source is not None and not internal and removal is None:
+        authorship = source_authorship(
+            source, output / "manifest.yml", author, pull["user"].get("id")
+        )
     if not attested:
         findings.append(outcome("author_attestation"))
     early = (
@@ -267,6 +278,7 @@ def prepare(
         "removal": folder if removal is not None else "",
         "author": author,
         "author_attested": str(attested).lower(),
+        "authorship": authorship,
     }
 
 
@@ -288,6 +300,7 @@ def main() -> int:
         os.environ.get("RUN_URL", ""),
         Path("results.json"),
         catalog,
+        lambda name: GitHubGateway(name, token),
     )
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
         output.writelines(f"{key}={value}\n" for key, value in result.items())

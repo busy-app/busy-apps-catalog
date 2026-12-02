@@ -31,6 +31,8 @@ jobs:
       run_id: ${{ steps.discover.outputs.run_id }}
       author: ${{ steps.discover.outputs.author }}
       build_artifact: ${{ steps.discover.outputs.build_artifact }}
+      failure: ${{ steps.discover.outputs.failure }}
+      quiet: ${{ steps.discover.outputs.quiet }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -156,11 +158,13 @@ jobs:
           if-no-files-found: ignore
   report:
     needs: [discover, publish, remove]
-    # A failure after the merge is reported in the PR too; a cancelled run is not.
+    # A failure after the merge is reported in the PR too, a failed discovery as well once the
+    # PR is known; a cancelled run is not, a merge that is not from a PR or not one app has no comment.
     if: >-
-      always() && needs.discover.result == 'success' && needs.discover.outputs.skip != 'true'
+      always() && ((needs.discover.result == 'failure' && needs.discover.outputs.pr_number != '' && needs.discover.outputs.quiet != 'true')
+      || (needs.discover.result == 'success' && needs.discover.outputs.skip != 'true'
       && (needs.publish.result == 'success' || needs.remove.result == 'success'
-      || needs.publish.result == 'failure' || needs.remove.result == 'failure')
+      || needs.publish.result == 'failure' || needs.remove.result == 'failure')))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -191,11 +195,15 @@ jobs:
           KIND: ${{ needs.discover.outputs.kind }}
           SUCCEEDED: ${{ needs.publish.result == 'success' || needs.remove.result == 'success' }}
           MERGE_SHA: ${{ needs.discover.outputs.merge_sha }}
+          DISCOVER: ${{ needs.discover.result }}
+          REASON: ${{ needs.discover.outputs.failure }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$SUCCEEDED" == true ]]; then
+          if [[ "$DISCOVER" == failure ]]; then
+            python -m tools.publish_report --failed discover --reason "$REASON" --run-url "$RUN_URL" --merge-sha "$MERGE_SHA" --pr "$PR_NUMBER"
+          elif [[ "$SUCCEEDED" == true ]]; then
             python -m tools.publish_report --result published/published.json --pr "$PR_NUMBER"
           else
             python -m tools.publish_report --failed "$KIND" --failure failed/failure.json --run-url "$RUN_URL" --merge-sha "$MERGE_SHA" --pr "$PR_NUMBER"

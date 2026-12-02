@@ -203,6 +203,7 @@ def test_prepare_only_manifest_data(tmp_path: Path) -> None:
         "removal": "",
         "author": "author",
         "author_attested": "true",
+        "authorship": "",
     }
     assert (tmp_path / "prepared" / "manifest.yml").read_bytes() == VALID
 
@@ -264,3 +265,92 @@ def test_maintenance_prepare_skips_build(tmp_path: Path) -> None:
     ]
     assert prepare(gateway, sha, tmp_path / "prepared")["skip"] == "true"
     assert not (tmp_path / "prepared").exists()
+
+
+
+class Source:
+    """The source repository as GitHub would describe it, recording what was asked."""
+
+    def __init__(self, owner_type="User", owner_id=99, fork=False, assignable=False):
+        self.data = {
+            "owner": {"id": owner_id, "login": "owner", "type": owner_type},
+            "fork": fork,
+        }
+        self.assignable = assignable
+        self.opened: list[str] = []
+        self.asked: list[str] = []
+
+    def __call__(self, name):
+        self.opened.append(name)
+        return self
+
+    def repository(self):
+        return self.data
+
+    def can_be_assigned(self, login):
+        self.asked.append(login)
+        return self.assignable
+
+
+def with_author_id(gateway, author_id):
+    """Give the PR author of the fake pull list a GitHub account id."""
+    answers = list(gateway._request.side_effect)
+    answers[0][0]["user"]["id"] = author_id
+    gateway._request.side_effect = answers
+    return gateway
+
+
+@pytest.mark.parametrize(
+    ("source", "reason", "asked"),
+    [
+        (Source(owner_id=5), "owner", []),
+        (Source(assignable=True), "collaborator", ["author"]),
+        (Source(), "not_collaborator", ["author"]),
+        (Source(owner_type="Organization", assignable=True), "organization", []),
+        (Source(owner_id=5, fork=True), "fork", []),
+    ],
+)
+def test_prepare_outputs_write_access_of_the_pr_author(tmp_path, source, reason, asked):
+    """The manifest origin is opened once; only a user's repository is asked about the login."""
+    gateway = with_author_id(api([("A", "applications/app.busy.clock/manifest.yml")]), 5)
+    result = prepare(gateway, SHA, tmp_path / "prepared", source=source)
+    assert result["authorship"] == reason
+    assert result["early"] == "false"
+    assert source.opened == ["busy-app/busy-apps-catalog-fixtures"]
+    assert source.asked == asked
+
+
+def test_write_access_is_an_output_not_a_finding(tmp_path):
+    """Early results never carry it: only the report job turns the output into a row."""
+    import json
+
+    broken = VALID.replace(b'"category"', b'"categoryy"', 1)
+    assert broken != VALID
+    gateway = with_author_id(
+        api([("A", "applications/app.busy.clock/manifest.yml")], content=broken), 5
+    )
+    results = tmp_path / "results.json"
+    result = prepare(
+        gateway, SHA, tmp_path / "prepared", results=results, source=Source()
+    )
+    assert result["early"] == "true"
+    assert result["authorship"] == "not_collaborator"
+    assert "authorship" not in {item["id"] for item in json.loads(results.read_text())["checks"]}
+
+
+def test_removal_does_not_look_up_write_access(tmp_path, monkeypatch):
+    """A removal PR has its own owner check, so the source repository is not opened."""
+    from tools import pipeline_prepare
+
+    source = Source()
+    monkeypatch.setattr(pipeline_prepare, "folder_in_head", lambda *args: False)
+    monkeypatch.setattr(
+        pipeline_prepare,
+        "removal_findings",
+        lambda *args: ([], {"id": "app.busy.clock", "published": True}),
+    )
+    gateway = api([("D", "applications/app.busy.clock/manifest.yml")], content=None)
+    result = prepare(gateway, SHA, tmp_path / "prepared", source=source)
+    assert result["removal"] == "app.busy.clock"
+    assert result["authorship"] == ""
+    assert source.opened == []

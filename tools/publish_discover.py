@@ -6,42 +6,22 @@ import json
 import os
 import re
 import time
+import traceback
+from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import quote
 
-import yaml
-
-from tools.check_catalog import github_repository
-from tools.lib_github import GitHubGateway
+from tools.check_catalog import source_repository
+from tools.lib_authorship import REDIRECTED
+from tools.lib_github import GitHubError, GitHubGateway, paged
 from tools.lib_merge import (
-    build_artifact_name,
+    CHANGES_REQUESTED,
+    ApprovalError,
     select_approver,
-    select_artifact_run,
     select_merged_pr,
 )
+from tools.lib_pipeline_runs import NOT_FOUND, find_pipeline_run
 from tools.validate_scope import PATH_PATTERN, SHA_PATTERN, removed_folder
-
-
-def paged(gateway: GitHubGateway, path: str, key: str | None = None) -> list[dict]:
-    """
-    Read all bounded pages of one fixed GitHub API collection.
-
-    Malformed or excessively large collections fail closed.
-    """
-    items = []
-    for page in range(1, 101):
-        separator = "&" if "?" in path else "?"
-        response = gateway._request("GET", f"{path}{separator}per_page=100&page={page}")
-        batch = response.get(key) if key and isinstance(response, dict) else response
-        if not isinstance(batch, list) or any(
-            not isinstance(item, dict) for item in batch
-        ):
-            raise ValueError("Invalid GitHub collection")
-        items.extend(batch)
-        if len(batch) < 100:
-            return items
-    raise ValueError("GitHub collection exceeds page limit")
-
 
 PAUSES = (2, 4, 8, 16)
 
@@ -115,59 +95,29 @@ def fetch_manifest(gateway: GitHubGateway, path: str, sha: str) -> bytes:
     return manifest
 
 
-def source_repository(manifest: bytes) -> str:
-    """
-    `owner/repo` of the application source named in the manifest, for the GitHub API.
-
-    It is read the way the PR checks read it (`check_catalog.github_repository`):
-    only `https://github.com/<owner>/<repo>`, with `.git` dropped. The template ends
-    the origin in `.git`, and `repos/<owner>/<repo>.git` is 404 in the API.
-    """
-    origin = yaml.safe_load(manifest)["sourcecode"]["location"]["origin"]
-    repository = github_repository(origin)
-    if repository is None or repository.endswith("/"):
-        raise ValueError(
-            "Invalid source repository: the origin is not https://github.com/<owner>/<repo>"
-        )
-    return repository
-
-
 def pipeline_artifacts(gateway: GitHubGateway, sha: str) -> tuple[int, str | None]:
-    """The newest successful pipeline run with both artifacts of `sha`, and the build name."""
-    runs = paged(
-        gateway,
-        "actions/workflows/pipeline.yml/runs?status=success",
-        "workflow_runs",
-    )
-    candidates = []
-    for run in runs:
-        run_id = run.get("id")
-        if type(run_id) is not int or run_id < 1:
-            raise ValueError("Invalid workflow run ID")
-        candidates.append(
-            {
-                **run,
-                "artifacts": paged(
-                    gateway, f"actions/runs/{run_id}/artifacts", "artifacts"
-                ),
-            }
-        )
-    run_id = select_artifact_run(candidates, sha)
-    chosen = next(item for item in candidates if item["id"] == run_id)
-    return run_id, build_artifact_name(
-        {item.get("name") for item in chosen["artifacts"]}, sha
-    )
+    """The newest trusted pipeline run with both artifacts of `sha`, and the build name."""
+    return find_pipeline_run(gateway, sha)
 
 
-def discover(gateway: GitHubGateway, merge_sha: str, output: Path) -> dict[str, object]:
+def discover(
+    gateway: GitHubGateway,
+    merge_sha: str,
+    output: Path,
+    announce: Callable[[dict[str, object]], None] | None = None,
+) -> dict[str, object]:
     """
     Resolve the merged PR, current approval and exact pipeline artifact run.
 
-    The original manifest is downloaded as data, never executed.
+    The original manifest is downloaded as data, never executed. `announce` gets the PR number
+    and the merge commit as soon as the PR is found, before any step that can fail, so a
+    failure can still be reported in that PR.
     """
     if not SHA_PATTERN.fullmatch(merge_sha):
         raise ValueError("Invalid merge SHA")
     number, sha, author = merged_pr_facts(find_merged_pr(gateway, merge_sha))
+    if announce is not None:
+        announce({"pr_number": number, "merge_sha": merge_sha})
     files = paged(gateway, f"pulls/{number}/files")
     if not any(
         isinstance(item.get("filename"), str)
@@ -200,13 +150,24 @@ def discover(gateway: GitHubGateway, merge_sha: str, output: Path) -> dict[str, 
             "approved_by": approver,
         }
     if len(files) != 1 or files[0].get("status") not in {"added", "modified"}:
-        raise ValueError("Merged PR must contain one application manifest")
+        raise NotReportable("Merged PR must contain one application manifest")
     path = files[0].get("filename")
     if not isinstance(path, str) or not PATH_PATTERN.fullmatch(path):
         raise ValueError("Invalid application manifest path")
     manifest = fetch_manifest(gateway, path, sha)
     repository = source_repository(manifest)
-    author = GitHubGateway(repository, gateway._token).owner_login()
+    try:
+        author = GitHubGateway(repository, gateway._token).owner_login()
+    except GitHubError as error:
+        # Only the source repository's answer is "not found" in the author's sense: a 404
+        # from our own repository's API (a deleted run, say) is not.
+        if error.status in {404, 410, 451}:
+            raise SourceMissing from None
+        raise
+    # A transferred repository follows the redirect to its new owner, who would become the
+    # author and take over the removal rights: a maintainer decides that, not the pipeline.
+    if author.lower() != repository.split("/")[0].lower():
+        raise SourceTransferred
     run_id, build_artifact = pipeline_artifacts(gateway, sha)
     output.mkdir(parents=True, exist_ok=False)
     (output / "manifest.yml").write_bytes(manifest)
@@ -224,25 +185,79 @@ def discover(gateway: GitHubGateway, merge_sha: str, output: Path) -> dict[str, 
     }
 
 
+class SourceMissing(Exception):
+    """The repository named in the manifest does not exist (any more) or is private."""
+
+
+class SourceTransferred(Exception):
+    """The repository named in the manifest now belongs to another owner."""
+
+
+class NotReportable(ValueError):
+    """A merge this publication does not handle (not one app): the run is red, no PR comment."""
+
+
+def failure_reason(error: Exception) -> str:
+    """A short reason for the PR comment: no trace, no URL, no secret, no exception text."""
+    if isinstance(error, ValueError) and str(error) == NOT_FOUND:
+        return (
+            "no pipeline run with the approved artifacts was found: the checks expired or "
+            "did not pass the trust rules, and the checks of a merged pull request cannot "
+            "be restarted. Open a new pull request with a newer version"
+        )
+    if isinstance(error, ApprovalError):
+        return (
+            "a reviewer requested changes that are still open"
+            if str(error) == CHANGES_REQUESTED
+            else "the pull request has no current approval from another reviewer"
+        )
+    if isinstance(error, SourceTransferred):
+        return (
+            "the source repository was transferred to another owner; "
+            "a maintainer has to decide"
+        )
+    if isinstance(error, SourceMissing):
+        return "the source repository was not found: it was deleted or made private"
+    if isinstance(error, GitHubError) and error.status in REDIRECTED:
+        return (
+            "GitHub redirected the lookup of the source repository somewhere that is not "
+            "followed; a maintainer has to look"
+        )
+    return (
+        "the publication inputs could not be found; see the run log. If the cause was "
+        "temporary, a maintainer can publish again (Maintainers.md, Publication did not run)"
+    )
+
+
 def main() -> int:
     """
     Discover publication inputs and export safe workflow outputs.
 
-    No application code or build data is executed in this job.
+    No application code or build data is executed in this job. The PR number is exported as
+    soon as it is known and a failure leaves a short reason, so the report job can say so.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--merge", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    result = discover(
-        GitHubGateway(
-            os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_TOKEN", "")
-        ),
-        args.merge,
-        args.output,
+    output = Path(os.environ["GITHUB_OUTPUT"])
+
+    def export(items: dict[str, object]) -> None:
+        with output.open("a", encoding="utf-8") as file:
+            file.writelines(f"{key}={value}\n" for key, value in items.items())
+
+    gateway = GitHubGateway(
+        os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_TOKEN", "")
     )
-    with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as file:
-        file.writelines(f"{key}={value}\n" for key, value in result.items())
+    try:
+        result = discover(gateway, args.merge, args.output, announce=export)
+    except Exception as error:  # noqa: BLE001 - every failure is reported, none is swallowed
+        traceback.print_exc()
+        export({"failure": failure_reason(error)})
+        if isinstance(error, NotReportable):
+            export({"quiet": "true"})
+        return 1
+    export(result)
     print(json.dumps(result))
     return 0
 

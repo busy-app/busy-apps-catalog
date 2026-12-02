@@ -7,10 +7,10 @@ from urllib.parse import quote
 
 import yaml
 
-from tools.lib_github import GitHubGateway
-from tools.lib_merge import build_artifact_name, select_artifact_run
+from tools.lib_github import GitHubGateway, paged
+from tools.lib_pipeline_runs import NOT_FOUND
+from tools.lib_pipeline_runs import find_pipeline_run as find_run
 from tools.pipeline_report import read_results
-from tools.publish_discover import paged
 from tools.validate_scope import PATH_PATTERN, SHA_PATTERN
 
 MAX_MANIFEST = 65536
@@ -21,32 +21,22 @@ class ReviewInputError(ValueError):
     """Why a review cannot start; the text is shown to the person who ran it."""
 
 
-def find_pipeline_run(gateway: GitHubGateway, sha: str) -> tuple[int, str]:
+def find_pipeline_run(
+    gateway: GitHubGateway, sha: str, number: int | None = None
+) -> tuple[int, str]:
     """Return the run id and build artifact name of the checks of exactly this commit."""
-    runs = paged(
-        gateway, "actions/workflows/pipeline.yml/runs?status=success", "workflow_runs"
-    )
-    candidates = [
-        {
-            **run,
-            "artifacts": paged(
-                gateway, f"actions/runs/{run['id']}/artifacts", "artifacts"
-            ),
-        }
-        for run in runs
-        if type(run.get("id")) is int
-    ]
     try:
-        run_id = select_artifact_run(candidates, sha)
-    except ValueError:
+        return find_run(gateway, sha)
+    except ValueError as error:
+        if str(error) != NOT_FOUND:
+            raise ReviewInputError(
+                "Could not tell which pipeline run checked this commit"
+            ) from None
+        number_text = number if number is not None else "<PR number>"
         raise ReviewInputError(
-            "Run the checks first: there is no finished pipeline run for this commit"
+            "Run the checks first: there is no finished pipeline run for this commit. "
+            f"Start them with `gh workflow run pipeline.yml --ref main -f pull_request_number={number_text}`"
         ) from None
-    chosen = next(item for item in candidates if item["id"] == run_id)
-    name = build_artifact_name({item.get("name") for item in chosen["artifacts"]}, sha)
-    if name is None:
-        raise ReviewInputError("The pipeline run has no build artifact")
-    return run_id, name
 
 
 def discover(gateway: GitHubGateway, number: int, output: Path) -> dict[str, object]:
@@ -80,7 +70,7 @@ def discover(gateway: GitHubGateway, number: int, output: Path) -> dict[str, obj
     manifest = base64.b64decode("".join(encoded.split()), validate=True)
     if len(manifest) > MAX_MANIFEST:
         raise ReviewInputError("Manifest exceeds size limit")
-    run_id, build_artifact = find_pipeline_run(gateway, sha)
+    run_id, build_artifact = find_pipeline_run(gateway, sha, number)
     output.mkdir(parents=True, exist_ok=True)
     (output / "manifest.yml").write_bytes(manifest)
     return {

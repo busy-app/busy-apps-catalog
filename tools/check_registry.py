@@ -146,6 +146,14 @@ CHECKS: tuple[Check, ...] = (
         "The public category list could not be loaded.",
         "Nothing to do: the local copy of the categories was used.",
     ),
+    Check(
+        "origin_moved",
+        "manifest",
+        "Source repository address",
+        False,
+        "The source repository was renamed or moved.",
+        "For the reviewer: the published `origin` stays as it is, the author has nothing to change.",
+    ),
     # build
     Check(
         "source_origin",
@@ -573,6 +581,14 @@ CHECKS: tuple[Check, ...] = (
         True,
         "The PR author did not confirm being the author or having write access.",
         "Tick the author confirmation in the pull request description.",
+    ),
+    Check(
+        "authorship",
+        "review",
+        "Write access",
+        False,
+        "GitHub doesn't confirm that the PR author can write to the app's repository.",
+        "If you're the app's author, a moderator will ask you in this pull request to prove write access: as a collaborator, or with a push from your account.",
     ),
     Check(
         "internal_error",

@@ -30,6 +30,7 @@ jobs:
       early: ${{ steps.prepare.outputs.early }}
       app_id: ${{ steps.prepare.outputs.app_id }}
       author_attested: ${{ steps.prepare.outputs.author_attested }}
+      authorship: ${{ steps.prepare.outputs.authorship }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -305,6 +306,7 @@ jobs:
           HEAD_SHA: ${{ needs.prepare.outputs.head_sha }}
           BAR_JOB_RESULT: ${{ needs.bar.result }}
           BAR_ARTIFACT_URL: ${{ needs.bar.outputs.artifact_url }}
+          AUTHORSHIP: ${{ needs.prepare.outputs.authorship }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         # The real-bar check is off in prod (see the check job). To turn it back on, add again:
         # --bar-request checked/bar-request.json --bar-result bar-evidence/bar-result.json

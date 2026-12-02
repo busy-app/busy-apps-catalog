@@ -123,3 +123,33 @@ def test_license_goes_to_the_reviewer_section() -> None:
     text = render_comment([], license_name="MIT")
     assert "### For the reviewer" in text and "- License: MIT" in text
     assert "License:" not in render_comment([])
+
+
+
+def test_confirmed_write_access_replaces_the_reviewer_reminder() -> None:
+    """The moderator sees what GitHub confirmed; there is no row and nothing is counted."""
+    from tools.lib_comment import REVIEWER_NOTE
+
+    text = render_comment(
+        [], author_attested=True, confirmed_access="the PR author owns the source repository"
+    )
+    assert (
+        "- Write access confirmed by GitHub: the PR author owns the source repository."
+        in text
+    )
+    assert REVIEWER_NOTE not in text
+    assert "✅ Passed" in text and "**Review** — 1 check passed" in text
+
+
+def test_unconfirmed_write_access_keeps_the_reminder() -> None:
+    """A warning row carries the reason; the reminder points to the runbook."""
+    from tools.check_registry import outcome
+    from tools.lib_comment import REVIEWER_NOTE
+
+    row = outcome("authorship", "fail", "the source repository is a fork")
+    text = render_comment([row], author_attested=True)
+    assert "⚠️ Passed with warnings" in text
+    assert "| ⚠️ | Write access |" in text and "is a fork" in text
+    assert REVIEWER_NOTE in text
+    assert "- ✅ 1 check passed" in text
+    assert REVIEWER_NOTE in render_comment([], author_attested=True)
