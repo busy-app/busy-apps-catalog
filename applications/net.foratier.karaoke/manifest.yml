@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/jforatier/busy-bar-karaoke.git
-    commit_sha: decb6c7af199d4f2b518ebc0b0a348b299244ce6
+    commit_sha: c6201f2718d8b07f284d6887d21239bc0fa5dfd7
 category: music
 short_description: "Sing along on both sides of your BUSY Bar: lyrics land on every syllable, right on the note. Seven public-domain songs."
 description: |
@@ -27,7 +27,7 @@ description: |
   - *Jingle Bells*, *We Wish You a Merry Christmas*, *Silent Night*
   - *Au clair de la lune*
 
-  A 3-2-1 count-in on the beat gets you ready, and a **BRAVO!** wave closes every song.
+  Each song plays on its own stage (a moonlit street, a snowy night, Naples at dusk, a cabaret) and opens on a little scene that tells its story: the moon rises over the roofs, a sleigh gallops through the snow, a funicular climbs Vesuvius. The comet is born from the scene on the 3-2-1 count-in, which ticks on the beat, and a **BRAVO!** with confetti closes every song.
 
   ## Controls
 
@@ -38,15 +38,18 @@ description: |
 
   Open source (MIT): add your own songs to your own build, see the repository.
 changelog: |
-  - Sing along on your BUSY Bar: pick a song with the wheel, press Start, and follow the lyrics with a 3-2-1 count-in before each verse.
-  - Two displays driven by the music: a comet with a rainbow streak that lands on every syllable on its note, and giant words for a whole room. The count-in ticks on the beat in each display's own way, and a BRAVO! finale.
-  - Lyrics on both sides of the bar: the back display shows the verse like a prompter, the line being sung filling in white syllable by syllable, the next lines below, so people behind the bar can sing too. The song list shows there as well.
-  - Seven public-domain songs: FuniculÃ¬ FuniculÃ , La Cucaracha and the Can-Can (sung on "ta") for parties, Jingle Bells, We Wish You a Merry Christmas and Silent Night for Christmas, and Au clair de la lune, all with backing tracks made by the app's own synthesizer.
+  - Every song plays on its own stage: a moonlit street, a snowy night, a Christmas mantel, Naples at dusk, a street party, a cabaret.
+  - Each song opens with a little scene that tells its story, from the moon rising over the roofs to a sleigh galloping through the snow, and the comet is born from it on the count-in.
+  - A new BRAVO! with confetti, a sharper launcher icon, and the comet's lyrics land right on the voice.
 screenshots:
   - screenshots/front-1.png
   - screenshots/front-2.png
   - screenshots/front-3.png
   - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+  - screenshots/front-7.png
+  - screenshots/front-8.png
 back_screenshots:
   - screenshots/back-1.png
   - screenshots/back-2.png
