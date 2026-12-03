@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 16a29462a846b900595048ce2805009ec4838337  # v1.0.0
+    commit_sha: 325f588981b8124462e1b5de48e9c196ee56f9a4  # v1.0.0
     subdir: vinyl
 
 category: music
