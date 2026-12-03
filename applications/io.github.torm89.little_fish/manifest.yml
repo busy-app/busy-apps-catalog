@@ -1,0 +1,49 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/torm89/your-little-fish.git
+    commit_sha: 1f1b0d9161702f932a50306fdfb6bdac439f9bb7  # 1.0.0
+category: art
+short_description: A little clownfish lives on your BUSY Bar. It swims at random and gets hungry. Press START to feed it.
+description: |
+  A little clownfish lives on your BUSY Bar. It swims at random, never the same path twice, and it gets hungry. Keep it fed.
+
+  **See it in action:** [a starving fish fed four times, as an animation](https://github.com/torm89/your-little-fish#readme).
+
+  ## Feeding
+
+  - Press **START**: a food pellet falls in and slowly sinks.
+  - A hungry fish spots it, chases it and eats it, with a soft pop.
+  - Each pellet takes one level of hunger off. A starving fish needs four.
+  - A fed fish turns food down: the pellet sinks to the sand and dissolves.
+
+  ## Hunger at a glance
+
+  The frame shows how hungry the fish is. From fed to starving takes 8 hours by default.
+
+  - **Green**: fed. It swims about, lively, with quick darts.
+  - **Yellow**: hungry. It swims as usual.
+  - **Orange**: hungrier. Slower, it rests more.
+  - **Red**: very hungry. Slow, it keeps low.
+  - **Blinking red**: starving. It lies near the sand.
+
+  Hunger keeps counting while the app is closed.
+
+  ## How it swims
+
+  - The tail beats side to side, faster the faster the fish swims.
+  - It turns around instead of swimming backwards.
+  - A hungry fish still hurries for food, but more slowly.
+
+  ## Settings
+
+  - **Starves after (h)**: the hours from fed to starving, 1 to 72.
+
+  Forked from [nemo](https://github.com/Invizabel/nemo) by invizabel, an aquarium with a fish on a fixed path. The fish and the aquarium are invizabel's pixel art; the swimming, the hunger and the feeding are new.
+changelog: "First release: a clownfish that swims at random and gets hungry over time. The frame shows its hunger in five colors; START drops in food, which the fish chases and eats."
+screenshots:
+  - catalog/front-1.png
+  - catalog/front-2.png
+  - catalog/front-3.png
+  - catalog/front-4.png
+  - catalog/front-5.png
