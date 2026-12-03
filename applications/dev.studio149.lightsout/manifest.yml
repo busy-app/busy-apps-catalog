@@ -1,0 +1,18 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Studio-149/Lights-Out.git
+    commit_sha: 21b369b5135f7a692310537318d6d3575eb6960e
+category: games
+short_description: Five red lights. One reaction. Play solo or race a friend on the same BUSY Bar.
+description: "@docs/CATALOG.md"
+changelog: "First catalog version: Quick Run, a five-start solo challenge, and local two-player Versus with three starts each, custom player cards, and an optional original start-light sound."
+screenshots:
+  - screenshots/front-grid.png
+  - screenshots/front-reaction.png
+  - screenshots/front-five.png
+  - screenshots/front-p2.png
+  - screenshots/front-match.png
+back_screenshots:
+  - screenshots/back-grid.png
+  - screenshots/back-p2.png
