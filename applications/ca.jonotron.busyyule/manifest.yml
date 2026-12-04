@@ -1,0 +1,32 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/jonotron/busyyule.git
+    commit_sha: ed5bc205854aa03c373bd923febba06c1a23dc59
+category: productivity
+short_description: A focus timer with no numbers on it, just a little fireplace that burns down while you work.
+description: |
+  Light the fire and get to work. The logs burn down as you go, and when the last one is ash, you're done. There are no digits to watch, only a fire that slowly gets smaller.
+
+  The fire starts with two logs. Each log burns for the time you pick in the app settings (1, 5, 10, 15, 20 or 30 minutes, 10 by default), so a fresh fire with the default setting lasts 20 minutes.
+
+  Need more time? Turn the wheel to push another log onto the fire. It catches, flares up and adds one more log's worth of time. There's room for four. Turn back to pull a log off before it lands, or let go and it slides away.
+
+  Press the wheel to poke the fire. A poker comes in, stirs the coals and throws sparks, and every extra press pokes a different spot. Left alone the fire settles to a low glow, but it never goes out while there's wood on it.
+
+  Logs char as they burn. A fresh log starts as plain wood and slowly picks up glowing cracks. When the bottom log burns away, the oldest log leaning on the pile drops into its place. When the last one is gone the fire quietly dies down to ash.
+
+  The flames come from a small heat simulation that runs ahead of time and is baked into an animation, so the fire runs smoothly on the bar. Occasional crackling can be turned off in the settings.
+controls:
+  start: Light the fire, bank it for a break, carry on, or lay a new fire once it has burned out
+  encoder: Turn right to push a log onto the fire, turn left to pull it back off
+  ok: Poke the fire. Press again while the poker is in to poke another spot
+  back: Leave the app
+changelog: |
+  First release.
+screenshots:
+  - screenshots/burning.png
+  - screenshots/poking.png
+  - screenshots/adding-a-log.png
+  - screenshots/low-glow.png
+  - screenshots/ready.png
