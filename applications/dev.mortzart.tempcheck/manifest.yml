@@ -1,0 +1,15 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/MortzArt/temp-check.git
+    commit_sha: d13f87af03834a7642fbda3e4935335d10e00b17
+category: productivity
+short_description: A daily mood check-in with emoji faces and a week of history.
+description: "Temp Check asks how your day went at a time you choose and keeps a log of your answers on the bar. Turn the wheel to pick Awful, Bad, Okay, Good or Great: each face pops in and is alive, blinking and fidgeting (Awful's tear rolls, Great bounces). Press to save and the face reacts to match, with confetti for a great day and a little heart for an awful one. The front shows today's mood and your streak; the back shows the last seven days as a bar chart. Set the reminder time and the chime in the app's settings. To see your whole history on a web page on your computer, follow the README at github.com/MortzArt/temp-check: one command copies your moods from the bar."
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
