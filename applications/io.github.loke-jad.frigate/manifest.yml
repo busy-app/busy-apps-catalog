@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/loke-jad/busy-bar-frigate-watcher.git
-    commit_sha: 3a2ceafc1f2db3cb5b5ab7b827e2340398a76747  # v1.0.0
+    commit_sha: b98b24f0dd72ae4382339f411f33b6c105289089  # v1.0.0
 
 category: smart-home
 
