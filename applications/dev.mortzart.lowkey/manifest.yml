@@ -1,0 +1,17 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/MortzArt/lowkey.git
+    commit_sha: b0eb0e3e188d3bb7b07505981d73f98b7b4ec3a0
+category: productivity
+short_description: A discreet pelvic floor trainer for your desk
+description: "Lowkey paces your pelvic floor (Kegel) exercises so you don't have to count. Press Start: a glowing orb rises and holds while the bar says HOLD, then lets go for REST, and a row of bars goes dark second by second. A soft knock tells you when to lift and a tick when to let go, so you can look away. Each round ends with quick lifts. Four levels, from 3-second holds to 10. Gentle nudges at three times a day until you've done your three rounds, and the back display shows your progress, today's rounds and your streak. Not medical advice; see the info page for how to find the right muscles."
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-5.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
