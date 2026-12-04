@@ -1,0 +1,14 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/cassiodeveloper/codex-sessions-busybar.git
+    commit_sha: e61f7bee093dba24ae29883e6c9dfdcc085f71af
+category: dev-monitoring
+short_description: Local Codex session activity and approval signals. Requires a companion on your computer.
+description: '@docs/CATALOG.md'
+changelog: |
+  First catalog release. Local observer hooks, session selection, native project scrolling and Back-to-exit lifecycle.
+screenshots:
+  - screenshots/front-1.png
+back_screenshots:
+  - screenshots/back-1.png
