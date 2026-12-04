@@ -1,0 +1,40 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/bmwilliamsca/busybar-timecard.git
+    commit_sha: e5cea7cc3d8cc475c74d57a449e876a0c8a36aa2
+category: productivity
+short_description: Clock in, track breaks, toggle meeting mode, and watch your workday fill up.
+description: |-
+  Your workday progress, right on your desk.
+
+    Timecard turns the 72x16 front display into a live shift tracker with a progress bar that fills up as you work. Clock in, pause for breaks, flag when you are in a meeting, and see how close you are to clocking out without opening another tab.
+
+    **Controls**
+    - **Start (tap):** Clock in, pause for a Break, or resume your shift.
+    - **Start (hold):** Toggle "In a Meeting" status anytime without stopping your timer.
+    - **Wheel (while working):** Switch between Elapsed time, Remaining time, Percent complete, Estimated Clock-out time, and Clock + Timer views.
+    - **Wheel (while on Break):** Nudge your worked time up or down in 5-minute steps.
+    - **OK / Skip (click):** Reset your shift from any screen (flashes "Time Cleared!").
+    - **Back (tap):** Exit the app while keeping your progress saved.
+
+    **Smart Alerts & Automation**
+    - **Break Reminder:** Flashes "Take a Break!" if you have been working past your lunch reminder window without pausing.
+    - **Shift Warning & Celebration:** Changes color as you near the end of your workday, plays a confetti celebration when you hit 100%, and tracks overtime if you keep going.
+    - **Auto Reset:** Clears automatically the next morning so you start fresh every day.
+
+    **Settings**
+    Customize your workday length (1 to 16 hours), default display view, lunch reminder timing, end-of-shift warning window, overtime tracking, celebration toggle, and individual colors for working, meeting mode, breaks, overtime, text, and shift completion.
+changelog: |-
+  Initial release of Timecard Progress Bar (v0.1.0):
+
+  - Live 72x16 workday progress bar with elapsed, remaining, percent, estimated clock-out, and clock + timer views via the rotary wheel
+  - Break mode with 5-minute time nudges using the wheel
+  - Long-press START to toggle "In a Meeting" status without stopping your timer
+  - Quick shift reset from any screen by clicking OK/Skip (with "Time Cleared!" confirmation), plus automatic next-day resets
+  - Smart alerts including break reminders, end-of-shift warnings, overtime tracking, and a 100% confetti celebration
+  - Customizable shift length, display defaults, and colors for every state
+screenshots:
+  - screenshots/front-1.png
+back_screenshots:
+  - screenshots/back-1.png
