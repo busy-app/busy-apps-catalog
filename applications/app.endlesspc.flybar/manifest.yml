@@ -2,11 +2,11 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/theendlessgamer3-boop/flybar.git
-    commit_sha: 135a2df18df5060bff946f8d6d4df66dcf9b90bc
+    commit_sha: 990e38a3c27d6b7530ee44a3b93ec5dc54b4a561
 category: info-feeds
 short_description: "The plane flying over you right now: airline, route, aircraft and where to look."
 description: "FlyBar shows the plane flying over your home right now, like a flight board for your own sky. The front display shows the airline in its colors, the route, how far along the trip it is, the aircraft, its altitude and which way to look. A plane about to pass over gets a countdown; low planes near an airport say they are landing or just departed. Behind it is the sky over you: its colors follow the real sun from dawn to night, the sun and moon stand where they really are, and with live weather on, clouds, rain, snow, fog and storms show as they are outside. The plane overhead crosses it, drawing a contrail. The back display has a live radar of every plane nearby, next to the full details of the one overhead. Rare planes like the A380 and 747, military flights and emergencies get a colored tag and an optional cabin-style chime. The status light blinks once whenever a new plane shows up, overhead or about to pass over: in the airline's color (white if unknown), or in the tag's color for a rare plane, military flight or emergency. This is on by default; turn off \"Blink the light when a new plane arrives\" in settings to blink only for rare planes, military flights and emergencies. Nothing blinks during quiet hours. When the sky is quiet, it shows today's highlights. It finds your area automatically, or you can enter a postal code or address. Settings cover the sky background and its weather, chime volume, no-chime hours at night, quiet hours, which planes to show, the overhead radius and metric units. Free flight data from adsb.fi and adsbdb and weather from Open-Meteo, no account needed. adsb.fi and Open-Meteo only get your area rounded to about a kilometre; an address or postal code you enter is looked up with Zippopotam.us, Photon or Nominatim. What is sent where: https://github.com/theendlessgamer3-boop/flybar#privacy"
-changelog: Fixes stray errors in the BUSY Bar's log when the screen took a moment to update. Nothing else changes.
+changelog: The sky behind the text is softer, so the text stays easy to read when the sun is up. The distance page now shows an arrow pointing to the plane.
 screenshots:
   - screenshots/front-12.png
   - screenshots/front-13.png
