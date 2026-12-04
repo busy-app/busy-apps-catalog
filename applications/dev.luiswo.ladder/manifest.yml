@@ -1,0 +1,26 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/LuisWollenschneider/busybar-ladder.git
+    commit_sha: 1c9c7693dbab59abe12b23fee184d073e41d0b11  # 0.1.0
+category: games
+short_description: "Elo ladder for any game two people play: pick both players, point the wheel at the winner, watch the ranking move."
+description: "@CATALOG.md"
+controls:
+  start: "New match from the ranking; next while picking; saves the result. Hold on the ranking to reset (hold again to confirm)."
+  encoder: "Scroll the ranking, change the player, or point at the winner: left, right, or stop in the middle for a draw."
+  ok: "New match, next, save, like Start. Hold on the ranking to undo the last match (up to 20 back); OK confirms."
+  back: "Previous step, or keep things as they are. On the ranking: leave Ladder; everything is saved."
+changelog: "First release: Elo ratings for a comma-separated list of players, wins and draws, medals for the top three, odds and stakes before saving, undo of the last 20 matches."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-4.png
+  - screenshots/front-9.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-5.png
+  - screenshots/front-8.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-3.png
+  - screenshots/back-2.png
