@@ -1,0 +1,17 @@
+# Pin the complete public source SHA before copying this template into the catalog.
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/cassiodeveloper/steam-status-busybar.git
+    commit_sha: 0b53f21b9b2b3cc28e1c73ae05504193d71d20f0
+category: social
+short_description: Your Steam presence and current game on BUSY Bar. Runs without a companion.
+description: '@docs/CATALOG.md'
+changelog: |
+  Original animated pixel-art arcade, matching menu icons and native game-title
+  scrolling. Preserves direct Steam access, quiet fallback states and clean Back exit.
+screenshots:
+  - screenshots/front-1.png
+back_screenshots:
+  - screenshots/back-1.png
+
