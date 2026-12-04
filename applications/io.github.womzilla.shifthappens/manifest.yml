@@ -1,0 +1,17 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Womzilla/busybar-shift-happens.git
+    commit_sha: 410fe5a018933452d85bd05e2e79d83ea3d8f3c5
+category: productivity
+short_description: Automatic pomodoro inside your working hours, with breaks, meetings, tasks, water and timers.
+description: "# Shift Happens\n\nA pomodoro that runs by itself during your working hours: set your schedule once and the bar\ntakes care of focus blocks, breaks and long breaks every day.\n\n## What it does\n- **Automatic pomodoro** from the start to the end of your workday (25/5/15 by default, all\n  adjustable). A big countdown, a progress chip and the pomodoros of the cycle.\n- **Alerts with sound** when a break starts and when work starts again, with an optional icon\n  (31 to choose from, on one or both sides).\n- **Calendar (.ics)**: today's events in the day summary and a **meeting alert** a few minutes\n  before each one, with a countdown.\n- **Tasks and daily habits**: up to 5 tasks from Setup; the current one shows while you work,\n  the wheel switches it and the TASKS menu marks it done. Optional reset every day.\n- **Water**: count glasses with OK, a daily goal and a reminder if you have not drunk for a while.\n- **Menu (OK button)**: timer (with its own alarm volume), manual pomodoro at any time,\n  stopwatch, guided breathing, countdown to a date, world clock and the next calendar events.\n- **Brightness and volume by time slot** (work, free time, night) and reminders to move outside\n  working hours.\n\n## Buttons\n- **OK**: menu. **Top button**: day summary. **Wheel**: next/previous task on the pomodoro.\n- **Back**: close / go back.\n\n## Setup\nEverything is configured in Apps > Shift Happens > Setup on the bar's web page: schedule,\npomodoro lengths, alerts (text, icon, sound), calendar link, timer, water, brightness and\nvolume, display options and the texts on screen.\n"
+changelog: "First version in the Apps Catalog: automatic pomodoro inside working hours, alerts with icons\nand sounds, calendar with meeting alerts, tasks and habits, water tracker, timer, manual\npomodoro, stopwatch, breathing, countdown, world clock, and brightness/volume by time slot.\n"
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
+  - screenshots/4.png
+  - screenshots/5.png
+  - screenshots/6.png
+  - screenshots/7.png
