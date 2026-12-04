@@ -1,0 +1,49 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/ralphm/busybar-timer.git
+    commit_sha: 44dee5890fa431f99b3fa016408dabaab28fc372  # v1.0.0
+
+category: clocks
+
+short_description: Sub-minute countdown for quiz rounds, with encoder-set durations, amber and red warning stages, ticks and a finish cue.
+
+description: |
+  A countdown timer for running quiz rounds and other short timed activities. It runs
+  entirely on the BUSY Bar, so you keep an accurate, glanceable countdown without reaching
+  for a phone or depending on the network.
+
+  ## Controls
+  - **Main button** starts, pauses and resumes; at the finish it starts a fresh countdown.
+  - **Encoder** sets the duration on the start screen, in 5-second steps.
+  - **Back** returns to the top, or leaves the app from the start screen.
+
+  ## What you see
+  - A large white MM:SS beside a pouring hourglass, readable across a room.
+  - The last seconds flash red with ticking and a status-LED blink, like the bar's own timer.
+  - At zero, a red DONE announcement and a finish cue.
+  - Pausing lays the hourglass on its side until you resume.
+
+  ## Long countdowns
+  For sessions that run past a minute, the time can turn amber through the last warning
+  seconds and red through the last critical seconds in 5-second steps, but only when the
+  countdown started beyond those marks — so a round that begins inside one never changes
+  colour. Both stages are optional and off by default.
+
+  ## Settings
+  - **duration**: 5 s to 59:55 in 5-second steps.
+  - **warning_seconds** / **critical_seconds**: the amber and red final stages; 0 turns each off.
+  - **sound**: the ticking and finish cues on or off.
+
+  All values are stored on the device and survive a restart. The app works fully offline.
+
+changelog: |
+  First release: an accurate on-device countdown with an encoder-set duration, the red
+  final-seconds flash with ticking and a finish cue, a sideways-hourglass pause, and optional
+  amber and red warning stages for long countdowns.
+
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
