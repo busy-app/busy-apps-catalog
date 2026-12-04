@@ -1,0 +1,22 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/loke-jad/busy-bar-frigate-watcher.git
+    commit_sha: 3a2ceafc1f2db3cb5b5ab7b827e2340398a76747  # v1.0.0
+
+category: smart-home
+
+short_description: Who is approaching your desk, from Frigate face recognition
+
+description: |
+  Frigate Watcher shows who's approaching your desk, from Frigate face recognition. A camera watches the approach; Frigate recognises the face; the Bar shows the name on the front display before they arrive, with the full event detail on the back OLED. Recognised faces are green, unknown faces white, people on your do-not-disturb list red. An opt-in auto-BUSY flip starts a DO NOT DISTURB session when a listed person approaches. The Bar polls Frigate's HTTP API directly - no MQTT, no cloud, nothing leaves your network: fast while there is recent motion, slow when quiet. Settings: Frigate URL, cameras, poll intervals, alert window, DND names, auto-BUSY length.
+
+changelog: |
+  First release: Frigate person alerts with face recognition, a do-not-disturb list with opt-in auto-BUSY, and a full event view on the back screen.
+
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+
+back_screenshots:
+  - screenshots/back-1.png
