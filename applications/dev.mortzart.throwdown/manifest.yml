@@ -1,0 +1,19 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/MortzArt/throwdown.git
+    commit_sha: 62eef940498a253bd96ecb7756473536e4a1c89a
+category: games
+short_description: "Rock paper scissors against the bar: thump Start, stroke the wheel or click OK"
+description: "Throwdown is rock paper scissors against the bar. Press Start and two gloved hands count rock, paper, scissors; throw your hand during the count with a gesture: thump Start for rock, stroke the wheel for paper, click OK for scissors. You can change your mind until shoot, and nothing shows on the front until both hands open on the same frame. Then the winner's move plays out: rock smashes, paper wraps, scissors snip. The bar draws its hand at random before the count and shows it is sealed, and the back display keeps a tally of what it threw, so you can see it plays fair. Play first to 2, 3 or 5, or endless, with your streak and best kept. In the settings, the bar can also play with a favourite hand or copy your last one, so there is a pattern to find. A quick count is there for fast players."
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
