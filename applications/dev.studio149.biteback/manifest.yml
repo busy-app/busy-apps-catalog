@@ -1,0 +1,39 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Studio-149/Biteback.git
+    commit_sha: 58ebcf790f01cef5c19ce7da5974c4ba49b1fd54
+
+category: games
+short_description: "Grow a snake, blast gaps in blocks and wrap around the sides with the wheel."
+description: |
+  Turn the BUSY Bar wheel to steer a growing snake. Pick up food to get longer,
+  shoot a gap through a block, or take the long way around. Every shot keeps
+  your snake at its current length. The sides wrap and the top and bottom rails are solid.
+
+  Each bite earns 10 points. The first time you cross a gap you opened, you earn 5 more.
+  A new obstacle appears at length eight and the pace quickens at twelve.
+  The rear display shows your score and length. After a run, the front shows how
+  you did against your best score. Both records are saved on the Bar.
+
+  Biteback runs offline. Sound effects are optional in Setup.
+
+  [Watch a short gameplay clip](https://github.com/Studio-149/Biteback#gameplay-preview)
+controls:
+  start: Tap to fire a two-pixel shot. The amber pixel on the snake shows when another shot is ready.
+  encoder: Turn a detent left or right to steer relative to the snake's direction.
+  ok: Press the wheel to start, pause or resume a run, or play again after a crash.
+  back: Exit Biteback.
+changelog: |
+  First release. Steer with the wheel, shoot through blocks, wrap around the sides
+  and earn bonuses for crossing gaps and reaching length milestones. The Bar saves
+  your best score and longest snake. Gameplay sound effects are optional.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-5.png
+  - screenshots/front-2.png
+  - screenshots/front-4.png
+  - screenshots/front-3.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
