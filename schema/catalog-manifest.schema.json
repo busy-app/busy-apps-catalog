@@ -92,6 +92,24 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string"
+        },
+        "encoder": {
+          "type": "string"
+        },
+        "ok": {
+          "type": "string"
+        },
+        "back": {
+          "type": "string"
+        }
+      }
     }
   }
 }

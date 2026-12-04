@@ -4,13 +4,12 @@ from dataclasses import dataclass
 
 from tools.lib_app_id import EXAMPLES, RULE
 
-STAGES = ("manifest", "build", "package", "catalog", "device", "review")
+STAGES = ("manifest", "build", "package", "catalog", "review")
 STAGE_TITLES = {
     "manifest": "Manifest",
     "build": "Build",
     "package": "Package",
     "catalog": "Catalog",
-    "device": "Physical BAR",
     "review": "Review",
 }
 RESULTS = ("pass", "fail", "not_run")
@@ -113,6 +112,22 @@ CHECKS: tuple[Check, ...] = (
         True,
         "The changelog is a file reference, or shorter than 10 or longer than 4000 characters.",
         "Write the changelog in `manifest.yml` as inline text of 10 to 4000 characters.",
+    ),
+    Check(
+        "controls_text",
+        "manifest",
+        "Button descriptions",
+        True,
+        "A description in `controls` is a file reference, has a line break of the wrong kind, or is shorter than 2 or longer than 120 characters.",
+        "Write each button description in `manifest.yml` as inline plain text of 2 to 120 characters, or leave the button out.",
+    ),
+    Check(
+        "controls_missing",
+        "manifest",
+        "Button descriptions",
+        False,
+        "The manifest has no `controls`, so the app page will not show the How to use block.",
+        "Add `controls` with `start`, `encoder`, `ok` and `back` to describe what each button does: the app page then shows a How to use block. Ignore this note if the app does not use buttons.",
     ),
     Check(
         "official_namespace",
@@ -560,19 +575,6 @@ CHECKS: tuple[Check, ...] = (
         "The latest firmware API could not be checked.",
         "Nothing to do; the maintainers recheck before publishing.",
     ),
-    Check(
-        "bar_smoke", "device", "Application runtime on BAR", True,
-        "The application failed on the BAR: it was refused, raised an error, did not start or restarted the BAR.",
-        "Open the app log and screenshots in the hardware job artifact, fix the error and push a new commit.",
-    ),
-    Check(
-        "bar_unavailable",
-        "device",
-        "Application runtime on BAR (not run)",
-        False,
-        "The check on the real BAR was not run because of the test stand.",
-        "Nothing to do for the author: the moderator decides whether to merge without it.",
-    ),
     # review
     Check(
         "author_attestation",
@@ -602,9 +604,12 @@ CHECKS: tuple[Check, ...] = (
 
 
 REGISTRY: dict[str, Check] = {check.id: check for check in CHECKS}
-# Checks that were removed and never blocked: results recorded before their removal still
-# carry them and are read without them (the publication reads results of past PR runs).
-RETIRED = frozenset({"id_style"})
+# Checks that were removed: results recorded before their removal still carry them and are
+# read without them (the publication reads results of past PR runs). `bar_smoke` and
+# `bar_unavailable` moved to the manual bar.yml.
+RETIRED = frozenset({"id_style", "bar_smoke", "bar_unavailable"})
+# Retired checks that used to block: their `fail` is why a recorded status is `fail`.
+RETIRED_BLOCKING = frozenset({"bar_smoke"})
 
 
 def get(check_id: str) -> Check:

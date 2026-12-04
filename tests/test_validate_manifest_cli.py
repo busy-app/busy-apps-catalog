@@ -27,7 +27,7 @@ def test_cli_categories_and_lines(
     """
     data = json.loads(
         (
-            Path(__file__).parents[1] / "example/com.example.weather/manifest.yml"
+            Path(__file__).parents[1] / "example/com.example.clock/manifest.yml"
         ).read_text()
     )
     data["category"] = category
@@ -64,7 +64,7 @@ def test_invalid_folder_name(tmp_path, monkeypatch, capsys, name):
     path.parent.mkdir()
     path.write_text(
         (
-            Path(__file__).parents[1] / "example/com.example.weather/manifest.yml"
+            Path(__file__).parents[1] / "example/com.example.clock/manifest.yml"
         ).read_text()
     )
     monkeypatch.setattr("sys.argv", ["validate", str(path), "--categories-url", ""])
@@ -83,7 +83,7 @@ def test_cli_base_ref_scope(tmp_path, monkeypatch, capsys, change):
 
     repository = tmp_path / "repo"
     repository.mkdir()
-    source = Path(__file__).parents[1] / "example/com.example.weather/manifest.yml"
+    source = Path(__file__).parents[1] / "example/com.example.clock/manifest.yml"
     path = repository / "applications/app.busy.clock/manifest.yml"
     path.parent.mkdir(parents=True)
     path.write_text(source.read_text())
@@ -149,7 +149,7 @@ def test_step_summary_uses_the_comment_format(tmp_path, monkeypatch, capsys):
     path.parent.mkdir()
     path.write_text(
         (
-            Path(__file__).parents[1] / "example/com.example.weather/manifest.yml"
+            Path(__file__).parents[1] / "example/com.example.clock/manifest.yml"
         ).read_text()
     )
     summary = tmp_path / "summary.md"
@@ -158,4 +158,4 @@ def test_step_summary_uses_the_comment_format(tmp_path, monkeypatch, capsys):
     assert main() == 0
     assert "✅ Passed" in capsys.readouterr().out
     text = summary.read_text()
-    assert "✅ **Manifest** — 11 checks passed" in text
+    assert "✅ **Manifest** — 12 checks passed" in text

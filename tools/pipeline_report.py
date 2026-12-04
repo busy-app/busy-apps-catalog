@@ -10,11 +10,26 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Protocol
 
-from tools.bar import BINDING, judge, read_json, write_json
 
-from tools.check_registry import REGISTRY, RESULTS, RETIRED, STAGES, blocks, get, outcome
+from tools.check_registry import (
+    REGISTRY,
+    RESULTS,
+    RETIRED,
+    RETIRED_BLOCKING,
+    STAGES,
+    blocks,
+    get,
+    outcome,
+)
 from tools.lib_authorship import CONFIRMED, REASONS, authorship_finding, split_reason
-from tools.lib_comment import SKIP_REASONS, find_comment, render_comment, verdict
+from tools.lib_comment import (
+    NOTES,
+    SKIP_REASONS,
+    find_comment,
+    render_comment,
+    verdict,
+)
+from tools.lib_controls import KEYS as CONTROL_KEYS
 from tools.lib_github import GitHubGateway
 from tools.lib_license import ALLOWED
 from tools.lib_media import parse_view
@@ -76,6 +91,8 @@ def annotations(
     """Turn problems into check-run annotations; optional ones are warnings."""
     result = []
     for item in findings:
+        if item["id"] in NOTES:
+            continue
         check = get(item["id"])
         detail = f" ({item['detail']})" if item.get("detail") else ""
         result.append(
@@ -108,8 +125,8 @@ def publish_report(
     license_name: str | None = None,
     media: dict[str, object] | None = None,
     removal: dict[str, object] | None = None,
-    bar_media: dict[str, object] | None = None,
     authorship: str = "",
+    controls: dict[str, str] | None = None,
 ) -> None:
     """
     Publish or update a report and create a matching GitHub check run.
@@ -138,8 +155,8 @@ def publish_report(
         license_name,
         media,
         removal,
-        bar_media,
         REASONS[authorship] if authorship in CONFIRMED else "",
+        controls,
     )
     comment_id = find_comment(gateway.comments(number), bot_login)
     if comment_id is None:
@@ -180,9 +197,13 @@ def read_results(path: Path) -> list[dict[str, str]]:
         for item in checks
     ):
         raise ValueError("Invalid check finding")
+    # A retired check that failed made the status `fail` when its results were written.
+    retired_fail = any(
+        item["id"] in RETIRED_BLOCKING and item["result"] == "fail" for item in checks
+    )
     checks = [item for item in checks if item["id"] not in RETIRED]
     blocking = any(blocks(item["id"], item["result"]) for item in checks)
-    if (result["status"] == "fail") != blocking:
+    if (result["status"] == "fail") != (blocking or retired_fail):
         raise ValueError("Inconsistent check outcome")
     return [
         {"id": item["id"], "result": item["result"], "detail": item.get("detail", "")}
@@ -194,6 +215,9 @@ def read_extra(path: Path) -> dict[str, object]:
     """Read the skipped stages and the author confirmation from trusted results."""
     data = json.loads(path.read_text(encoding="utf-8"))
     skipped = data.get("skipped", []) if isinstance(data, dict) else None
+    if isinstance(skipped, list):
+        # Results of before the real-bar check moved to bar.yml name the retired stage.
+        skipped = [item for item in skipped if item != "device"]
     if not isinstance(skipped, list) or any(item not in STAGES for item in skipped):
         raise ValueError("Invalid skipped stages")
     manifest = data.get("manifest_path", "")
@@ -262,27 +286,22 @@ def read_media(path: Path) -> dict[str, object] | None:
     return parse_view(data.get("media")) if isinstance(data, dict) else None
 
 
-def read_bar_media(path: Path, run_url: str, artifact_url: str) -> dict[str, object] | None:
-    """Link only this run's BAR captures, without treating repository images as evidence."""
-    match = re.fullmatch(
-        r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/actions/runs/([1-9][0-9]*)/artifacts/[1-9][0-9]*",
-        artifact_url,
-    )
-    if not match or not artifact_url.startswith(run_url + "/artifacts/"):
+def read_controls(path: Path) -> dict[str, str] | None:
+    """
+    Read the button texts for the reviewer: known keys, strings, bounded length.
+
+    The results come from a job that ran on the pull request's manifest, so anything
+    unexpected is dropped rather than shown.
+    """
+    data = json.loads(path.read_text(encoding="utf-8"))
+    value = data.get("controls") if isinstance(data, dict) else None
+    if not isinstance(value, dict):
         return None
-    result = read_json(path).get("bar")
-    if not isinstance(result, dict) or result.get("run_id") != int(match[1]):
-        return None
-    firmware, seconds, artifacts = result.get("firmware"), result.get("observed_seconds"), result.get("artifacts")
-    version = firmware.get("version") if isinstance(firmware, dict) else None
-    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
-        return None
-    if type(seconds) is not int or not 0 <= seconds <= 60 or not isinstance(artifacts, dict):
-        return None
-    screenshots = [name for name in ("front.png", "back.png") if re.fullmatch(r"[0-9a-f]{64}", str(artifacts.get(name, "")))]
-    if not screenshots:
-        return None
-    return {"artifact_url": artifact_url, "firmware_version": version, "observed_seconds": seconds, "screenshots": screenshots}
+    return {
+        key: value[key]
+        for key in CONTROL_KEYS
+        if isinstance(value.get(key), str) and len(value[key]) <= 1000
+    }
 
 
 def read_compare_url(path: Path) -> str | None:
@@ -305,7 +324,7 @@ def read_compare_url(path: Path) -> str | None:
     return value
 
 
-def load_report_inputs(results: Path, run_url: str, artifact_url: str = "") -> dict:
+def load_report_inputs(results: Path, run_url: str) -> dict:
     """
     Everything the report needs from results.json.
 
@@ -320,7 +339,7 @@ def load_report_inputs(results: Path, run_url: str, artifact_url: str = "") -> d
             "compare_url": read_compare_url(results),
             "license_name": read_license(results),
             "media": read_media(results),
-            "bar_media": read_bar_media(results, run_url, artifact_url),
+            "controls": read_controls(results),
             "skipped": extra["skipped"],
             "author_attested": extra["author_attested"],
             "manifest_path": extra["manifest_path"],
@@ -335,80 +354,13 @@ def load_report_inputs(results: Path, run_url: str, artifact_url: str = "") -> d
             "compare_url": None,
             "license_name": None,
             "media": None,
-            "bar_media": None,
-            "skipped": ["manifest", "build", "package", "catalog", "device"],
+            "controls": None,
+            "skipped": ["manifest", "build", "package", "catalog"],
             "author_attested": False,
             "manifest_path": "",
             "skip_reason": "internal",
             "removal": None,
         }
-
-
-STAND_NOT_RUN = (
-    "The check on the real bar was not run because of the test stand; the moderator decides."
-)
-
-
-def bar_finding(request: Path, evidence: Path, head: str, run: int, attempt: int, job: str):
-    """
-    The check entry for the hardware result, and the evidence to keep (only on a pass).
-
-    Only an application fault in a result of this run fails; the stand never fails the author.
-    """
-
-    def stand(why: str):
-        return outcome("bar_unavailable", "not_run", f"{STAND_NOT_RUN} ({why}.)"), None
-
-    if job in {"cancelled", "skipped"}:
-        return stand("the BAR stand was not available or did not finish in time")
-    try:
-        expected = read_json(request)
-        if (expected.get("head_sha"), expected.get("run_id"), expected.get("run_attempt")) != (head, run, attempt):
-            return stand("the hardware request belongs to another run")
-        observed = read_json(evidence)
-    except (OSError, ValueError):
-        return stand("there is no usable result from the hardware job")
-    verdict, why = judge(observed, expected)
-    if verdict == "pass":
-        return outcome("bar_smoke", "pass"), observed
-    if verdict == "fail":
-        detail = f"Failed on the real bar: {why}. The app log and screenshots are in the hardware job artifact."
-        return outcome("bar_smoke", "fail", detail), None
-    if all(observed.get(key) == expected.get(key) for key in BINDING):
-        error = observed.get("error")
-        kind = error.get("kind") if isinstance(error, dict) else None
-        reasons = {
-            "serial_log_silent": "no native application logs were received",
-            "native_log_unavailable": "the BAR log stream over USB CLI could not be opened",
-            "native_log_closed": "the BAR log connection closed during observation",
-            "native_log_flood": "the BAR log exceeded the observation limit",
-            "native_line_too_long": "a BAR log line exceeded the observation limit",
-        }
-        if isinstance(kind, str):
-            why = reasons.get(kind, why)
-    return stand(why)
-
-
-def merge_bar(results: Path, request: Path, evidence: Path, head: str, run: int, attempt: int, job: str) -> None:
-    """Fold the same-run hardware result into the checks: pass, an application fail, or not run."""
-    try:
-        findings, data = read_results(results), read_json(results)
-    except (OSError, ValueError):
-        write_json(results, {"status": "fail", "checks": [outcome("internal_error")],
-                            "skipped": ["manifest", "build", "package", "catalog", "device"], "skip_reason": "internal"})
-        return
-    if any(blocks(i["id"], i["result"]) for i in findings) or data.get("skip_reason") == "removal":
-        data["skipped"] = list(dict.fromkeys([*data.get("skipped", []), "device"]))
-    else:
-        finding, observed = bar_finding(request, evidence, head, run, attempt, job)
-        if observed is not None:
-            data["bar"] = observed
-        # Results list only what did not pass; a pass is the evidence alone, like every other check.
-        if finding["result"] != "pass":
-            findings.append(finding)
-        data["checks"] = findings
-        data["status"] = "fail" if any(blocks(i["id"], i["result"]) for i in findings) else "pass"
-    write_json(results, data)
 
 
 def main() -> int:
@@ -424,19 +376,11 @@ def main() -> int:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--bot", default="github-actions[bot]")
     parser.add_argument("--run-url", default="")
-    parser.add_argument("--bar-result", type=Path)
-    parser.add_argument("--bar-request", type=Path)
     args = parser.parse_args()
-    if bool(args.bar_result) != bool(args.bar_request):
-        parser.error("--bar-result and --bar-request must be supplied together")
     token = os.environ.get("GITHUB_TOKEN", "")
     if args.pr < 1 or re.fullmatch(r"[0-9a-f]{40}", args.sha) is None:
         raise ValueError("Invalid pull request or commit SHA")
-    if args.bar_result:
-        merge_bar(args.results, args.bar_request, args.bar_result, args.sha,
-                  int(os.environ["GITHUB_RUN_ID"]), int(os.environ["GITHUB_RUN_ATTEMPT"]),
-                  os.environ.get("BAR_JOB_RESULT", ""))
-    inputs = load_report_inputs(args.results, args.run_url, os.environ.get("BAR_ARTIFACT_URL", ""))
+    inputs = load_report_inputs(args.results, args.run_url)
     findings = inputs.pop("findings")
     publish_report(
         GitHubGateway(args.repository, token),

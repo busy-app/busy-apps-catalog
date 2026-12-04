@@ -8,7 +8,7 @@ import yaml
 
 from tools.check_manifest import validate
 
-EXAMPLE = Path(__file__).parents[1] / "example/com.example.weather/manifest.yml"
+EXAMPLE = Path(__file__).parents[1] / "example/com.example.clock/manifest.yml"
 
 
 def manifest(tmp_path, data):

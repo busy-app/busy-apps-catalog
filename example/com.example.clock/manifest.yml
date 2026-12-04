@@ -10,6 +10,12 @@
   "category": "clocks",
   "short_description": "A small clock for catalog verification.",
   "description": "@README.md",
+  "controls": {
+    "start": "Switch between 12-hour and 24-hour time",
+    "encoder": "Change the brightness",
+    "ok": "Show the date",
+    "back": "Exit the app"
+  },
   "changelog": "Initial version.",
   "screenshots": [
     "screenshots/clock.png"

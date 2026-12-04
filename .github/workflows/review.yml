@@ -17,19 +17,19 @@ jobs:
     permissions:
       contents: read
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r tools/requirements.txt
       - name: Require write access
         env:
           GITHUB_TOKEN: ${{ github.token }}
           ACTOR: ${{ github.triggering_actor }}
           PR_INPUT: ${{ inputs.pr_number }}
-        run: |
-          set -euo pipefail
-          [[ "$PR_INPUT" =~ ^[1-9][0-9]*$ ]]
-          PERMISSION=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$ACTOR/permission" --jq .permission)
-          case "$PERMISSION" in
-            admin|maintain|write) ;;
-            *) echo "The AI review can only be started by people with write access"; exit 1 ;;
-          esac
+        run: python -m tools.authorize --what "The AI review"
   discover:
     needs: authorize
     runs-on: ubuntu-latest

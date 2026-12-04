@@ -74,7 +74,7 @@ def test_eleven_screenshots_block_and_a_missing_section_does_too(
     path.parent.mkdir()
     data = yaml.safe_load(
         (
-            Path(__file__).parents[1] / "example/com.example.weather/manifest.yml"
+            Path(__file__).parents[1] / "example/com.example.clock/manifest.yml"
         ).read_text()
     )
     for value in (["a.png"] * 11, None):
@@ -96,7 +96,7 @@ def test_application_id_rule_and_style_hint(tmp_path: Path) -> None:
     from tools.check_registry import get
 
     source = (
-        Path(__file__).parents[1] / "example/com.example.weather/manifest.yml"
+        Path(__file__).parents[1] / "example/com.example.clock/manifest.yml"
     ).read_text()
 
     def ids(name: str) -> list[dict[str, str]]:

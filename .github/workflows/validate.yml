@@ -82,7 +82,7 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r tools/requirements.txt -r e2e/requirements.txt
       - run: python -m pytest -q
-      - run: python -m tools.validate_manifest example/com.example.weather/manifest.yml --categories-url ''
+      - run: python -m tools.validate_manifest example/com.example.clock/manifest.yml --categories-url ''
   completed:
     name: validate
     if: always()

@@ -140,6 +140,33 @@
       "title": "Back Screenshots",
       "type": "array"
     },
+    "controls": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "pattern": "^$|^[^\\r\\u0000]{2,120}$",
+          "title": "Start"
+        },
+        "encoder": {
+          "type": "string",
+          "pattern": "^$|^[^\\r\\u0000]{2,120}$",
+          "title": "Encoder"
+        },
+        "ok": {
+          "type": "string",
+          "pattern": "^$|^[^\\r\\u0000]{2,120}$",
+          "title": "Ok"
+        },
+        "back": {
+          "type": "string",
+          "pattern": "^$|^[^\\r\\u0000]{2,120}$",
+          "title": "Back"
+        }
+      },
+      "title": "Controls",
+      "type": "object"
+    },
     "toolchain": {
       "minLength": 1,
       "title": "Toolchain",

@@ -1,4 +1,4 @@
-"""Merging the real-bar result into the checks results; registry; publication."""
+"""The verdict of a real-bar run, the bar comment, retired checks and publication."""
 
 import hashlib
 import io
@@ -42,15 +42,10 @@ def good() -> dict:
     }
 
 
-def run_merge(
-    tmp_path, evidence, *, job="success", request=None, checks=None, extra=None
-):
-    from tools.pipeline_report import merge_bar
+def run_merge(tmp_path, evidence, *, job="success", request=None):
+    """The verdict of `bar_verdict` for a request and an evidence file written into tmp_path."""
+    from tools.bar_report import bar_verdict
 
-    results = tmp_path / "results.json"
-    base = {"status": "pass", "checks": checks or [], "skipped": []}
-    base.update(extra or {})
-    results.write_text(json.dumps(base))
     request_path = tmp_path / "request.json"
     request_path.write_text(json.dumps(request or req()))
     ev = tmp_path / "evidence.json"
@@ -58,72 +53,24 @@ def run_merge(
         ev.write_text(json.dumps(evidence))
     elif isinstance(evidence, str):
         ev.write_text(evidence)
-    merge_bar(results, request_path, ev, HEAD, RUN, ATT, job)
-    return json.loads(results.read_text())
+    return bar_verdict(request_path, ev, HEAD, RUN, ATT, job)
 
 
-def bar_checks(data):
-    return [c for c in data["checks"] if c["id"] in ("bar_smoke", "bar_unavailable")]
+def assert_not_run(verdict):
+    assert verdict.kind == "stand" and verdict.observed is None
+    assert verdict.detail.startswith(NOT_RUN) and "Traceback" not in verdict.detail
 
 
-def assert_not_run(data):
-    (check,) = bar_checks(data)
-    assert (check["id"], check["result"]) == ("bar_unavailable", "not_run")
-    assert check["detail"].startswith(NOT_RUN) and "Traceback" not in check["detail"]
-    assert data["status"] == "pass"
-
-
-def assert_app_fail(data):
-    (check,) = bar_checks(data)
-    assert check["id"] == "bar_smoke" and check["result"] == "fail"
-    assert check["detail"].strip()
-    assert data["status"] == "fail"
-    return check
+def assert_app_fail(verdict):
+    assert verdict.kind == "fail" and verdict.observed is None
+    assert verdict.detail.strip()
+    return verdict
 
 
 def test_full_pass(tmp_path):
     ev = good()
-    data = run_merge(tmp_path, ev)
-    # A pass is not a finding: the comment would show it as a problem row and call the run
-    # "passed with warnings" (seen on busy-apps-catalog#9).
-    assert bar_checks(data) == []
-    assert data["bar"] == ev and data["status"] == "pass"
-
-
-def test_a_bar_pass_renders_as_a_clean_pass(tmp_path):
-    from tools.lib_comment import passed_count, verdict
-    from tools.pipeline_report import read_results
-
-    data = run_merge(tmp_path, good())
-    findings = read_results(tmp_path / "results.json")
-    assert verdict(findings) == "pass"
-    assert passed_count("device", findings) == 1
-    assert data["bar"]
-
-
-def test_existing_block_skips_bar(tmp_path):
-    data = run_merge(
-        tmp_path,
-        good(),
-        checks=[{"id": "build", "result": "fail"}],
-        extra={"status": "fail"},
-    )
-    assert "device" in data["skipped"] and bar_checks(data) == []
-    assert data["status"] == "fail"
-
-
-def test_removal_skips_bar(tmp_path):
-    data = run_merge(tmp_path, good(), extra={"skip_reason": "removal"})
-    assert "device" in data["skipped"] and bar_checks(data) == []
-
-
-def test_request_of_another_run(tmp_path):
-    other = {**req(), "run_id": RUN + 1}
-    assert_not_run(run_merge(tmp_path, good(), request=other))
-    other = {**req(), "head_sha": "d" * 40}
-    assert_not_run(run_merge(tmp_path, good(), request=other))
-    other = {**req(), "run_attempt": 2}
-    assert_not_run(run_merge(tmp_path, good(), request=other))
+    verdict = run_merge(tmp_path, ev)
+    assert verdict.kind == "pass" and verdict.observed == ev and verdict.detail == ""
 
 
 @pytest.mark.parametrize(
@@ -165,7 +112,7 @@ def test_application_faults_block(tmp_path, mutate):
     if "error" in ev and not ev["error"]:
         del ev["error"]
     check = assert_app_fail(run_merge(tmp_path, ev, job="failure"))
-    assert "app log and screenshots" in check["detail"]
+    assert check.detail.startswith("Failed on the real bar: ")
 
 
 def test_app_fault_not_hidden_by_job_failure_or_success(tmp_path):
@@ -196,9 +143,8 @@ def test_detail_has_no_secret(tmp_path):
             "message": "token=SECRET-ZQ-TOKEN Authorization: Bearer SECRET-ZQ-TOKEN",
         },
     }
-    data = run_merge(tmp_path, ev)
-    check = assert_app_fail(data)
-    assert "SECRET-ZQ-TOKEN" not in json.dumps(check) and "bar" not in data
+    check = assert_app_fail(run_merge(tmp_path, ev))
+    assert "SECRET-ZQ-TOKEN" not in check.detail
 
 
 @pytest.mark.parametrize("evidence", [None, "not json {", "[1, 2]", '"text"', "null"])
@@ -304,25 +250,54 @@ def test_unsure_failure(tmp_path):
 def test_incomplete_pass_is_never_pass(tmp_path, mutate):
     ev = good()
     mutate(ev)
-    data = run_merge(tmp_path, ev)
-    assert all(c["result"] != "pass" for c in bar_checks(data))
+    assert run_merge(tmp_path, ev).kind != "pass"
 
 
-# ---- registry ---------------------------------------------------------------
+# ---- retired checks ---------------------------------------------------------
 
 
-def test_registry_bar_checks():
-    from tools.check_registry import ICON_WARN, REGISTRY, STAGES, blocks, icon
+def test_the_real_bar_checks_are_retired():
+    from tools.check_registry import REGISTRY, RETIRED, STAGES
 
-    assert blocks("bar_smoke", "fail") is True
-    assert REGISTRY["bar_smoke"].required is True
-    unavailable = REGISTRY["bar_unavailable"]
-    assert unavailable.stage == "device" and "device" in STAGES
-    assert unavailable.required is False
-    assert blocks("bar_unavailable", "not_run") is False
-    assert icon("bar_unavailable", "not_run") == ICON_WARN
-    assert unavailable.title != REGISTRY["bar_smoke"].title
-    assert unavailable.problem.strip() and unavailable.fix.strip()
+    assert {"bar_smoke", "bar_unavailable"} <= RETIRED
+    assert "bar_smoke" not in REGISTRY and "bar_unavailable" not in REGISTRY
+    assert "device" not in STAGES
+
+
+@pytest.mark.parametrize(
+    ("document", "status"),
+    [
+        ({"status": "pass", "checks": [{"id": "bar_smoke", "result": "pass"}]}, "pass"),
+        (
+            {"status": "pass", "checks": [{"id": "bar_unavailable", "result": "not_run"}]},
+            "pass",
+        ),
+        ({"status": "fail", "checks": [{"id": "bar_smoke", "result": "fail"}]}, "fail"),
+    ],
+)
+def test_results_recorded_with_the_bar_check_are_still_read(tmp_path, document, status):
+    from tools.pipeline_report import read_extra, read_results
+
+    path = tmp_path / "results.json"
+    path.write_text(json.dumps({**document, "skipped": ["device"]}))
+    assert read_results(path) == []
+    assert read_extra(path)["skipped"] == []
+
+
+def test_a_retired_fail_does_not_excuse_other_inconsistencies(tmp_path):
+    from tools.pipeline_report import read_results
+
+    path = tmp_path / "results.json"
+    path.write_text(json.dumps({"status": "fail", "checks": []}))
+    with pytest.raises(ValueError, match="Inconsistent"):
+        read_results(path)
+
+
+def test_the_comment_of_the_checks_has_no_physical_bar_stage():
+    from tools.lib_comment import render_checks
+
+    text = "\n".join(render_checks([]))
+    assert "Physical BAR" not in text
 
 
 # ---- publication ------------------------------------------------------------
@@ -443,6 +418,22 @@ def test_publication_rejects_foreign_bar(tmp_path, make_png):
         )
 
 
+@pytest.mark.parametrize("checks", [
+    [{"id": "bar_smoke", "result": "pass"}],
+    [{"id": "bar_unavailable", "result": "not_run"}],
+])
+def test_publication_of_a_pr_checked_with_the_bar_check(tmp_path, make_png, checks):
+    """Results written when the bar was part of the pipeline still publish."""
+    build_dir, manifest = make_build(tmp_path, make_png)
+    data = publish(
+        tmp_path,
+        build_dir,
+        manifest,
+        {"status": "pass", "checks": checks, "skipped": ["device"]},
+    )
+    assert data["alias"] == "app.busy.clock"
+
+
 def test_read_results_without_bar_check(tmp_path):
     from tools.pipeline_report import read_results
 
@@ -534,11 +525,3 @@ def test_application_fault_directly():
     )
 
 
-def test_comment_counts_do_not_call_a_not_run_a_pass():
-    from tools.lib_comment import passed_count
-
-    not_run = [{"id": "bar_unavailable", "result": "not_run"}]
-    failed = [{"id": "bar_smoke", "result": "fail"}]
-    assert passed_count("device", not_run) == 0
-    assert passed_count("device", failed) == 0
-    assert passed_count("device", []) == 1

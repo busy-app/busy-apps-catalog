@@ -9,7 +9,7 @@ import pytest
 from tools.pipeline_prepare import PullSkip, prepare
 
 VALID = (
-    Path(__file__).parents[1] / "example/com.example.weather/manifest.yml"
+    Path(__file__).parents[1] / "example/com.example.clock/manifest.yml"
 ).read_bytes()
 SHA = "a" * 40
 STATUS = {"A": "added", "M": "modified", "D": "removed"}

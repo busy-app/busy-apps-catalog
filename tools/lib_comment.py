@@ -1,9 +1,11 @@
 """Render and identify the catalog checks comment for a pull request."""
 
+import re
 from collections.abc import Mapping, Sequence
 from urllib.parse import quote, urlsplit
 
 from tools.check_registry import REGISTRY, STAGE_TITLES, STAGES, blocks, get, icon
+from tools.lib_controls import KEYS as CONTROL_KEYS
 from tools.lib_media import render_media
 
 MARKER = "<!-- catalog-checks -->"
@@ -31,12 +33,14 @@ SKIP_REASONS = {
     "internal": "the checks could not finish",
     "removal": "nothing is built when an app is removed",
 }
+# Notes for the author: shown in their own section, never a warning, never counted.
+NOTES = {"controls_missing"}
 UNCOUNTED = {
     "authorship",
+    *NOTES,
     "internal_error",
     "removal_not_owner",
     "removal_not_published",
-    "bar_unavailable",
     "origin_moved",
 }
 REVIEWER_NOTE = (
@@ -65,7 +69,13 @@ def verdict(findings: Sequence[Mapping[str, str]]) -> str:
     """Reduce findings to `fail` (a required check broke), `warn` or `pass`."""
     if any(blocks(item["id"], item["result"]) for item in findings):
         return "fail"
-    return "warn" if any(item["result"] != "pass" for item in findings) else "pass"
+    return (
+        "warn"
+        if any(
+            item["result"] != "pass" and item["id"] not in NOTES for item in findings
+        )
+        else "pass"
+    )
 
 
 def stage_order(stage: str) -> list[str]:
@@ -83,8 +93,6 @@ def passed_count(stage: str, items: Sequence[Mapping[str, str]]) -> int:
     if stage == "build" and items:
         return min(order.index(item["id"]) for item in items)
     failed = {item["id"] for item in items}
-    if "bar_unavailable" in failed:
-        failed.add("bar_smoke")  # not run is not a pass
     return len([check_id for check_id in order if check_id not in failed])
 
 
@@ -133,7 +141,7 @@ def render_checks(
     """
     reported: dict[str, list[Mapping[str, str]]] = {}
     for item in findings:
-        if item["result"] != "pass":
+        if item["result"] != "pass" and item["id"] not in NOTES:
             reported.setdefault(get(item["id"]).stage, []).append(item)
     lines = [HEADLINES[verdict(findings)], ""]
     for stage in stages:
@@ -194,8 +202,8 @@ def render_comment(
     license_name: str | None = None,
     media: Mapping[str, object] | None = None,
     removal: Mapping[str, object] | None = None,
-    bar_media: Mapping[str, object] | None = None,
     confirmed_access: str = "",
+    controls: Mapping[str, str] | None = None,
 ) -> str:
     """
     Render all checks into one concise PR comment.
@@ -206,21 +214,21 @@ def render_comment(
     if removal is not None:
         lines = [MARKER, "## Checks", "", *render_removal_checks(findings)]
         return "\n".join([*lines, *render_removal(removal)]) + "\n"
-    # The real-bar check is off in prod (see pipeline.yml), so the "Physical BAR" stage is not
-    # shown: with no result it would read as passed. To turn it back on, render all STAGES again.
     lines = [
         MARKER,
         "## Checks",
         "",
-        *render_checks(findings, skipped, skip_reason=skip_reason,
-                       stages=tuple(stage for stage in STAGES if stage != "device")),
+        *render_checks(findings, skipped, skip_reason=skip_reason),
     ]
     notes = ([f"- {authorship_note(confirmed_access)}"] if author_attested else []) + (
         [f"- License: {license_name}"] if license_name else []
     )
-    if notes:
+    if notes or controls:
         lines.extend(["", "### For the reviewer", "", *notes])
-    lines.extend(render_media(media, bar_media))
+    if controls:
+        lines.extend(render_controls(controls))
+    lines.extend(render_notes(findings))
+    lines.extend(render_media(media))
     if inventory:
         lines.extend(["", "### Package", "", *package_summary(inventory)])
     if compare_url:
@@ -236,6 +244,34 @@ def render_comment(
                 ["", "### Changes", "", f"[Compare with previous version]({safe_url})"]
             )
     return "\n".join(lines) + "\n"
+
+
+def escape_markup(value: str) -> str:
+    """Author text for the bot comment: no links, images, mentions or emphasis."""
+    value = escape_text(value)
+    return re.sub(
+        r"(&#?\w+;)|([\[\]()!@*_#~:])",
+        lambda m: m.group(1) or f"&#{ord(m.group(2))};",
+        value,
+    )
+
+
+def render_controls(controls: Mapping[str, str]) -> list[str]:
+    """The button descriptions the author wrote; empty ones are shown as not described."""
+    lines = ["", "Button descriptions (How to use):", ""]
+    for key in CONTROL_KEYS:
+        if key in controls:
+            text = escape_markup(controls[key]) or "_not described_"
+            lines.append(f"- **{key}:** {text}")
+    return lines
+
+
+def render_notes(findings: Sequence[Mapping[str, str]]) -> list[str]:
+    """Notes for the author: informative, they never change the verdict."""
+    notes = [get(item["id"]) for item in findings if item["id"] in NOTES]
+    if not notes:
+        return []
+    return ["", "### Note", "", *[f"- {trusted(check.fix)}" for check in notes]]
 
 
 def authorship_note(confirmed_access: str) -> str:

@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 
 from tools.check_registry import outcome
 from tools.lib_app_id import MANIFEST_PATH, is_valid
+from tools.lib_controls import controls_findings
 from tools.lib_http import ACCESS_REFUSED, AccessRefused, HttpError, request
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schema" / "catalog-manifest.schema.json"
@@ -241,6 +242,7 @@ def validate(path: Path, folder: str | None = None) -> Findings:
         *findings,
         *reference_findings(manifest),
         *text_findings(manifest),
+        *controls_findings(manifest),
         *source_findings(manifest, folder),
         *media_path_findings(manifest),
     ]

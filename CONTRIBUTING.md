@@ -37,7 +37,7 @@ Checks run on every commit in your pull request. If a check fails, you'll see th
 
 ### Step 5. Review
 
-A moderator reviews your app, usually within 1–2 business days. They can approve it, request changes, or reject it.
+A moderator reviews your app, usually within 1–2 business days. They can approve it, request changes, or reject it. The moderator may also run your app on a real BUSY Bar; the result appears as a separate comment in your pull request.
 
 If GitHub doesn't show that you own the app's repository or are a collaborator on it, the `Write access` check shows a warning, and the moderator asks you to prove write access in the pull request.
 
@@ -93,6 +93,13 @@ short_description: <text>
 description: |
   <text>
 
+# What each button does in your app, for the How to use block on the app page. Plain text in English, 2 to 120 characters per button, line breaks allowed
+controls:
+  start: <text>
+  encoder: <text>
+  ok: <text>
+  back: <text>
+
 # What's new in this version: inline text, 10 to 4000 characters (no file references)
 changelog: |
   <text>
@@ -106,11 +113,14 @@ back_screenshots:
   - screenshots/back-1.png
 ```
 
-- All fields are required except `subdir` and `back_screenshots`.
+- All fields are required except `subdir`, `back_screenshots` and `controls`.
+- `controls` fills the How to use block on your app page: a card per button with what it does. Without `controls` the page shows no such block, so describe the buttons your app uses.
 - Don't add `name`, `id`, `version`, `author` or `icon`: we take them from your app package. The `description` field in `appmeta/manifest.json` isn't used by the Catalog.
 - The app author is the owner of the GitHub repository.
 - `description` can be taken from a Markdown file in your app folder: write `@README.md` (a path inside the app folder). `changelog` and `short_description` must be written as text in the manifest; file references aren't supported there.
 - `description` and `changelog` support basic Markdown: level 1–2 headings, bold, italic, lists, and links. `short_description` is plain text.
+- `controls` keys match `event.key` in the JS API: `start` is the Start button, `encoder` is the wheel (turn and press), `ok` is the OK button, `back` is the Back button. Any of the four can be left out or set to `""`: that button gets no card. An unknown key fails the check. One description can cover several actions: press, double press, hold, or a combination with another button.
+- Write `controls` texts in English, as plain text without Markdown. Each text is written in the manifest itself (no `@file`), 2 to 120 characters after trimming spaces; `\n` is allowed, carriage returns aren't.
 - Texts over the limit fail the check. We don't cut them.
 - Screenshot and back screenshot paths are relative to the app folder at `commit_sha` and can't point outside it.
 - Each app can have only one category. The first publication sets it, changes to `category` in later versions are ignored. We may change your app's category.
@@ -123,6 +133,7 @@ back_screenshots:
 | `short_description` | 10–120 characters, one line |
 | `description` | 50–4000 characters (counted after `@file` is read) |
 | `changelog` | 10–4000 characters, inline text |
+| `controls.<button>` | 2–120 characters, inline plain text, or `""` for no description |
 | `screenshots` | 1–10 PNG, 72×16, up to 2 MB |
 | front icon | PNG 8×8, optional |
 | `category` | exactly one, required |

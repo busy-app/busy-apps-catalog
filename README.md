@@ -27,7 +27,7 @@ Findings print as `::error` / `::warning` lines; exit code 0 means the manifest 
 
 Read the [Contribution Guide](CONTRIBUTING.md) and [Terms for Authors](TERMS.md).
 
-The [example manifest](example/com.example.weather/manifest.yml) is a complete example of a manifest.
+The [example manifest](example/com.example.clock/manifest.yml) is a complete example of a manifest.
 
 Questions: [BUSY Support](https://support.busy.app/hc/en-us).
 

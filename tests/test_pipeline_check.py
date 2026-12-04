@@ -141,7 +141,7 @@ def test_copied_manifest_location_is_not_checked_from_its_path(tmp_path: Path) -
     copy.parent.mkdir()
     copy.write_bytes(
         (
-            Path(__file__).parents[1] / "example/com.example.weather/manifest.yml"
+            Path(__file__).parents[1] / "example/com.example.clock/manifest.yml"
         ).read_bytes()
     )
     result = stage_results(None, "app.busy.clock", manifest=copy)

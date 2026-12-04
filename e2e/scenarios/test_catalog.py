@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -436,19 +437,68 @@ def test_e2e_12_environment_isolation(run):
     assert reply.status == 404, "Dev application leaked into stage"
 
 
+def bar_comment(run, submission) -> str:
+    """The bot's real-bar comment of the PR ("" until there is one)."""
+    comments = run.author.collection(
+        f"repos/{run.repo}/issues/{submission['number']}/comments"
+    )
+    found = [
+        row["body"]
+        for row in comments
+        if row.get("user", {}).get("type") == "Bot"
+        and "<!-- busy-catalog-bar -->" in row["body"]
+    ]
+    assert len(found) <= 1, f"Expected one real bar comment, found {len(found)}"
+    return found[0] if found else ""
+
+
 @pytest.mark.task("10.28-12")
 def test_e2e_13_real_bar_report(run):
     """
-    Require real-device firmware, installation and both-display screenshot evidence.
+    Require real-device firmware and both-display screenshot evidence from a manual run.
 
-    Use the longer device-test deadline without changing other CI waits.
+    The bar is not part of the pipeline: a maintainer starts `bar.yml` for the open PR
+    (11.30-2). The longer device-test deadline applies to this wait only.
     """
     submission = run.submit("valid")
-    comment = wait_for(
+    timeout = float(os.getenv("E2E_REAL_TIMEOUT_S", "1800"))
+    # The pipeline run must have finished (its results artifact is uploaded after the checks
+    # comment), so a refused start is asked again a few times.
+    wait_for(
         lambda: run.comment(submission),
-        lambda value: "Run on real bar" in value,
-        "Run on real bar report",
-        float(os.getenv("E2E_REAL_TIMEOUT_S", "1800")),
+        lambda value: bool(value),
+        "Checks comment",
+        timeout,
     )
-    for evidence in ["firmware", "install", "front", "back"]:
+    comment = ""
+    for _ in range(4):
+        subprocess.run(
+            [
+                "gh",
+                "workflow",
+                "run",
+                "bar.yml",
+                "--repo",
+                run.repo,
+                "--ref",
+                "main",
+                "-f",
+                f"pr_number={submission['number']}",
+            ],
+            env=run.author.environment,
+            check=True,
+            timeout=60,
+            capture_output=True,
+        )
+        comment = wait_for(
+            lambda: bar_comment(run, submission),
+            lambda value: bool(value),
+            "Real bar comment",
+            timeout,
+        )
+        if "Not started" not in comment:
+            break
+        time.sleep(60)
+    assert "Passed on the real bar" in comment, comment
+    for evidence in ["firmware", "front", "back"]:
         assert evidence in comment.lower(), f"Missing real bar evidence: {evidence}"

@@ -70,7 +70,7 @@ def test_review_is_manual_authorized_and_keeps_secrets_out_of_discovery() -> Non
     assert set(workflow["on"]) == {"workflow_dispatch"}
     jobs = workflow["jobs"]
     assert jobs["authorize"]["if"] == "github.ref == 'refs/heads/main'"
-    assert "collaborators/$ACTOR/permission" in str(jobs["authorize"])
+    assert "tools.authorize" in str(jobs["authorize"])
     assert jobs["discover"]["needs"] == "authorize"
     assert jobs["review"]["needs"] == "discover"
     for name in ("authorize", "discover"):
@@ -124,7 +124,7 @@ def test_pipeline_runs_on_any_validate_outcome_and_always_reports() -> None:
     jobs = workflow["jobs"]
     assert "conclusion" not in jobs["prepare"]["if"]
     assert "always()" in jobs["report"]["if"]
-    assert set(jobs["report"]["needs"]) == {"prepare", "build", "check", "bar"}
+    assert set(jobs["report"]["needs"]) == {"prepare", "build", "check"}
     for name in ("prepare", "check", "report"):
         checkout = next(
             step
@@ -168,7 +168,8 @@ def test_pipeline_branch_previews_cannot_authorize_publication() -> None:
     assert len(uploads) == 1
     assert uploads[0]["with"]["name"].startswith("preview-results-")
     assert uploads[0]["if"] == "always()"
-    assert jobs["bar"]["permissions"] == {}
+    assert "BusyBarTest" not in path.read_text()  # the real bar check is bar.yml
+    assert "bar" not in jobs and "bar-watchdog" not in jobs
 
 
 def test_no_bare_exceptions_on_author_data() -> None:
@@ -299,38 +300,60 @@ def test_access_secrets_only_in_steps_that_call_the_backend() -> None:
                 )
 
 
-def test_bar_has_both_time_limits_and_only_the_watchdog_may_cancel() -> None:
-    """A queued bar must not hold the checks for a day; the cancelling job is minimal."""
+def bar_workflow() -> tuple[str, dict]:
+    path = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "bar.yml"
+    text = path.read_text()
+    return text, yaml.load(text, Loader=yaml.BaseLoader)
+
+
+def test_bar_is_manual_authorized_and_has_both_time_limits() -> None:
+    """Only people with write access start it, from main; a queued bar is cancelled."""
     from tools.bar_watchdog import BAR_QUEUE_TIMEOUT
 
-    path = (
-        Path(__file__).resolve().parents[1] / ".github" / "workflows" / "pipeline.yml"
-    )
-    workflow = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
+    text, workflow = bar_workflow()
+    assert set(workflow["on"]) == {"workflow_dispatch"}
+    assert workflow["permissions"] == {}
+    assert workflow["concurrency"]["cancel-in-progress"] == "false"
+    assert "catalog-bar-${{ inputs.pr_number }}" in workflow["concurrency"]["group"]
     jobs = workflow["jobs"]
+    assert jobs["authorize"]["if"] == "github.ref == 'refs/heads/main'"
+    assert "tools.authorize" in str(jobs["authorize"])
+    assert jobs["discover"]["needs"] == "authorize"
+    assert jobs["bar"]["needs"] == "discover" and jobs["bar"]["runs-on"] == "BusyBarTest"
     assert jobs["bar"]["timeout-minutes"] == "20"
+    assert jobs["bar"]["permissions"] == {}
     watchdog = jobs["bar-watchdog"]
-    # It outlives the queue limit a little, and starts and stops with the same condition as the bar.
     assert int(watchdog["timeout-minutes"]) * 60 > BAR_QUEUE_TIMEOUT
-    assert jobs["bar"]["if"] in watchdog["if"] and "check" in watchdog["needs"]
-    assert (
-        "refs/heads/{0}" in watchdog["if"]
-    )  # writing jobs run on the default branch only
     assert watchdog["permissions"] == {"actions": "write", "contents": "read"}
-    text = str(watchdog)
-    assert (
-        "secrets." not in text and "head_sha" not in text and "pull_request" not in text
-    )
+    wd_text = str(watchdog)
+    assert "secrets." not in wd_text and "head_sha" not in wd_text
     checkout = next(s for s in watchdog["steps"] if "checkout" in s.get("uses", ""))
     assert checkout["with"]["persist-credentials"] == "false"
-    assert (
-        "default_branch" in checkout["with"]["ref"]
-        or "github.sha" in checkout["with"]["ref"]
-    )
+    assert "secrets." not in text
+
+
+def test_bar_only_the_report_writes_and_only_the_watchdog_cancels() -> None:
+    """Minimal rights: the bar and discover write nothing; the comment is the report's."""
+    _, workflow = bar_workflow()
+    jobs = workflow["jobs"]
+    assert jobs["report"]["permissions"] == {"contents": "read", "pull-requests": "write"}
     for name, job in jobs.items():
+        permissions = job.get("permissions", {})
+        if name != "report":
+            assert "pull-requests" not in permissions or permissions["pull-requests"] == "read", name
         if name != "bar-watchdog":
-            assert "actions" not in job.get("permissions", {}), name
-    assert "bar" in jobs["report"]["needs"] and "always()" in jobs["report"]["if"]
+            assert "actions" not in permissions or permissions["actions"] == "read", name
+    report = jobs["report"]
+    assert "always()" in report["if"] and set(report["needs"]) == {"discover", "bar"}
+    # The bar runs trusted tools from the artifact of this run, never anything of the PR.
+    assert "pull_request" not in str(jobs["bar"]).replace("pull_request_number", "")
+
+
+def test_the_manual_workflows_share_one_authorize_script() -> None:
+    directory = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+    for name in ("bar.yml", "review.yml"):
+        text = (directory / name).read_text()
+        assert "python -m tools.authorize" in text and "collaborators/" not in text, name
 
 
 def test_publish_reports_a_failed_discovery_once_the_pr_is_known() -> None:

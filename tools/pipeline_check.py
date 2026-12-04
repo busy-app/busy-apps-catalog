@@ -8,12 +8,11 @@ from pathlib import Path
 
 import yaml
 
-from tools.bar import digest, validate_request, write_json
-
 from tools.check_catalog import HttpCatalogSource, compare_catalog_with_diff
 from tools.check_manifest import check_manifest
 from tools.check_package import check_package
 from tools.check_registry import REGISTRY, blocks, outcome
+from tools.lib_controls import normalize_controls
 from tools.lib_license import ALLOWED
 from tools.lib_media import build_view
 from tools.lib_tar import load_json_member
@@ -72,7 +71,24 @@ def manifest_findings(manifest: Path, catalog_url: str, app_id: str) -> list[dic
     categories = (
         f"{catalog_url.rstrip('/')}/api/catalog/v1/categories" if catalog_url else ""
     )
-    return check_manifest(manifest, categories, folder=app_id)
+    findings = check_manifest(manifest, categories, folder=app_id)
+    parsed = read_yaml(manifest)
+    if isinstance(parsed, dict) and "controls" not in parsed:
+        findings.append(outcome("controls_missing", "fail"))
+    return findings
+
+
+def read_yaml(path: Path) -> object:
+    """The parsed manifest, or None when it cannot be read (the checks report that)."""
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, yaml.YAMLError):
+        return None
+
+
+def controls_summary(manifest: Path | None) -> dict[str, str] | None:
+    """The button texts for the reviewer's part of the comment; None without `controls`."""
+    return normalize_controls(read_yaml(manifest)) if manifest else None
 
 
 def source_location(build_dir: Path) -> tuple[str, str]:
@@ -216,6 +232,7 @@ def stage_results(
         "checks": findings,
         "inventory": inventory,
         "media": media,
+        "controls": controls_summary(manifest),
         "skipped": skipped,
         "author_attested": author_attested,
         "manifest_path": f"applications/{app_id}/manifest.yml",
@@ -238,7 +255,6 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--app-id", required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--bar-request", type=Path)
     args = parser.parse_args()
     args.output.write_text(
         json.dumps(
@@ -256,16 +272,6 @@ def main() -> int:
         + "\n",
         encoding="utf-8",
     )
-    if args.bar_request and args.build_dir and json.loads(args.output.read_text(encoding="utf-8"))["status"] == "pass":
-        _, meta = package_inventory(args.build_dir / "package.tgz", args.app_id)
-        request = {"app_id": args.app_id, "version": meta["version"],
-                   "package_sha256": digest(args.build_dir / "package.tgz"),
-                   "head_sha": os.environ["HEAD_SHA"], "run_id": int(os.environ["GITHUB_RUN_ID"]),
-                   "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"])}
-        validate_request(request)
-        write_json(args.bar_request, request)
-        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
-            output.write("bar_eligible=true\n")
     return 0
 
 

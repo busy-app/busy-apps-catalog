@@ -1,4 +1,4 @@
-"""Cancel the pipeline run if the real-bar job waits in the queue for too long."""
+"""Cancel the bar.yml run if the real-bar job waits in the queue for too long."""
 
 import os
 import sys
@@ -7,7 +7,7 @@ from collections.abc import Callable, Mapping
 
 from tools.lib_http import HttpError, request
 
-# The one place for the queue limit. The job's own run limit is `timeout-minutes` in pipeline.yml.
+# The one place for the queue limit. The job's own run limit is `timeout-minutes` in bar.yml.
 BAR_QUEUE_TIMEOUT = 30 * 60
 POLL_SECONDS = 30
 BAR_JOB = "bar"

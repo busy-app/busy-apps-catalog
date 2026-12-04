@@ -15,6 +15,7 @@ from tools.bar import digest, read_json, validate_result
 
 from tools.check_manifest import category_aliases
 from tools.check_package import check_package
+from tools.lib_controls import normalize_controls
 from tools.check_png import BACK_SCREENSHOT as BACK_SCREENSHOT_RULES
 from tools.check_png import ICON_BACK, ICON_FRONT, validate_png
 from tools.check_png import SCREENSHOT as SCREENSHOT_RULES
@@ -150,6 +151,14 @@ def checked_icons(build_dir: Path) -> tuple[Path, Path]:
     return icon, back
 
 
+def with_approved_controls(original_data: dict, resolved: dict) -> dict:
+    """The resolved manifest whose `controls` come from the approved one, not the build."""
+    result = {key: value for key, value in resolved.items() if key != "controls"}
+    if "controls" in original_data:
+        result["controls"] = original_data["controls"]
+    return result
+
+
 def notice_data(
     build_dir: Path,
     output: Path,
@@ -192,6 +201,9 @@ def notice_data(
             artifact(media / name, "assets", ".png", output)
             for name in back_screenshots
         ]
+    controls = normalize_controls(resolved)
+    if controls is not None:
+        data["controls"] = controls
     if ci_run_url:
         data["ci_run_url"] = ci_run_url
     if icon.exists():
@@ -221,8 +233,8 @@ def prepare_publication(
     """
     original_data, resolved = read_approved_inputs(build_dir, results, original)
     package_path = verify_package(build_dir, resolved, expected_app_id)
-    # The real-bar check is required in a PR but not for publication: absent is fine,
-    # a present result must still belong to this package.
+    # The real-bar check is manual and not a condition of publication: absent is fine. Results
+    # of before it moved to bar.yml may carry evidence; it must still belong to this package.
     evidence = read_json(results).get("bar")
     if evidence is not None:
         if not isinstance(evidence, dict):
@@ -252,7 +264,7 @@ def prepare_publication(
     data = notice_data(
         build_dir,
         output,
-        resolved,
+        with_approved_controls(original_data, resolved),
         source,
         (author or owner, pr_number, head_sha, merge_sha, approved_by, ci_run_url),
         (package_path, screenshots, back_screenshots, icon, back),
