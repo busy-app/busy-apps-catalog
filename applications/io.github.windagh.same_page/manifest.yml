@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 6743cc24c4ac466210135565d7bb6bee120bcb9b  # v1.0.0
+    commit_sha: 13afdfaa98e75c55427fc511d6ab0e16c2ec3d5b  # v1.0.1
     subdir: same_page
 
 category: social
@@ -12,7 +12,7 @@ short_description: A party game for a group. The clue-giver peeks at a hidden sp
 description: "@CATALOG.md"
 
 changelog: |
-  First release: a guessing game for a group round the desk. A band of light hides a target behind a shutter; the clue-giver peeks with Start and gives one clue, the others turn the knob to move a marker, and Start then opens the shutter for the reveal, which scores 4, 3, 2 or 0 points with a verdict staged in its own way. OK deals a new round at any time. The app opens on its main screen, where the knob chooses WORDS (159 pairs of opposites in three lists) or BLANK (a scale of your own), Start plays, pressing the knob (OK) opens the guide and Back leaves. Cues on screen for every step, eight sets of colours, three target widths, a running total, a prompt on the back screen that never shows the target, a five-page guide on first use, and a Start over setting.
+  The closed door is now frosted glass with a slow sweep of light. On reveal, light gathers at the marker and the frost melts outward from it; on close, it grows back in from both ends. A new card cover. Fix: a turn of the knob while the Back card opens is no longer lost, so Start always takes the option the card shows.
 
 screenshots:
   - screenshots/1.png
