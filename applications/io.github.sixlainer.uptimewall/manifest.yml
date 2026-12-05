@@ -1,0 +1,19 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Sixlainer/uptimewall.git
+    commit_sha: 715dff2b8a0e3b8baa58f56f3c5d0565cae24dba
+category: dev-monitoring
+short_description: "A wall of your Uptime Kuma monitors: one block each, and an alarm when one goes down."
+description: "@DESCRIPTION.md"
+controls:
+  start: "On a down monitor: hide it until it is up again. Anywhere else: check Uptime Kuma right now"
+  encoder: "Go through the down monitors, the wall and every monitor"
+  ok: "On a monitor: switch between the summary and the response graph"
+  back: "Leave the app"
+changelog: "First release: the wall, alarm animation and sound, monitor pages with a response graph and a demo."
+screenshots:
+  - screenshots/wall.png
+  - screenshots/down.png
+  - screenshots/monitor.png
+  - screenshots/graph.png
