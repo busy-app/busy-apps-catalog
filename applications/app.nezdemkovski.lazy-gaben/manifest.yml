@@ -1,0 +1,36 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/nezdemkovski/busy-bar-playdamnit.git
+    commit_sha: 5e6c63d802dba710e950c9051a46403f73eac884
+category: social
+short_description: Live Steam game status, online friends, achievements, and wishlist deals on BUSY Bar.
+description: |-
+  See what you're playing on Steam right now, which friends are online, and what's on sale on your wishlist. Your BUSY Bar shows an animated icon while you play and a red YOU DIED screen between games.
+
+  Built with [Barback UI](https://busy-barback-ui.vercel.app/), our open-source UI kit for BUSY Bar.
+
+  - **Home** shows Gaming or YOU DIED.
+  - **Game** shows what you're playing and for how long, or what you played last. Turn the wheel to see your latest achievement when available.
+  - **Friends** shows who's online and what they're playing.
+  - **Sales** shows deals on your Steam wishlist. Press the wheel on a game to see more about it, including co-op support or how long it takes to beat when that information is available.
+
+  Press **Start** to switch tabs, or hold it to toggle animations until you restart the app. Turn the wheel to browse, press it to open a deal or move to the next screen, and press **Back** to close the game card or exit.
+
+  The status light blinks green once when the bar detects a game launch. This is on by default and can be turned off in settings.
+
+  To get started, open the app on your BUSY Bar and enter its code at [playdamnit.com/busybar](https://playdamnit.com/busybar). Sign in through Steam to connect the bar. You can pair it without a Playdamnit account. Make your game details public to see what you're playing. Make your friends list and wishlist public if you want to use Friends and Sales.
+changelog: First release. See your Steam status, friends, and wishlist deals on BUSY Bar.
+screenshots:
+  - screenshots/catalog/gaming.png
+  - screenshots/catalog/friends.png
+  - screenshots/catalog/you-died.png
+  - screenshots/catalog/current-game.png
+  - screenshots/catalog/last-played.png
+  - screenshots/catalog/achievements.png
+  - screenshots/catalog/wishlist.png
+  - screenshots/catalog/deal.png
+  - screenshots/catalog/game-details.png
+  - screenshots/catalog/pairing-front.png
+back_screenshots:
+  - screenshots/catalog/pairing-back.png
