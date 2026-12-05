@@ -1,0 +1,32 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/0xSoul24/vane-busybar-app.git
+    commit_sha: 96e072999bd085a1789b94f73058a7848a6d02a4  # 0.1.0
+
+category: social
+
+short_description: Your vane Minecraft server on the BUSY Bar, with players online, world time, regions and live alerts.
+
+description: "@README.md"
+
+controls:
+  start: Switch focus mode on or off. Only critical alerts get through while it is on.
+  encoder: Flip through the idle screens.
+  ok: Abort a pending autostop, if you may. Otherwise dismiss the alert.
+  back: Dismiss the alert. With none on screen, quit the app.
+
+changelog: |
+  First release: players online and TPS with the server icon, world time, bedtime, slime chunks and your current region, as rotating screens. Joins, quits, advancements, portals, night skips, lag, region visitors and autostop appear as alerts with player faces. START switches focus mode; OK aborts an autostop. Polls the vane-busybar plugin directly from the Bar, so no bridge computer is needed.
+
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
+  - screenshots/4.png
+  - screenshots/5.png
+  - screenshots/6.png
+  - screenshots/7.png
+  - screenshots/8.png
+  - screenshots/9.png
+  - screenshots/10.png
