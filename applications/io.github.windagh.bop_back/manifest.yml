@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 1425345d70768fbb49d54f6970b6d0a72eb3af88  # v1.0.1
+    commit_sha: 6668ef914c8a5e7e860507ae7a990573a124c509  # v1.0.1
     subdir: bop_back
 
 category: games
@@ -12,7 +12,7 @@ short_description: Watch a little act play a rhythm, then play it back with Star
 description: "@CATALOG.md"
 
 changelog: |
-  START lights up in the verdict's colour on every hit, with sparks on a perfect one. Game over is a curtain call: a velvet curtain falls and the letters land one by one. Lost hearts are dark, and a gold star with x2, x3... marks a run of SUPERB rounds. Signs read more clearly: their glow no longer fills the gaps between letters. A new card cover.
+  START lights up in the verdict's colour on every hit, with sparks on a perfect one. Game over is a curtain call: a velvet curtain falls and the letters land one by one. Lost hearts are dark, and a gold star with x2, x3... marks a run of SUPERB rounds. Signs read more clearly: their glow no longer fills the gaps between letters. Fixed: on quick double hits START lit in the previous hit's colour, and each round started a little late. A new card cover.
 
 screenshots:
   - screenshots/1.png
