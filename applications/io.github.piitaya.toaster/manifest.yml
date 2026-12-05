@@ -1,0 +1,30 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/piitaya/busy-bar-toaster.git
+    commit_sha: dd2957d7d92f1a23a6f14d521c2f906426352e83
+category: games
+short_description: "Five orders, one toaster: pop each slice at the right color, and try not to burn the toast."
+description: |-
+  ## How to play
+  You run a toaster for 5 orders. Each ticket asks for light, golden or dark toast, and you have to pop the slice when the color matches. The closer you get, the more points, up to 100 per toast.
+
+  Careful though: leave it in too long and it starts smoking, then the toaster catches fire and you serve charcoal.
+
+  Each order comes with a random bread that browns at its own speed. Brioche goes fast, sourdough takes its time.
+
+  Your best game stays on the bar. Sound and LED blinks can be turned off in the settings.
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+  - screenshots/front-7.png
+  - screenshots/front-8.png
+  - screenshots/front-9.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
