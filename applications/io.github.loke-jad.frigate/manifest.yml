@@ -2,17 +2,18 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/loke-jad/busy-bar-frigate-watcher.git
-    commit_sha: b98b24f0dd72ae4382339f411f33b6c105289089  # v1.0.0
+    commit_sha: 14d3dd35139516c6d4d4e227e0b486ba904127d0  # v2.0.0
 
-category: smart-home
+category: productivity
 
-short_description: Who is approaching your desk, from Frigate face recognition
+short_description: "The boss is coming: Frigate spots them, the Bar flips to BUSY"
 
 description: |
-  Frigate Watcher shows who's approaching your desk, from Frigate face recognition. A camera watches the approach; Frigate recognises the face; the Bar shows the name on the front display before they arrive, with the full event detail on the back OLED. Recognised faces are green, unknown faces white, people on your do-not-disturb list red. An opt-in auto-BUSY flip starts a DO NOT DISTURB session when a listed person approaches. The Bar polls Frigate's HTTP API directly - no MQTT, no cloud, nothing leaves your network: fast while there is recent motion, slow when quiet. Settings: Frigate URL, cameras, poll intervals, alert window, DND names, auto-BUSY length.
+  Boss Alarm watches the approach to your desk with Frigate face recognition. Put your boss's name on the list; when they approach, the Bar flips to BUSY with a random meeting length (12–28 minutes by default, so it reads as a real meeting, not a canned timer) and the optional boss-key companion on your computer hides your tabs and brings up work. Between alarms the Bar keeps its watcher display: recognised faces in green, unknown faces white, bosses red, with the full event detail and AI description on the back OLED. The wheel browses recent sightings. The Bar polls Frigate's HTTP API directly — no MQTT, no cloud, nothing leaves your network: fast while there is recent motion, slow when quiet. Settings: Frigate URL, cameras, poll intervals, alert window, boss names, alarm on/off, shortest/longest alarm length, companion URL. One-shot by design: starting a BUSY session ends the app (the firmware stops the running app when a session starts), so relaunch it after the alarm.
 
 changelog: |
-  First release: Frigate person alerts with face recognition, a do-not-disturb list with opt-in auto-BUSY, and a full event view on the back screen.
+  2.0.0: reworked into Boss Alarm — the auto-BUSY flip now fires for a boss list with a random 12–28 minute session length, plus an optional boss-key companion that hides your tabs and brings up work; the watcher display is kept between alarms.
+  1.0.0: Frigate person alerts with face recognition, a do-not-disturb list with opt-in auto-BUSY, and a full event view on the back screen.
 
 screenshots:
   - screenshots/front-1.png
