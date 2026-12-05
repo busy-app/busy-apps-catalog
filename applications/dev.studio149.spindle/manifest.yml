@@ -1,0 +1,43 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Studio-149/Spindle.git
+    commit_sha: 18f964cad13bab4e9cb3cac3c3f7f527a2110bd2
+category: music
+short_description: "Turn the BUSY Bar wheel to play a pocket music box with six illustrated rolls."
+description: |
+  Turn the BUSY Bar wheel to feed a punched paper strip through a tiny brass music box.
+  Each click advances one column. Turn back to retrace the notes, or press Start for autoplay.
+
+  Play Für Elise, Ode to Joy, Brahms’s Lullaby, Greensleeves, Frère Jacques and Jingle Bells. Finish a built-in strip
+  to collect its stamp and see the clockwork bird bow. Each roll has its own theme, from moonlit
+  blues for the lullaby to a snow-covered fir for Jingle Bells. A short READY cue gives you time to catch
+  the first note in automatic playback. Spindle saves the stamps on the Bar.
+
+  Spindle works offline. You can turn the sound off in the app’s settings.
+controls:
+  start: Start or pause automatic playback.
+  encoder: Turn to feed the roll forward or backward. In a menu, choose an item.
+  ok: Press the wheel to open the strip picker or confirm a choice.
+  back: Return from the picker without switching. On the playing screen, exit Spindle.
+changelog: |
+  First catalog release. Crank six extended rolls, collect their stamps, and see the clockwork bird bow.
+  Each roll has a distinct theme from the picker through the bow. Reverse with the wheel or start
+  automatic playback with a short lead-in.
+screenshots:
+  - screenshots/catalog/front-01-rosewood-cover.png
+  - screenshots/catalog/front-02-fir-and-snow.png
+  - screenshots/catalog/front-03-sunrise.png
+  - screenshots/catalog/front-04-moonlit.png
+  - screenshots/catalog/front-05-ivy-hall.png
+  - screenshots/catalog/front-06-bell-tower.png
+  - screenshots/catalog/front-07-roll-library.png
+  - screenshots/catalog/front-08-ready.png
+  - screenshots/catalog/front-09-clockwork-bow.png
+back_screenshots:
+  - screenshots/catalog/rear-01-jingle-bells.png
+  - screenshots/catalog/rear-02-brahms-lullaby.png
+  - screenshots/catalog/rear-03-library.png
+  - screenshots/catalog/rear-04-ready.png
+  - screenshots/catalog/rear-05-clockwork-bow.png
+  - screenshots/catalog/rear-06-stamp-collection.png
