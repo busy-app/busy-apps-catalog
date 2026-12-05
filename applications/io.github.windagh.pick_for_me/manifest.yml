@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 1291700f54d626a214a4a0cecaf5987d12f63c44  # v1.0.1
+    commit_sha: 78c5240ee966c1156abf9626890cfbd9b7396152  # v1.0.1
     subdir: pick_for_me
 
 category: utilities
@@ -12,7 +12,7 @@ short_description: "A reel that decides for you what to eat, drink, wear or watc
 description: "@CATALOG.md"
 
 changelog: |
-  Each list now spins on its own dark drum, and the answer it lands on glows in that answer's own colour, with a ring of light in the same colour while the drum dims behind it. The icons are the same as in 1.0.0. A new card cover and new screenshots.
+  Each list now spins on its own dark drum, and the answer it lands on glows in that answer's own colour, with a ring of light in the same colour while the drum dims behind it. Fixed: when the drum started to spin, the list's name, GUIDE and the arrows stayed on screen and overlapped the spinning words. The icons are the same as in 1.0.0. A new card cover and new screenshots.
 
 screenshots:
   - screenshots/1.png
