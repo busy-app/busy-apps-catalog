@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 2a2e181a62c609dc87b9baf5dedf960ffd275394  # v1.0.0
+    commit_sha: 1291700f54d626a214a4a0cecaf5987d12f63c44  # v1.0.0
     subdir: vinyl
 
 category: music
@@ -12,7 +12,7 @@ short_description: What is playing, as a record player with karaoke lyrics. Work
 description: "@CATALOG.md"
 
 changelog: |
-  First release: what you are listening to as a record player. Twelve records, one per album, with an arm that comes down when the music starts and lifts when it pauses; synced lyrics from lrclib.net in two rows that take turns, with the lyrics of the last 20 songs kept on the bar; three views (lyrics, song info, a ribbon of light); Start plays and pauses, the knob sets the volume; a film projector for videos. The app opens on its main screen: Start enters, pressing the knob (OK) opens the guide. What is playing comes from Vinyl for Mac (in this folder, with SETUP.md), over Wi-Fi after pairing once by USB, or from your own Spotify keys.
+  First release: what you are listening to as a record player. Twelve records, one per album, with an arm that comes down when the music starts and lifts when it pauses; synced lyrics from lrclib.net in two rows that take turns, with the lyrics of the last 20 songs kept on the bar; three views (lyrics, song info, a ribbon of light); Start plays and pauses, the knob sets the volume; a film projector for videos. The app opens on its main screen, a turning record with a glowing VINYL: Start enters, pressing the knob (OK) opens the guide. What is playing comes from Vinyl for Mac (in this folder, with SETUP.md), over Wi-Fi after pairing once by USB, or from your own Spotify keys.
 
 screenshots:
   - screenshots/1.png
