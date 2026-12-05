@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 13f011ebc9fc45829756a840ce2d84fb156bca92  # v1.0.0
+    commit_sha: 13afdfaa98e75c55427fc511d6ab0e16c2ec3d5b  # v1.0.1
     subdir: pick_for_me
 
 category: utilities
@@ -12,7 +12,7 @@ short_description: "A reel that decides for you what to eat, drink, wear or watc
 description: "@CATALOG.md"
 
 changelog: |
-  First release: eight lists on one reel (eat, drink, wear, move, watch, go, yes or no, and a list of your own from the settings), a spin that slows in three clicks and lands on the answer in large letters, a shirt in the chosen colour for Wear, no answer twice in a row, a main screen where Start spins and a press of the knob (OK) opens the guide to the controls, and settings for your own list and starting over.
+  Redesigned as a warm-lit dark drum: the list's own words roll past, slow down and spring into place, and the answer stays in its own clean colour with a soft glow and one sweep of light. The guide matches the new look, list changes are faster, and every click of the knob is counted. Fixed: when the drum started to spin, the list's name, GUIDE and the arrows stayed on screen and overlapped the spinning words. The icons are the same as in 1.0.0. A new card cover and new screenshots. Turning the knob on an answer rolls it away, a Start pressed together with a turn is no longer dropped, and the drum hands over to the answer without the word below it changing.
 
 screenshots:
   - screenshots/1.png
