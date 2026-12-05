@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: d10a68d3f8c92c542ff583114981a89d6d63acac  # v1.0.1
+    commit_sha: 1425345d70768fbb49d54f6970b6d0a72eb3af88  # v1.0.1
     subdir: ember
 
 category: games
@@ -12,7 +12,7 @@ short_description: A slingshot game. Sling a glowing ember at towers of ice and 
 description: "@CATALOG.md"
 
 changelog: |
-  A dusk sky behind the game, with every piece kept easy to read against it. A new card cover and new screenshots.
+  The title now sits on the same dusk sky as the game, and the sky lives: stars twinkle and a meteor crosses now and then. A gold +3 rises where a gem breaks, and a new best turns the score gold with a sheen. Fixed: most new bests were not flagged. A dusk sky behind the game, with every piece kept easy to read against it. A new card cover and new screenshots.
 
 screenshots:
   - screenshots/1.png
