@@ -1,0 +1,27 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/windAGH/busybar-apps.git
+    commit_sha: 48d91e53a4c62d0fefa3d3ad7a0a6dacef1d7e64  # v1.0.0
+    subdir: tailgate
+
+category: info-feeds
+
+short_description: College football game day as a live score strip for your team and the AP Top 25, with the field and big-play signs.
+
+description: "@CATALOG.md"
+
+changelog: |
+  First release: live college football score strips for all 265 FBS and FCS schools, your team's game first and then the AP Top 25; the field with the ball, the chains and lights from where the drive began, the red zone, timeouts, halftime and overtime; signs in the team's colour for touchdowns, field goals, safeties, two-point plays, interceptions, lost fumbles and sacks with the player's number and name; a short card for every gain of 20 yards or more; each play in a word over the clock (Pass +12, Run -2, Sack -8, Punt 42, Flag -15, the yards green for a first down); the kick-off's flight and return; a countdown line in the hour before kick-off; AP ranks, the day and the time before a game, Final after it; helmets of our own drawing in each school's colours, or tall letters with OK; your team picked by conference in the bar's Setup.
+
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
+  - screenshots/4.png
+  - screenshots/5.png
+  - screenshots/6.png
+  - screenshots/7.png
+  - screenshots/8.png
+  - screenshots/9.png
+  - screenshots/10.png
