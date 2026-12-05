@@ -1,0 +1,19 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Sixlainer/alertwatch.git
+    commit_sha: 2b17c9866394dc17a997c4b1c9b302ec2d628909
+category: dev-monitoring
+short_description: "Grafana alerts with an alarm animation, plus CPU, memory and disk of your servers at a glance."
+description: "@DESCRIPTION.md"
+controls:
+  start: "On an alert: hide it until it stops firing. Anywhere else: check Grafana right now"
+  encoder: "Go through the alerts, the overview and the servers"
+  ok: "On a server: summary, CPU graph, memory graph, disk graph"
+  back: "Leave the app"
+changelog: "First release: alerts with alarm animation and sound, server overview, history graphs and a demo."
+screenshots:
+  - screenshots/overview.png
+  - screenshots/alert.png
+  - screenshots/server.png
+  - screenshots/graph.png
