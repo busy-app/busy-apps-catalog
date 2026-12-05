@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: d10a68d3f8c92c542ff583114981a89d6d63acac  # v1.0.1
+    commit_sha: 1425345d70768fbb49d54f6970b6d0a72eb3af88  # v1.0.1
     subdir: slosh
 
 category: art
@@ -12,7 +12,7 @@ short_description: A glass tank of simulated water. Push it, tilt it, watch the 
 description: "@CATALOG.md"
 
 changelog: |
-  Gentler, nicer water: colour that deepens with depth, a lit surface, foam on steep wave fronts, and a shaded rubber duck with a reflection. A new card cover and new screenshots.
+  Gentler, nicer water: colour that deepens with depth, a lit surface, foam on steep wave fronts, and a shaded rubber duck with a reflection. On the main screen the SLOSH letters fill with water that sloshes and settles. Bubbles rise now and then when the tank is still. Mercury now looks like metal. A new card cover and new screenshots.
 
 screenshots:
   - screenshots/1.png
