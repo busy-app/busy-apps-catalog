@@ -1,0 +1,18 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/technicallychallenged-dev/busy-bar-family-word-game.git
+    commit_sha: 639f372b579d2c78914f2b977dcc2f3e51257abb
+category: games
+short_description: Offline two-team word guessing with a private clue screen and timed turns.
+description: "Family Word Game is an offline party game with 3,562 globally unique words in 14 categories, including a 391-word early-reader list. The clue giver describes or acts the secret word while teammates see the timer and scores; screens can be swapped. Choose a duration, rounds, word list, skip penalty and team colors, then play."
+controls:
+  start: Start a match or turn; during play, mark the word correct.
+  encoder: Rotate to change the selected setup option.
+  ok: Select the next setup option or mark the word correct.
+  back: Skip a word or open/cancel reset; hold Back to quit.
+changelog: First release.
+screenshots:
+  - screenshots/play-front.png
+back_screenshots:
+  - screenshots/play-back.png
