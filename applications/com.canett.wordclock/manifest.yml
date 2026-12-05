@@ -1,0 +1,28 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/lades/WordClock.git
+    commit_sha: 4af8d58c36b5ca98cb9136acf7b2272dd656962c  # v1.0.0
+
+category: clocks
+
+short_description: "The time in words, in six languages: 31 themes picked by date and hour, a jingle for each, and a few surprises."
+
+description: "@CATALOG.md"
+
+controls:
+  start: "Press: back to the theme of the moment. Hold: change the language (automatic, EN, FR, UK, DE, IT, ES)."
+  encoder: "Turn: browse the 31 themes; each one plays its jingle when the wheel stops."
+  ok: "Press: replay the jingle. Hold and release: a guided tour of the themes. Hold and turn the wheel: volume."
+  back: "Leave the app, or end the guided tour."
+
+changelog: |
+  First release: the time in words in six languages, 31 themes chosen by date and hour with their jingles, a grid of
+  letters or a picture behind the words, five type styles and transitions, the time in big words on the back display,
+  a guided tour, and a few easter eggs.
+
+screenshots:
+  - screenshots/2.png
+  - screenshots/1.png
+  - screenshots/4.png
+  - screenshots/5.png
