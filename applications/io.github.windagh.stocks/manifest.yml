@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 2fffd879a635c30affbafebae3ef9967e7636a5d  # v1.0.2
+    commit_sha: 13afdfaa98e75c55427fc511d6ab0e16c2ec3d5b  # v1.0.2
     subdir: stocks
 
 category: info-feeds
@@ -12,7 +12,7 @@ short_description: Stock and crypto prices one at a time, with the day's line an
 description: "@CATALOG.md"
 
 changelog: |
-  When a ticker comes up or you pick another span, its line draws itself in from the left behind a bright tip, with older prices in quieter tones. While the market is open and the numbers are fresh, the latest price glows with a slow pulse. Fixed: very small coin prices showed 0.0000, codes like 005930.KS lost their last letter, and tickers not yet fetched showed empty boxes. When a fresh price comes in, the digits that changed light up green or red with a soft glow and cool back to white in about a second.
+  When a ticker comes up or you pick another span, its line draws itself in from the left behind a bright tip, with older prices in quieter tones. While the market is open and the numbers are fresh, the latest price glows with a slow pulse. Fixed: very small coin prices showed 0.0000, codes like 005930.KS lost their last letter, and tickers not yet fetched showed empty boxes. When a fresh price comes in, the digits that changed light up green or red with a soft glow and cool back to white in about a second. The price flash always ends cleanly, with no stale digits and no blink over the point.
 
 screenshots:
   - screenshots/1.png
