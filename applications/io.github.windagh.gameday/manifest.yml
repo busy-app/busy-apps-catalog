@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: c85d089755d092edc198ebaf7f72b0d45c13bf0e  # v1.0.1
+    commit_sha: 46dbbb04d14737fc3744fdb032a29e93c53837cc  # v1.0.1
     subdir: gameday
 
 category: info-feeds
@@ -12,7 +12,7 @@ short_description: NFL game day as a live score strip with the field, timeouts, 
 description: "@CATALOG.md"
 
 changelog: |
-  Visual update: the signs and player cards open with a slit of light in the team's colour instead of a white flash, and their plates are smooth light instead of speckles; the change from one game to the next is a blue curtain of light instead of black; the scores in bold, upright digits of our own; the clock white while it runs and grey while it stands; a player card without a number stands in the middle, the name in bold; the notice cards on blue (news) or amber (a fault) plates; the offseason countdown in large digits over a night field; one start page with the app's name and a light passing over it. Fix: the chains on the field stay put through a set of downs instead of creeping with the ball, and a score keeps two dark columns from a clock of 10:00 and over. Fix: after another app has held the screen, the whole strip comes back at once.
+  Visual update: the signs and player cards open with a slit of light in the team's colour instead of a white flash, and their plates are smooth light instead of speckles; the change from one game to the next is a blue curtain of light instead of black; the scores in bold, upright digits of our own; the clock white while it runs and grey while it stands; a player card without a number stands in the middle, the name in bold; the notice cards on blue (news) or amber (a fault) plates; the offseason countdown in large digits over a night field; one start page with the app's name and a light passing over it. Fix: the chains on the field stay put through a set of downs instead of creeping with the ball, and a score keeps two dark columns from a clock of 10:00 and over. Fix: after another app has held the screen, the whole strip comes back at once. Fix: the champions banner no longer goes blank before the page changes, pregame records keep a gap from the day, and the old countdown no longer flickers under Soon or Half. The CHAMPIONS letters now drop in and stay still, and a quarter break shows End / Q1 instead of a frozen clock.
 
 screenshots:
   - screenshots/1.png
