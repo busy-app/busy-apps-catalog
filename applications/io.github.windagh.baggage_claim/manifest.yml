@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: d10a68d3f8c92c542ff583114981a89d6d63acac  # v1.0.1
+    commit_sha: 172c29af13d11f7b2acfba17ad0530735cbd5c8a  # v1.0.1
     subdir: baggage_claim
 
 category: art
