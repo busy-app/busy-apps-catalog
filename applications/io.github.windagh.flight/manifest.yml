@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: d10a68d3f8c92c542ff583114981a89d6d63acac  # v1.0.1
+    commit_sha: 1291700f54d626a214a4a0cecaf5987d12f63c44  # v1.0.1
     subdir: flight
 
 category: productivity
@@ -12,7 +12,7 @@ short_description: A focus timer as a flight. Pick an airport and a time, get a 
 description: "@CATALOG.md"
 
 changelog: |
-  New sky colours and clouds in the window. With Real weather on, rain or a thunderstorm shows in the air as a dark cloud deck below the wing with soft lightning, and the arrival screen shows rain when it is raining at the destination. The surprises outside the window are redrawn. A new card cover and new screenshots.
+  New sky colours and clouds in the window. With Real weather on, rain or a thunderstorm shows in the air as a dark cloud deck below the wing with soft lightning, and the arrival screen shows rain only when it is raining at the destination. The welcome on arrival shows the destination's sky (night, dusk or day) with a row of city lights, and LANDING SOON has a soft glowing edge. The surprises outside the window are redrawn. A new card cover and new screenshots.
 
 screenshots:
   - screenshots/1.png
