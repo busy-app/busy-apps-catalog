@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 257941a1d4400a0da31c6cfe878c6644ece0dfa8  # v1.0.0
+    commit_sha: 6668ef914c8a5e7e860507ae7a990573a124c509  # v1.0.1
     subdir: lucky_reels
 
 category: games
@@ -12,7 +12,7 @@ short_description: "A three-reel slot machine with play coins only. Spin, set yo
 description: "@CATALOG.md"
 
 changelog: |
-  First release: a three-reel slot machine with play coins only, no real money anywhere. Six symbols on reels that blur and stop one after another, bets of 1 to 25 coins, wins that light up the reels and count into the balance, a JACKPOT sign for three sevens or three diamonds, info pages with the pay table, a new game with 100 coins when the coins are gone, a main screen where Start enters the game and a press of the knob (OK) opens the guide to the controls, and settings for quick spins and starting over.
+  Near misses build suspense: while the third reel spins on, its edges glow like a heartbeat (odds and timing unchanged). Three bells or three clovers light a running marquee. At rest, a gleam sweeps the title and the reels, and the coins turn. JACKPOT flashes are gold now, and the JACKPOT letters read more clearly. Fixed: a turning coin could be left on the info page, the marquee touched the numbers, and the reels went dark for a moment after JACKPOT. A new card cover.
 
 screenshots:
   - screenshots/1.png
