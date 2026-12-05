@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 172c29af13d11f7b2acfba17ad0530735cbd5c8a  # v1.0.1
+    commit_sha: 1425345d70768fbb49d54f6970b6d0a72eb3af88  # v1.0.1
     subdir: chop_chop
 
 category: games
@@ -12,7 +12,7 @@ short_description: Cut bread, fish and more into even pieces before the time run
 description: "@CATALOG.md"
 
 changelog: |
-  A new card cover. The app itself is unchanged.
+  The verdict (PERFECT, CLEAN...) is now the star of the result page, in the title's letters, revealed by a blade of light. Each cut lights its faces with a flash and gold crumbs. The game-over total is in gold letters with a sweep of light on a new best, and a run of clean rounds shows N IN A ROW. Guide arrows no longer touch the words. A new card cover.
 
 screenshots:
   - screenshots/1.png
