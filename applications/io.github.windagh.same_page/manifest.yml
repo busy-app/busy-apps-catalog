@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 1291700f54d626a214a4a0cecaf5987d12f63c44  # v1.0.1
+    commit_sha: 01a052ff9d195cc39f3d9fcd30a329ffb1124732  # v1.0.1
     subdir: same_page
 
 category: social
