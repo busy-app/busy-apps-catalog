@@ -1,0 +1,14 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Negenii/busybar-snake-clock-js.git
+    commit_sha: b26968f7f53ebd0d0d0ac001ce876de1d56b0b1f
+category: clocks
+short_description: A clock with a snake eating apples.
+description: A clock for the BUSY Bar inspired by an old phone game.
+changelog: First release.
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
+  - screenshots/4.png
