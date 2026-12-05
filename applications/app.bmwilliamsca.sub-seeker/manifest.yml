@@ -1,0 +1,32 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/bmwilliamsca/busybar-sub-seeker.git
+    commit_sha: 87c16c69bed7eca4a19a6265ee3ce1a33c18eb16
+category: games
+short_description: Pilot a pixel submarine through tight caverns with the wheel, dodging hazards to beat your high score.
+description: |-
+  Sub-Seeker is a wheel-controlled arcade game built for the BUSY Bar's 72x16 LED display. Pilot your pixel submarine through a scrolling cavern that gets tighter as your score climbs, and grab glowing orbs along the way for bonus points. Your high score is saved automatically on the device so you can keep trying to beat your best run.
+
+  You can customize the game in Settings with three difficulty levels (Easy, Normal, Hard), a wheel-inversion toggle, and three color themes (Classic, Lava, and Neon).
+changelog: |-
+  Initial release of Sub-Seeker!
+
+  Wheel-controlled submarine arcade game built for the 72x16 LED display
+
+  Scrolling cavern that tightens as your score climbs, plus glowing orbs for bonus points
+
+  Automatic on-device high score tracking
+
+  Customizable settings: Easy, Normal, and Hard difficulties, a wheel-inversion toggle, and Classic, Lava, and Neon color themes
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
