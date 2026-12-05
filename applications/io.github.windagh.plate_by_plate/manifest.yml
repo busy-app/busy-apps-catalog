@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 6668ef914c8a5e7e860507ae7a990573a124c509  # v1.0.1
+    commit_sha: 33e0763d4869f1077c485b5d2decd2f69c6b0692  # v1.0.1
     subdir: plate_by_plate
 
 category: art
@@ -12,7 +12,7 @@ short_description: A conveyor-belt sushi bar to watch and eat from. Take a plate
 description: "@CATALOG.md"
 
 changelog: |
-  The middle lamp now casts a warm cone of light: plates brighten as they pass under it and the glass dome catches a glint. Taking a plate, it comes forward by itself along an arc and the dome lifts. Late at night the room is darker with pools of light under the lamps. Each bite sends up crumbs in the dish's own colours and the plate dips and springs back; the last bite drops a steaming MM!. Putting a plate back now slides it home the same way, instead of the old orange glow. A new card cover.
+  The middle lamp now casts a warm cone of light: plates brighten as they pass under it and the glass dome catches a glint. Taking a plate, it comes forward by itself along an arc and the dome lifts. Late at night the room is darker with pools of light under the lamps. Each bite sends up crumbs in the dish's own colours and the plate dips and springs back; the last bite drops a steaming MM!. Putting a plate back now slides it home the same way, instead of the old orange glow. A new card cover. The nearest plate now glides along the belt to the lamp before it is lifted, and the lamp glint flashes once instead of re-flashing while a plate waits under it.
 
 screenshots:
   - screenshots/1.png
