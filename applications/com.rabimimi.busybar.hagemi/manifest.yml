@@ -1,0 +1,21 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/KCFindstr/hagemi-busybar.git
+    commit_sha: 9a41573a51a6380f59a3afc880c7b084aa2cdbec
+category: art
+short_description: Animated pixel-art Gemini-chan (Hagemi) eyes with vivid micro-motion, button reactions, and agent APIs.
+description: |-
+  Hagemi Eyes brings an animated pixel-art Gemini-chan (Hagemi) eye strip to your BUSY Bar front display (72x16) and a synced status dashboard to the back OLED (160x80).
+
+  ## Features
+
+  - **12 living pixel-art expressions** packed into a smooth native animation (idle, happy, thinking, working, searching, wink, surprised, starry, pat, sleepy, annoyed, dizzy), with blinks, glances, subtle hair motion, and blink-through transitions.
+  - **Autonomous idle moods** that gently switch expressions when idle.
+  - **Physical controls**: turn the wheel to browse moods, short-press OK to pat her head, long-press OK to playfully poke her, short-press Start to lock or resume Auto-Idle, long-press Start for a random mood, and short-press Back to exit.
+  - **Storage Mailbox API**: push expressions live from AI agents or scripts via the BUSY Bar's built-in Storage API (no extra server needed).
+changelog: Initial release with 12 continuously animated pixel-art expressions, autonomous idle mood cycling, physical button interactions, back OLED status view, and agent control APIs.
+screenshots:
+  - screenshots/front-1.png
+back_screenshots:
+  - screenshots/back-1.png
