@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: c85d089755d092edc198ebaf7f72b0d45c13bf0e  # v1.0.2
+    commit_sha: 46dbbb04d14737fc3744fdb032a29e93c53837cc  # v1.0.2
     subdir: hoops
 
 category: info-feeds
@@ -12,7 +12,7 @@ short_description: NBA game night as a live score strip with timeouts, runs, fou
 description: "@CATALOG.md"
 
 changelog: |
-  Visual update: the signs and player cards open with a slit of light in the team's colour instead of a white flash, and their plates are smooth light instead of speckles; the change from one game to the next is a blue curtain of light instead of black; the scores in bold, upright digits of our own; the clock white while it runs and grey while it stands; a player card without a number stands in the middle, the name in bold; the notice cards on blue (news) or amber (a fault) plates; the offseason countdown in large digits over a night court; one start page with the app's name and a light passing over it. Fix: after another app has held the screen, the whole strip comes back at once.
+  Visual update: the signs and player cards open with a slit of light in the team's colour instead of a white flash, and their plates are smooth light instead of speckles; the change from one game to the next is a blue curtain of light instead of black; the scores in bold, upright digits of our own; the clock white while it runs and grey while it stands; a player card without a number stands in the middle, the name in bold; the notice cards on blue (news) or amber (a fault) plates; the offseason countdown in large digits over a night court; one start page with the app's name and a light passing over it. Fix: after another app has held the screen, the whole strip comes back at once. Fix: scores of 100 or more use our own narrow digits with no slashed zero, the champions banner no longer goes blank and its letters stay still, and the countdown no longer overlaps Soon or Half. The lead-change sign now has a rising gold arrow with light moving up behind it.
 
 screenshots:
   - screenshots/1.png
