@@ -1,0 +1,55 @@
+sourcecode:
+  type: git
+  location:
+    # Public GitHub repository of the app
+    origin: https://github.com/vladisl0th/busybar-chaosbox.git
+    # Full SHA of the commit to publish
+    commit_sha: f2455fdf86a1548e2eb4ce731389e9b6f84783dd  # v1.0.0
+
+category: art
+
+short_description: Nine living physics simulations, each driven by Lorenz's chaos, in an ever-changing order that never loops.
+
+description: |
+  **Chaos in a box.** Nine living scenes fill the front screen:
+  - **Hearth**: a fire on a bed of coals;
+  - **Aurora** over a ridge of pines;
+  - **Undertow**: surf at sunset;
+  - **Lava lamp**;
+  - **Sakura**: a cherry bough in a gusty wind;
+  - **Plasma** globe;
+  - **Black hole**;
+  - **Pool**: sunlight on the floor of a pool;
+  - **Murmuration**: a flock of starlings and a falcon.
+
+  None of it is drawn by hand or faked with noise. Each scene is a physical simulation, run ahead of time and stored as exact frames: stable fluids for the fire and the lava, shallow-water equations for the surf, Kelvin–Helmholtz shear for the aurora, a beam-stiff bough in a wind tunnel, ray tracing through Schwarzschild spacetime for the black hole, refracted caustics for the pool, and a 3D flock that heeds its seven nearest neighbours. In every one, Lorenz's convection, the equations that started chaos theory, sets the winds, the swell, the heat and the gusts.
+
+  ## It never loops
+  Each scene is cut into pieces that start and end at the same moment of its simulation, and are steered back there through the physics itself, never by a fade. On the bar, every scene picks piece after piece at random and keeps time while it is off screen: turn back to a scene and it has moved on.
+
+  ## Using it
+  Turn the wheel for the next or previous scene; Back exits. The back screen names the scene and the physics behind it.
+
+  **Settings:** open on the last scene, a random one or a chosen one; change scene only with the wheel or as a slideshow every 1, 5, 15 or 60 minutes; the back screen with the physics, the name only, or dark; switch any scene off.
+
+controls:
+  encoder: Turn for the next or previous scene
+  back: Exit the app
+
+changelog: |
+  First release: nine physically simulated scenes driven by Lorenz's equations, joined through the physics in an ever-changing order.
+
+screenshots:
+  - screenshots/1-blackhole.png
+  - screenshots/2-aurora.png
+  - screenshots/3-hearth.png
+  - screenshots/4-undertow.png
+  - screenshots/5-sakura.png
+  - screenshots/6-pool.png
+  - screenshots/7-plasma.png
+  - screenshots/8-lava.png
+  - screenshots/9-murmuration.png
+
+back_screenshots:
+  - screenshots/back-aurora.png
+  - screenshots/back-blackhole.png
