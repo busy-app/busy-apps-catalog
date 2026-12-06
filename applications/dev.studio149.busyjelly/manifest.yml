@@ -1,0 +1,43 @@
+# Template: replace 59d37aef9586aa0c294df36e6b4a3e56ec5ac6f1 with the reviewed 40-character source SHA.
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Studio-149/Busy-Jelly.git
+    commit_sha: 59d37aef9586aa0c294df36e6b4a3e56ec5ac6f1
+category: dev-monitoring
+short_description: "See what’s playing on Jellyfin and glance at your library totals on BUSY Bar."
+description: |
+  Busy Jelly is a read-only Jellyfin monitor for BUSY Bar. Choose Auto, Now Playing Only, or Library Only. Each fixed mode requests only the data it shows. Movies, series, episodes and songs each get a tile. In Auto's temporary Library View, the active category's count lights up.
+
+  The front shows the media title and playback progress. TV series and episodes get separate lines. The rear can show the viewer and device on separate rows; both are off by default. Press OK to hide private details without touching playback.
+
+  Configure the Jellyfin server address and a dedicated API key in the Bar's app Setup. Prefer trusted HTTPS. Use a dedicated, revocable key; an API key can grant administrator-level access. [Privacy and network behavior](https://github.com/Studio-149/Busy-Jelly/blob/59d37aef9586aa0c294df36e6b4a3e56ec5ac6f1/docs/PRIVACY.md).
+controls:
+  start: Toggle Library View in Auto, refresh in fixed modes, or retry when disconnected.
+  encoder: Turn to select a stream. The front briefly shows the new stream number.
+  ok: Toggle Quick Privacy directly.
+  back: Exit Busy Jelly.
+changelog: |
+  First Catalog release. Includes library totals, TV and music playback, Quick Privacy, grouped Setup, and a paddling jellyfish during startup. Auto, Now Playing Only, and Library Only let you choose which data to request.
+screenshots:
+  - screenshots/catalog/01-library-idle-front.png
+  - screenshots/catalog/02-movie-front.png
+  - screenshots/catalog/03-episode-front.png
+  - screenshots/catalog/04-library-only-movie-front.png
+  - screenshots/catalog/05-music-front.png
+  - screenshots/catalog/06-live-front.png
+  - screenshots/catalog/07-paused-episode-front.png
+  - screenshots/catalog/08-quick-privacy-front.png
+  - screenshots/catalog/09-library-only-multiple-front.png
+  - screenshots/catalog/10-movie-user-and-device-front.png
+back_screenshots:
+  - screenshots/catalog/01-library-idle-back.png
+  - screenshots/catalog/02-movie-back.png
+  - screenshots/catalog/03-episode-back.png
+  - screenshots/catalog/04-library-only-movie-back.png
+  - screenshots/catalog/05-music-back.png
+  - screenshots/catalog/06-live-back.png
+  - screenshots/catalog/07-paused-episode-back.png
+  - screenshots/catalog/08-quick-privacy-back.png
+  - screenshots/catalog/09-library-only-multiple-back.png
+  - screenshots/catalog/10-movie-user-and-device-back.png
