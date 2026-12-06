@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/subjektz3ro/skystrip.git
-    commit_sha: 820ba02ded9488dcc8c1c6e0ce66efb8c251939f
+    commit_sha: 96216623b58cdf28c0ea38073e4f5bb06279bb90
 category: info-feeds
 short_description: Five animated pixel-art landscapes that follow your live weather, with a 24-hour forecast on the wheel.
 description: "@DESCRIPTION.md"
