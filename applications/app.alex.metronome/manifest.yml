@@ -1,0 +1,30 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/mjsnui/click-busy-bar.git
+    commit_sha: 7360e50c9d1c6cb711d1a86febf8c944c9213fa2
+
+category: music
+short_description: A metronome with tap tempo and adjustable beat patterns for BUSY Bar.
+description: |
+  Click is a metronome for music practice on BUSY Bar. Set the tempo,
+  beat count, and subdivisions with the wheel, or use tap tempo to
+  find your pace. Setup includes time signature presets and three
+  front-display colour schemes.
+
+controls:
+  start: Press to start or stop playback. Hold to mute or unmute the click.
+  encoder: Turn to adjust the selected value. Press to cycle fields. Hold for tap tempo.
+  back: Press to close tap tempo or exit the app.
+
+changelog: |
+  First catalog release. Includes tap tempo, time signature presets,
+  three front-display colour schemes, and up to ten beats per cycle.
+
+screenshots:
+  - screenshots/front-lcd.png
+  - screenshots/front-neutral.png
+  - screenshots/front-earthy.png
+  - screenshots/front-neutral-140-beat-2.png
+back_screenshots:
+  - screenshots/back.png
