@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 4270fb74950d41e480470afb1e956433e904e986
+    commit_sha: d1f278093e8d539699e07a7b70e9ce63e827d2da  # v1.0.2
     subdir: gameday
 
 category: info-feeds
@@ -12,7 +12,7 @@ short_description: NFL game day as a live score strip with the field, timeouts, 
 description: "@CATALOG.md"
 
 changelog: |
-  First release: live NFL score strips with the field, the ball and the line to gain, timeouts, red zone, halftime and kick-off countdowns; broadcast-style signs for touchdowns, field goals, turnovers and sacks with the player's number and name; a short player card for every gain of 20 yards or more; each play in a word over the clock (Pass +12, Run -2, Sack -8, Punt 42, Flag -15, the yards green for a first down); the chains as two yellow poles, the ball as one orange dot, and lights on the field from a white dot where the drive began; a carousel of the week's finished and coming games; a champions' banner and an offseason countdown after the season; the kick-off's flight and return, team and officials' timeouts, a countdown line before the game, and team marks or tall letters with OK. A quicker start: finished games are kept on the bar and shown at once; the first round asks for the games being played first.
+  Visual update: the signs and player cards open with a slit of light in the team's colour instead of a white flash, and their plates are smooth light instead of speckles; the change from one game to the next is a blue curtain of light instead of black; the scores in bold, upright digits of our own; the clock white while it runs and grey while it stands; a player card without a number stands in the middle, the name in bold; the notice cards on blue (news) or amber (a fault) plates; the offseason countdown in large digits over a night field; one start page with the app's name and a light passing over it. Fix: the chains on the field stay put through a set of downs instead of creeping with the ball, and a score keeps two dark columns from a clock of 10:00 and over. Fix: after another app has held the screen, the whole strip comes back at once. Fix: the champions banner no longer goes blank before the page changes, pregame records keep a gap from the day, and the old countdown no longer flickers under Soon or Half. The CHAMPIONS letters now drop in and stay still, and a quarter break shows End / Q1 instead of a frozen clock. Fix: Half no longer flashes over the down as a game goes to halftime, and the season countdown counts calendar days, so bars in the East and Central zones no longer show one day too many after midnight. Player cards have the same rounded corners everywhere, a soft-shadowed number with clear space before the name and clearer digits, and long names keep every letter. New signs: END OF Q1, HALFTIME, END OF Q3 and the 2:00 WARNING, PUNT with the ball's flight and the return, ON DOWNS, NO GOOD and BLOCKED. A timeout shows the team that called it, punts are caught even when the feed tags them as a penalty, and the line to gain follows the feed, moving back after a penalty or a play that does not count.
 
 screenshots:
   - screenshots/1.png
