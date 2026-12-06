@@ -1,0 +1,25 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/laitos-collab/player2.git
+    commit_sha: 22774cc9e338f81c719da6c471386ed92091217f
+category: social
+short_description: "A direct line to your gaming buddy: their Telegram pings light up the bar, you answer with the wheel."
+description: |-
+  Player 2 is a direct line between you and your gaming buddy. They send "T'es la ?", "On game ?" or "Vocal ?" (Are you there? Shall we play? Voice chat?) from Telegram with one tap; a gamepad blinks on your BUSY Bar, and you answer without picking up your phone.
+
+  - **Turn the wheel** to choose an answer: J'arrive (coming), 5 min, 15 min, Apres le souper (after dinner), Pas ce soir (not tonight); **press the wheel** to send it.
+  - **Hold the wheel button** to tell them you are free to play.
+  - **Start** marks the ping as seen.
+
+  The back display shows your friend's local time, when the ping came and the last pings. Quiet hours keep their phone silent at night.
+
+  Setup: make a Telegram bot with @BotFather and put its token in the settings; the bar shows a 4-digit code, your friend sends it to the bot and you are paired. Without a token the app runs a demo with a pretend friend. The app talks only to api.telegram.org.
+changelog: "First release: Telegram pings with quick answers on the wheel, pairing by code, the friend's time, and a demo without a token."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
