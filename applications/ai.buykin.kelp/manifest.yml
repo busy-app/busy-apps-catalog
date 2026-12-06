@@ -1,0 +1,21 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/dmitry-buykin/busybar-apps.git
+    commit_sha: 4ac744579c943b83bddd0d9b61940ebccd285ca8
+    subdir: kelp
+category: art
+short_description: A living window into a California kelp forest, with lo-fi music made from marine sounds.
+description: '@catalog.md'
+controls:
+  start: Drop a pellet for the fish. Hold Start to mute or unmute the sound.
+  encoder: Turn to choose Auto or one of the six viewpoints.
+  ok: Drop a pellet for the fish. After five meals a young Garibaldi joins its parent.
+  back: Leave the app.
+changelog: First release with six viewpoints of a California kelp forest that follow the clock's daylight, dusk and night,
+  fish to feed, seven visiting animals and a lo-fi radio with a tune for each scene, played on synthesized marine sounds.
+screenshots:
+- screenshots/reef-front.png
+- screenshots/feed-front.png
+back_screenshots:
+- screenshots/feed-back.png
