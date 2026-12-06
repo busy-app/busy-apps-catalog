@@ -1,0 +1,18 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/bepablop/tipsy.git
+    commit_sha: 13ba131311bc23622a509f19f66fb6037d8665f5
+category: utilities
+short_description: "A rough blood alcohol estimate: add your drinks with the wheel and see when you will be under your limit."
+description: "@CATALOG.md"
+changelog: First release.
+screenshots:
+  - screenshots/front-level.png
+back_screenshots:
+  - screenshots/back-level.png
+controls:
+  encoder: "Picks a drink, or sets its size and strength."
+  start: "Adds the drink under the wheel. Hold: a new evening."
+  ok: "Sets the drink's size, then its strength. Hold: takes back the last drink."
+  back: "Leaves the drink's settings, then the app."
