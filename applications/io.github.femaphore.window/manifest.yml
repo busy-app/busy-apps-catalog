@@ -1,0 +1,23 @@
+sourcecode:
+  type: git
+  location:
+    origin: "https://github.com/femaphore/fresh-air-busybar.git"
+    commit_sha: "d77b897297f4b9fcdce08f03250d2b030ac3529a"
+category: smart-home
+short_description: Shows whether to open the windows, with a pixel window on front and a 12-hour outlook on back.
+description: "@CATALOG.md"
+controls:
+  encoder: Switch the back display between Now and Next 12 hours
+  ok: Refresh
+  back: Exit
+changelog: |
+  Initial release: open, short burst, or wait ventilation advice with air quality and a 12-hour outlook.
+screenshots:
+  - screenshots/front-open.png
+  - screenshots/front-short.png
+  - screenshots/front-rain.png
+  - screenshots/front-air.png
+  - screenshots/front-hot.png
+back_screenshots:
+  - screenshots/back-now.png
+  - screenshots/back-hours.png
