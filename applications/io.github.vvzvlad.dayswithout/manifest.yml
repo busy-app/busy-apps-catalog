@@ -1,0 +1,38 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/vvzvlad/busybar-days-without.git
+    commit_sha: c82caa7b6d01e6cc45e7a132b2b465d4fc4e5c24
+category: productivity
+short_description: Days without a habit in large letters and the money it saved, with confetti at every milestone.
+description: |-
+  Count the days since you quit smoking, drinking, sugar or anything else, and the money you did not spend.
+
+  ## How to use
+
+  - In the app's settings, name up to four habits, pick a picture for each, and set what the habit cost a day, the currency sign and, if you like, the day you quit.
+  - Turn the wheel to switch between the habits.
+  - After a slip, hold **Start**: the bar asks RESET?, and pressing **Start** again within 5 seconds starts the count over. **Back** keeps the count.
+
+  ## What you see
+
+  - The habit's picture, the days since the start in large letters, such as 47 DAYS, and the money saved under them, such as €238 SAVED. On the first day it counts hours and minutes.
+  - The pictures: a cigarette, a mug of beer, a candy, a cup of coffee, a phone, a burger, a speech bubble with a heart, and a red prohibition sign for anything else.
+  - At 1, 3, 7 and 14 days, 1, 3 and 6 months, a year and every year after it, confetti falls over the display with a fanfare and a gold blink of the status light, once per milestone; of the milestones passed while the app was closed, the latest is celebrated when it opens.
+  - The back display shows the habit's name, when the streak started, the streak, the best streak, the resets, the money saved by all streaks, and the next milestone with the time left until it.
+
+  ## Settings
+
+  For each of the four habits: the name, the picture, the money saved per day (0 for none), the currency sign, such as $, € or £, and the start date as YYYY-MM-DD.
+
+  Works offline.
+changelog: "First release: up to four habits with their pictures, the days or, on the first day, hours since the start, the money saved, a reset with a confirmation, milestones with confetti, a sound and the status light, the record on the back display."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+back_screenshots:
+  - screenshots/back-1.png
