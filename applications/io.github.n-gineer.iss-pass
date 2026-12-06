@@ -1,0 +1,52 @@
+sourcecode:
+  type: git
+  location:
+    # Your app's public GitHub repository (required)
+    origin: https://github.com/n-gineer/iss-pass.git
+
+    # Full 40-character commit SHA, not a tag or branch (required)
+    commit_sha: <commit SHA>  # v1.0.0
+
+    # App folder, if the app isn't in the repository root (optional)
+    # subdir: <folder>
+
+# One ID from the category list (required)
+category: <category ID>
+
+# One line of plain text for the app card (required)
+short_description: Displays real-time countdowns, telemetry, and trajectory graphics for the next pass of the International Space Station (ISS) over a user-configured location using data directly from NASA.
+
+# Text for the app page. Markdown is supported (required)
+description: |
+## Description
+**ISS Pass** brings space tracking to your BUSY Bar. The app retrieves official sighting schedules from NASA for your location, calculates the remaining time until the 
+station becomes visible, and maps out the upcoming orbital pass trajectory on the 72×16 RGB LED screen. Note that timing functions assume you are in the same timezone 
+as the location you set (Default is NASA Headquarters in Washington, D.C.) in the web api settings page, EXACTLY as shown on 
+NASA's sighting [website]('https://iss-sts.hqmce.nasa.gov/'). It is broken up by [Nation] / [Region/State if applicable] / [City]. 
+Leave Region/State blank if none for your country. 
+
+  ## Features
+* **Live Sighting Countdown**: Shows exact days, hours, and minutes remaining until the next visible pass.
+* **Dynamic Color Alerts**: Changes timer color based on time remaining (> 1 day, 1 hour–1 day, ≤ 1 hour).
+* **Trajectory Pass Arc**: Generates a custom pixel-art curve showing the ISS elevation arc with distinct appearance and disappearance endpoint markers.
+* **Orbital Telemetry**: Displays appearance direction/angle, maximum elevation angle, duration, and disappearance direction/angle.
+* **Startup Splash Window**: Briefly displays the target city name on launch before switching to live tracking.
+* **Automatic Error Recovery**: Includes exponential backoff retries and automatic schedule refreshes.
+
+# What's new in this version. Markdown is supported (required)
+changelog: |
+  1.0.0 First release.
+
+# Front screen screenshots. The first one is the app card cover (required)
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+
+# Back screen screenshots (optional)
+back_screenshots:
+  - screenshots/back-1.png
+  # - screenshots/back-2.png
