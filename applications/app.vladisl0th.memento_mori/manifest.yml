@@ -1,0 +1,58 @@
+sourcecode:
+  type: git
+  location:
+    # Public GitHub repository of the app
+    origin: https://github.com/vladisl0th/busybar-memento-mori.git
+    # Full SHA of the commit to publish
+    commit_sha: fc615f5f14e754b8f5221951d0fdb3a3d5c034b6  # v1.1.0
+
+category: productivity
+
+short_description: Your days left, as a life calendar. Once a day, press Start and fire, sand, wind or water takes the day away.
+
+description: |
+  **Memento mori: remember you will die.** Memento Mori shows the time you have left, and makes each day's passing something you do yourself.
+
+  ## What it shows
+  - **Days, weeks or years left**, **the share of your life lived**, live to a quarter of a second, **your age** against your expected lifespan, or **the day of your life**. Turn the wheel to switch.
+  - **Your life so far**, as a gradient progress bar or a calendar of years, one LED a year, green at birth to red at the end.
+  - **A quote of the day** on the back, from Seneca, Marcus Aurelius, Epictetus, Horace and others.
+
+  ## Taking the day away
+  Once a day the count waits for you. Press **Start** and the day is taken away by one of four effects:
+  - **Fire**: a room fire that rolls along the ceiling and flashes over;
+  - **Sand**: an avalanche that buries the screen and drains like an hourglass;
+  - **Wind**: a dust storm of the month's leaves, from spring blossom to winter snow;
+  - **Water**: a dam break that sloshes between the walls and drains through a whirlpool.
+
+  The digits that change are part of the simulation: burned, blown, washed or carried away pixel by pixel. Press again and the new count glides into place.
+
+  Every effect is a physical simulation (Navier–Stokes fluids, granular sand, Euler–Lagrange bodies) driven by Lorenz's chaotic equations, run ahead of time and stored as exact frames. Three variants of each, and a wind for every month, so no two days look the same.
+
+  ## Settings
+  Set your **birth date** and **life expectancy**. Until the birth date is set, a demo plays every effect on a made-up life. You can also choose the front layout, the back screen, the effect, how the new digits appear and how many decimals the share of life shows.
+
+  **Controls:** Start or OK takes the day away; the wheel switches the view; Back exits.
+
+controls:
+  start: Take today away, then press again to accept the new count. Any press also ends the demo.
+  encoder: "Switch the view: days, weeks or years left, share of life lived, age, or day of life"
+  ok: Same as Start
+  back: Exit the app
+
+changelog: |
+  First release: days, weeks and years left, share of life lived, age and day of life; four physically simulated effects to take the day away; a quote of the day; a demo until the birth date is set.
+
+screenshots:
+  - screenshots/2-ritual-sand.png
+  - screenshots/1-days-left.png
+  - screenshots/3-ritual-sand-later.png
+  - screenshots/4-percent-lived.png
+  - screenshots/5-weeks-left.png
+  - screenshots/6-years-left.png
+  - screenshots/7-age.png
+  - screenshots/8-day-of-life.png
+  - screenshots/9-waiting.png
+
+back_screenshots:
+  - screenshots/back-quote.png
