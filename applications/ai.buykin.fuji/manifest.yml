@@ -1,0 +1,21 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/dmitry-buykin/busybar-apps.git
+    commit_sha: 4ac744579c943b83bddd0d9b61940ebccd285ca8
+    subdir: fuji
+category: art
+short_description: Wind down with Hokusai's Mount Fuji prints, slow camera tours and original koto music.
+description: '@catalog.md'
+controls:
+  start: Pause the picture and the music. Press again to replay the current print.
+  encoder: Turn to the previous or next print.
+  ok: Go to the next print. Hold OK for a random print.
+  back: Among the first 36 prints, offers the ten later views, and OK or Start goes on to them. Press Back again to leave.
+changelog: First release with all 46 prints of Hokusai's Thirty-six Views of Mount Fuji, English and Japanese title cards,
+  slow camera tours with small animations, and original koto music arranged for each print.
+screenshots:
+- screenshots/print-front.png
+- screenshots/title-front.png
+back_screenshots:
+- screenshots/print-back.png
