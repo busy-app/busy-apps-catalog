@@ -1,0 +1,21 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/MortzArt/musical-note.git
+    commit_sha: 082382e44459136fe752caf4ae42472cb95ec1b7
+category: music
+short_description: "Sight-reading trainer: read a tune off the bar's staff and play it, or drill single notes"
+description: "Prima Vista teaches you to read music by playing it. The front display is a little treble staff: pick one of ten public-domain tunes (Twinkle Twinkle to Für Elise) or type your own in the settings, and read it bar by bar on your piano, guitar or any instrument. In practice, Start moves to the next note at your own pace, and the back display shows the next two bars and the name of the note you just played. At a tempo (50 to 125 BPM), a runner slides under the staff, the pages turn by themselves after a count-in bar, and you keep up. The bar stays silent so you hear only your instrument. Hold Start to switch to the note cards: flash cards of single notes in treble, bass or alto clef, with ledger lines, sharps and flats if you want them, and the bar plays the right tone with the answer. Your plays, best tempo per tune and tricky notes are kept. The status light blinks blue when a note card shows its answer and when you finish a tune, and red when you mark a card as missed."
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
+  - screenshots/back-5.png
