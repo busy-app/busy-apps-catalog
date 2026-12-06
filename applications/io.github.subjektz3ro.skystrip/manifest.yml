@@ -2,9 +2,9 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/subjektz3ro/skystrip.git
-    commit_sha: 96216623b58cdf28c0ea38073e4f5bb06279bb90
+    commit_sha: a7f87844971870be304e59c23b36a1c5f97bc0f9
 category: info-feeds
-short_description: Five animated pixel-art landscapes that follow your live weather, with a 24-hour forecast on the wheel.
+short_description: "The weather outside, drawn live in pixel art: rain, snow, fog, wind, sun and moon. The wheel plays the next 24 hours."
 description: "@DESCRIPTION.md"
 changelog: >-
   First release: five animated landscapes (House, Forest, Skyline, Grove, Lakefront) that follow
@@ -18,15 +18,15 @@ controls:
   back: "Leave a menu, report or forecast preview. On the live scene: quit."
 screenshots:
   - screenshots/lakefront.png
+  - screenshots/fog.png
+  - screenshots/rain.png
+  - screenshots/grove.png
+  - screenshots/snow.png
+  - screenshots/skyline.png
   - screenshots/house.png
   - screenshots/forest.png
-  - screenshots/skyline.png
-  - screenshots/grove.png
-  - screenshots/storm.png
-  - screenshots/fireworks.png
   - screenshots/rainbow.png
   - screenshots/sunset.png
-  - screenshots/halloween.png
 back_screenshots:
   - screenshots/back-forecast.png
   - screenshots/back-report.png
