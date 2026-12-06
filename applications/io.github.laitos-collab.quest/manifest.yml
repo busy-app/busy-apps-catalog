@@ -1,0 +1,18 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/laitos-collab/questodoro.git
+    commit_sha: c45dec53115080329813629a4cc79281504eb47f
+category: productivity
+short_description: "Pomodoro timer where each focus session is a retro mini-game: hunt a beast, raid a dungeon or sneak past the radar."
+description: "Questodoro turns the Pomodoro technique into a small retro game. Each focus session is a quest on the front display, each break is a rest, and every few rounds you earn a long break. Pick a theme with the wheel button: HUNT (a horned beast loses health while you focus, then you rest at the campfire), DUNGEON (explore six rooms, fill your hearts and open a treasure chest) or STEALTH (stay hidden from the radar; pausing raises a caution and giving up sets off an alert). The back display shows the time left, a progress bar, your round, and how many sessions you finished today and this week. Hold Start before a session for a 25-second demo of the quest. Focus length, short and long breaks, rounds before a long break and automatic breaks are set in the app's settings."
+changelog: "First release: a Pomodoro timer with three retro themes (Hunt, Dungeon, Stealth), adjustable durations and rounds, today's and this week's sessions on the back display, and a 25-second demo (hold Start)."
+screenshots:
+  - screenshots/front-24.png
+  - screenshots/front-25.png
+  - screenshots/front-26.png
+  - screenshots/front-27.png
+  - screenshots/front-28.png
+  - screenshots/front-29.png
+back_screenshots:
+  - screenshots/back-8.png
