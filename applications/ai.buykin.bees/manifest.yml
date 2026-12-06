@@ -1,0 +1,23 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/dmitry-buykin/busybar-apps.git
+    commit_sha: 4ac744579c943b83bddd0d9b61940ebccd285ca8
+    subdir: bees
+category: art
+short_description: A garden that keeps its own seasons, with a working hive you can check on through the day.
+description: '@catalog.md'
+controls:
+  start: Add a worker bee, up to five. In a full hive outside winter, hold Start and two workers fly away together.
+  encoder: Turn to the next or previous season.
+  ok: Show how full the comb is. On a full comb, harvest the honey.
+  back: Leave the app.
+changelog: First release with a garden and a cut-open straw hive through five seasons, up to five worker bees that fill
+  the comb cell by cell, honey harvests, a swarm, a winter cluster and bee sounds fitted to measurements of real honeybees.
+screenshots:
+- screenshots/season-front.png
+- screenshots/hive-front.png
+- screenshots/winter-front.png
+back_screenshots:
+- screenshots/season-back.png
+- screenshots/winter-back.png
