@@ -1,0 +1,27 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/MortzArt/alarm-clock.git
+    commit_sha: 5a7b6bc9ffd2286a64cea20cf3f250ecc7902e8d
+category: clocks
+short_description: "A minimal alarm clock: three alarms on the wheel, tap any key to snooze, hold to switch off"
+description: "Five More is an alarm clock with no menus. The front display is a big clock with the next alarm beside it; turn the wheel and you are at one of three alarms. Start switches an alarm on or off, OK sets it: the hour, the minute, the days (daily, Monday to Friday, Saturday and Sunday, or once) and one of four tones, each previewed as you pass it. Just switched on, an alarm shows how long until it rings, so a wrong AM or PM shows at once. When it rings, it starts soft and gets louder for three minutes. Half asleep, every mistake ends in it ringing again: any key, even the wheel or Back, snoozes it, and only holding Start or OK for about a second switches it off and brings up the sun. While it snoozes, the wheel makes that one snooze longer or shorter, from 1 to 60 minutes. Unanswered, it snoozes itself, and gives up after the third time. At night the clock is red, thin or bold, and any key lights it up for ten seconds. The date, the seconds and a blinking colon can be switched on in the settings. Five colour themes: Classic amber, Ice, Mint, Rose and Grape. The back display lists the three alarms and says which key does what. The app rings only while it is open, so leave it open overnight: Back asks before it closes with an alarm on. The status light blinks green when you switch an alarm on or finish setting one, in the theme's color every few seconds while an alarm rings, in its snooze color when you snooze, and once more when you switch the alarm off."
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+  - screenshots/front-7.png
+  - screenshots/front-8.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
+  - screenshots/back-5.png
+  - screenshots/back-6.png
+  - screenshots/back-7.png
+  - screenshots/back-8.png
