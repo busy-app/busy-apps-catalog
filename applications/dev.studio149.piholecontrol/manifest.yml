@@ -1,0 +1,27 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Studio-149/Control-Pi-hole-from-BUSY-Bar.git
+    commit_sha: 2f3da6b657f1cfceccff64619c3c6b95625c1329
+category: dev-monitoring
+short_description: "Watch Pi-hole v6 DNS stats and pause or resume blocking from your BUSY Bar."
+description: "See four Pi-hole v6 metrics at a glance: total queries, blocked queries, block rate, and domains on your lists. The front frame is green while blocking is on, red while it is off, and drains clockwise during a timed pause. The front marks stale statistics separately from the blocking state. Press Start/Pause to choose a duration or review resuming blocking. Both displays show the choice before you confirm.\n\nSet up the Bar with the URL of your existing Pi-hole and an application password. The app connects directly to Pi-hole, with no companion service, Studio 149 account, or telemetry. Prefer trusted HTTPS. Plain HTTP is opt-in for trusted local networks only. This is a third-party app, not affiliated with Pi-hole or BUSY. [Privacy and network use](https://github.com/Studio-149/Control-Pi-hole-from-BUSY-Bar/blob/main/docs/PRIVACY.md)."
+changelog: "First Catalog candidate: four live metrics, a clockwise countdown, a direct duration picker and clear stale-stat warnings."
+controls:
+  start: "Open Pause Duration when blocking is active, review enabling when off, or refresh from Setup."
+  encoder: "Choose an action or duration. The front and rear show the highlighted option."
+  ok: "Open Actions, review or confirm a change, or retry from Setup."
+  back: "Cancel or go back without changing blocking. On the dashboard, exit the app."
+screenshots:
+  - docs/screenshots/02-overview-front.png
+  - docs/screenshots/04-duration-front.png
+  - docs/screenshots/06-mid-countdown-front.png
+  - docs/screenshots/08-manual-pause-front.png
+  - docs/screenshots/01-setup-front.png
+back_screenshots:
+  - docs/screenshots/02-overview-back.png
+  - docs/screenshots/04-duration-back.png
+  - docs/screenshots/06-mid-countdown-back.png
+  - docs/screenshots/08-manual-pause-back.png
+  - docs/screenshots/01-setup-back.png
+  - docs/screenshots/06b-enable-confirm-back.png
