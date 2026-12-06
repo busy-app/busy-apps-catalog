@@ -1,0 +1,35 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/vvzvlad/busybar-clock-faces.git
+    commit_sha: cdd74b9e17bfde9593664b132729c751e49820b3
+category: clocks
+short_description: "Three clock faces on the wheel: Nixie tubes that roll through their digits every hour, a word clock and a binary clock."
+description: |-
+  Three clocks for your desk, a turn of the wheel apart.
+
+  ## Faces
+
+  - **Nixie tubes**: four tubes with glowing orange digits and two neon lamps between the hours and the minutes. As the hour turns, every tube rolls through all ten digits, and the tubes stop one by one on the new time, as real Nixie clocks do against cathode poisoning. The back display shows the date: the day of the month on two large tubes, the weekday, the month and the year.
+  - **Words**: the time in English in five-minute steps, as a word clock says it, such as TWENTY FIVE PAST TEN, with a dot in a corner for each minute in between. The back display is a word-clock letter grid with the words of the time lit.
+  - **Binary**: each digit of the hours, the minutes and the seconds as a column of four dots worth 8, 4, 2 and 1, each pair of columns in its own color. The back display shows the same grid with the place values and every digit under its column.
+
+  ## How to use
+
+  - Turn the wheel to switch between the faces.
+  - Press **Back** to quit.
+
+  ## Settings
+
+  The face to start with, a 24- or 12-hour clock, the seconds on the binary clock, the color of the words and the colors of the binary columns.
+
+  Works offline, on the BUSY Bar's own clock.
+changelog: "First release: Nixie tubes with the hourly roll and the date on the back, a word clock with its letter grid, a binary clock with seconds, and the wheel to switch between them."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
