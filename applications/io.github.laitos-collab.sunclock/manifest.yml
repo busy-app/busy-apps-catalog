@@ -1,0 +1,23 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/laitos-collab/sunclock.git
+    commit_sha: 6ceed1941d08405aec643843daaa694b1262a1d9
+category: clocks
+short_description: A clock beside a little window on the sky, where the real sun and moon rise and set over your town.
+description: |-
+  Sunclock puts a big clock next to a small pixel landscape whose sky follows the real one where you are: dawn colors, the sun climbing and setting, stars and the moon in its true phase at night, and the seasons on the ground.
+
+  - **Hold Start** to watch the whole day go by, midnight to midnight, in about forty seconds.
+  - **Turn the wheel** to travel through the day half an hour at a time; the clock shows the time you are looking at, then comes back to now.
+  - **Press the wheel** or **Start** for sunrise, sunset, day length and the moon on the back display, with a chart of the sun's path today.
+  - The date shows now and then (it can be turned off).
+
+  The sun and moon are computed on the device, so no Internet is needed. The place is guessed from the BUSY Bar's time zone, or set in the settings, with a 12 or 24-hour clock.
+changelog: "First release: a clock with a live sky, the day in forty seconds (hold Start), time travel with the wheel, sun and moon times on the back display, and the date now and then."
+screenshots:
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-1.png
+back_screenshots:
+  - screenshots/back-1.png
