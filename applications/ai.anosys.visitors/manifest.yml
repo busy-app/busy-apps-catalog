@@ -1,0 +1,64 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Anosys-AI/anosys-apps.git
+    commit_sha: e8bb592d62054ed5383f2fff84f1d3405b6eaf5c  # busy-bar-visitors-v0.3.2
+    subdir: busy-bar/visitors
+
+category: dev-monitoring
+
+short_description: Watch your own website's visitors live on your BUSY Bar - humans vs bots, pages, places.
+
+description: |
+  ## Your website's traffic, live on your desk
+
+  Website Visitors Tracker turns your BUSY Bar into a live dashboard for **your own website**, any site you run:
+  a blog, a store, a docs site, a SaaS app. It counts the people and the bots visiting it right now and shows
+  where they are and what they're reading.
+
+  It works with the free **Anosys** analytics platform: you add one small tracking tag to your site, and the
+  bar shows what it sees. Nothing is tracked about you or your bar.
+
+  ## What you see
+  - **Humans and bots today**, counted since midnight, with the total in big digits
+  - **Each new visitor**: their city and the page they opened, with a short beep
+  - **The last 100 visits**, one turn of the wheel away
+  - **Per-domain breakdown** with the share of humans vs bots, on the Start button
+  - Six colour skins, and a big-clock layout for quieter sites
+
+  ## Set up in five minutes
+  1. Create a free account at [console.anosys.ai](https://console.anosys.ai) and an MCP key under *My Profile > MCP Keys*.
+  2. Paste the key into the app's settings on your bar's web page.
+  3. Paste your site's pixel key from the Anosys console, or type a name and the app creates a pixel for you
+     (needs a read+write key).
+  4. Turn on *Show tracking code* and add the tag it shows to your site's `<head>`.
+
+  No website yet, or just curious? Turn on **Demo mode** to try the app with sample data.
+
+  Questions: support@anosys.ai. Privacy: https://anosys.ai/legal.html
+
+controls:
+  start: "Today per domain: its name, then humans and bots with their shares. Press again to go back."
+  encoder: "Turn left to step back through today's last 100 visits, right to come forward."
+  ok: "While browsing visits: show that visit in full (pages, place, network)."
+  back: "One step out. From the live view it closes the app."
+
+changelog: |
+  First release in the catalog: one pixel per bar, setup from the app's settings, skins and layouts, visitor
+  cards with the page opened, today's last 100 visits on the wheel, per-domain totals, and demo mode.
+
+screenshots:
+  - catalog/screenshots/live-total.png
+  - catalog/screenshots/live-clock.png
+  - catalog/screenshots/card.png
+  - catalog/screenshots/browse.png
+  - catalog/screenshots/summary-numbers.png
+  - catalog/screenshots/skin-aurora.png
+  - catalog/screenshots/skin-sunset.png
+  - catalog/screenshots/skin-ocean.png
+  - catalog/screenshots/skin-amber.png
+  - catalog/screenshots/skin-mono.png
+
+back_screenshots:
+  - catalog/screenshots/back-visit.png
+  - catalog/screenshots/back-summary.png
