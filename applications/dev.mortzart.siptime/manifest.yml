@@ -1,0 +1,19 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/MortzArt/sip-time.git
+    commit_sha: 18e3d299b5449c3e92ba045de5f7c2c469b0b7d7
+category: productivity
+short_description: Drink your tea or coffee while it's still warm
+description: "Pour a cup, press Start, and get back to work. Sip Time watches your drink cool: too hot, then the golden time to enjoy it, with a chime, then an alert a few minutes before it goes cold. The mug's steam shows the state at a glance, and the back display shows the time left and the cup's whole timeline. Set the minutes and turn the sounds off in the settings. Optionally, get the same two alerts on your phone through the free ntfy app, so you hear about your drink even away from your desk. While the app is open, the status light blinks amber when the golden time starts, orange a few minutes before your drink goes cold, and blue when it's cold."
+changelog: "Optional phone notifications through ntfy: when your drink is ready and before it goes cold."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
