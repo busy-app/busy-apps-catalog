@@ -6,7 +6,7 @@ sourcecode:
 
 category: music
 
-short_description: Spotify now playing with a live equalizer, timed lyrics, wheel skip and volume.
+short_description: "Spotify now playing with a live equalizer, timed lyrics, wheel skip and volume."
 
 description: |
   Busify shows what is playing on Spotify right now and lets you control it from the BUSY Bar.
@@ -44,8 +44,8 @@ description: |
   Busify talks to Spotify, to ReccoBeats for the tempo of the song and, only while lyrics mode is on, to LRCLIB, which receives the song title, the first artist and the length. Nothing else leaves the bar. Busify does not collect or store anything about you.
 
 controls:
-  start: Press to pause or resume the music. Hold to turn lyrics mode on or off.
-  encoder: Turn: skip song, or volume in volume mode. Press: switch between skip and volume mode.
+  start: "Press to pause or resume the music. Hold to turn lyrics mode on or off."
+  encoder: "Turn to skip song, or to change the volume in volume mode. Press to switch between skip and volume mode."
 
 changelog: |
   First version of Busify. It shows what is playing on Spotify and lets you control it from the bar.
