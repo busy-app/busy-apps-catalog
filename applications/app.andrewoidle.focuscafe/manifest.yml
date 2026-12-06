@@ -1,0 +1,33 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/andrewoidle/focus-cafe.git
+    commit_sha: "105e3ba9551357de8f8b6145de11d717612993c4"
+    subdir: bar-app
+category: social
+short_description: "Body doubling at a cozy café table: little critters, each a real BUSY Bar owner working with you"
+description: "@CATALOG.md"
+controls:
+  start: "Raise your mug to the table. Hold to go for a refill; hold again to come back."
+  encoder: "Turn to pick a focus length, 5 to 180 minutes. In the menu, turn to move through it."
+  ok: "Start the focus timer: minutes left show in the front display's corner. Again to pause, hold to end. Chooses in menus."
+  back: "Open the menu on the back screen: demo, start together, nudge, your usual table, how to use. Back again leaves."
+changelog: "First release."
+screenshots:
+  - screenshots/front-5.png
+  - screenshots/front-2.png
+  - screenshots/front-8.png
+  - screenshots/front-11.png
+  - screenshots/front-1.png
+  - screenshots/front-9.png
+  - screenshots/front-6.png
+  - screenshots/front-10.png
+  - screenshots/front-7.png
+back_screenshots:
+  - screenshots/back-3.png
+  - screenshots/back-1.png
+  - screenshots/back-4.png
+  - screenshots/back-5.png
+  - screenshots/back-6.png
+  - screenshots/back-7.png
+  - screenshots/back-8.png
