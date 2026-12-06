@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 13afdfaa98e75c55427fc511d6ab0e16c2ec3d5b  # v1.0.1
+    commit_sha: 722a354d6885c3644b527a6e7d3031078a8f3136  # v1.0.1
     subdir: fish_tank
 
 category: games
@@ -12,7 +12,7 @@ short_description: A tank of pet fish for your desk. Feed them, but not too ofte
 description: "@CATALOG.md"
 
 changelog: |
-  Fix: on the main screen the word GUIDE is easy to read again - the shade behind the title now deepens towards the right, over the tall coral, while the left of the tank stays bright. New: now and then one of the tank's own fish swims past close to the glass, twice its size, with a shadow on the sand. A capsule now opens in a burst of its rarity's colour that flies to the fish and clears in half a second, instead of a second of flat pale light. Starting over from the shop clears the prepared capsule at once.
+  Fix: on the main screen the word GUIDE is easy to read again - the shade behind the title now deepens towards the right, over the tall coral, while the left of the tank stays bright. New: now and then one of the tank's own fish swims past close to the glass, twice its size, with a shadow on the sand. A capsule now opens in a burst of its rarity's colour that flies to the fish and clears in half a second, instead of a second of flat pale light. Starting over from the shop clears the prepared capsule at once. Releasing a fish now shows it one last time: it turns and swims off-screen, leaving a few bubbles, as its light fades.
 
 screenshots:
   - screenshots/1.png
