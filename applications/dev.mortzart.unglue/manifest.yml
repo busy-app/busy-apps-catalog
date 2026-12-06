@@ -1,0 +1,19 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/MortzArt/unglue.git
+    commit_sha: 359204391ed83eea0c764f6debce115e946f97a7
+category: productivity
+short_description: Stand up every 30 minutes, stretch once a day
+description: "Unglue gets you off your chair. While you sit, the front shows the time and a bar that fills up from green to red; every 30 minutes it chimes and asks you to stand up and move for 2 minutes. Once a day it offers a 5-minute routine of 10 gentle desk stretches, seated then standing: a get-ready countdown, then each move with its timer, left and right sides, and what's next, with a little figure showing the move. Press OK when you've moved on your own. Unglue reminds you while it is open, so leave it on as your desk clock; to be reminded while another app is open, run the small helper on your computer that the README at github.com/MortzArt/unglue describes. Active hours, weekdays, the interval, the clock and the sounds are all in the settings, and the info page shows every move. The status light blinks when it's time for a break or the daily stretch, once more 2 minutes later if you don't answer, and when you finish the stretch."
+changelog: A desk clock while you sit (12 or 24-hour), a sitting timer that carries on when you close the app, and a computer helper that reminds you while another app is open, waiting for a BUSY session to end and counting its rest phase as a break, and can send each break and the daily stretch to your phone through the free ntfy app.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
