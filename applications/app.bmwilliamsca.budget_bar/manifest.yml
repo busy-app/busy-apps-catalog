@@ -1,0 +1,55 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/bmwilliamsca/budget_bar.git
+    commit_sha: 733663a2314ce88e2dc6fe9456aec170ffd7c48c
+category: utilities
+short_description: Track your daily or weekly spending with a color-coded LED meter. Spin the wheel to log expenses fast.
+description: |-
+  Track your daily, weekly, or monthly spending right on your desk with a tactile, color-coded LED meter. Spin the wheel to dial an expense or refund, press Start/OK to log it, and watch your remaining budget, total spent, and bottom progress bar update in real time.
+
+  Features:
+
+  Dual-line display showing both remaining budget and total spent at a glance
+
+  Color-coded progress bar that shifts from green to orange to red as you spend
+
+  Supports negative spending for refunds or added cash
+
+  Guarded reset confirmation prompt to prevent accidental wipes
+
+  Custom offline sound effects (with a toggle in settings)
+
+  Configurable budget limits (50 to 10,000), wheel step sizes (1 to 100), and currency (USD, EUR, GBP)
+
+  Saves your running total locally and runs 100% offline
+changelog: |-
+  Tactile spending tracker built for the BUSY Bar's encoder wheel and 72x16 LED display
+
+  Dual-line readout showing both your remaining budget and total spent at a glance
+
+  Color-coded bottom progress bar that shifts from green to orange to red as you spend
+
+  Supports negative spending for refunds, returns, or added cash
+
+  Guarded reset confirmation prompt (long-press Start/OK, then confirm) to prevent accidental wipes
+
+  Custom offline sound effects for wheel ticks, logged expenses, over-budget alerts, and resets, plus a toggle in settings
+
+  Configurable budget limits (50 to 10,000), wheel step sizes (1 to 100), and currency display (USD, EUR, GBP)
+
+  Saves your running total locally in localStorage and runs 100% offline with zero network calls
+screenshots:
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+  - screenshots/front-7.png
+back_screenshots:
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
+  - screenshots/back-5.png
+  - screenshots/back-6.png
+  - screenshots/back-7.png
