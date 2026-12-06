@@ -1,0 +1,20 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/laitos-collab/airpiece.git
+    commit_sha: 0c4d0bf698730a898b173daeb23609d69b679e9b
+category: smart-home
+short_description: Estimates the humidity inside your home from the weather outside, and warns of condensation on the windows.
+description: |-
+  Air de la piece estimates the relative humidity inside your home from the outdoor weather, without a sensor: cold outdoor air warmed up indoors gets drier, and the moisture you make at home (cooking, showers, plants) adds to it. It shows whether the air is too dry, comfortable or too humid, and how close your windows are to fogging up, given their glazing.
+
+  - **Turn the wheel** to try another indoor temperature.
+  - **Press the wheel** to refresh.
+
+  Set your place, indoor temperature, how much moisture is made indoors and your windows in the settings. Weather from Open-Meteo, no account or key; an Internet connection is needed. It is an estimate, useful in winter to know when to air out or run a humidifier.
+changelog: "First release: indoor humidity estimate from outdoor weather, comfort level and condensation risk."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+back_screenshots:
+  - screenshots/back-1.png
