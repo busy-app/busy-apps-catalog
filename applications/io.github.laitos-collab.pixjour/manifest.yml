@@ -1,0 +1,25 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/laitos-collab/pixeljour.git
+    commit_sha: 23794784bf58de4b9ade3067d447396ecd8b47c7
+category: art
+short_description: "A new pixel art landmark or painting every day: 30 original works, some of them animated."
+description: |-
+  Pixel du jour shows a small work of pixel art each day, drawn for the 72x16 display: world landmarks (the Eiffel Tower, Big Ben, Mont Fuji, Machu Picchu, the CN Tower, Angkor Wat...) and tributes to famous paintings (the starry night swirls, the great wave, the sunflowers, the water lilies...). Thirty original works, every pixel drawn for this app. Some are animated: twinkling stars, rolling sea, falling petals, a turning lighthouse beam, gannets over Perce Rock.
+
+  - **Turn the wheel** to go through all the works.
+  - **Start** comes back to today's work.
+  - **Press the wheel** to show the name again.
+
+  The back display gives the name, the place or painter and the date. Works offline.
+changelog: "First release: 30 original pixel art works, one a day, six of them animated."
+screenshots:
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+  - screenshots/front-1.png
+back_screenshots:
+  - screenshots/back-1.png
