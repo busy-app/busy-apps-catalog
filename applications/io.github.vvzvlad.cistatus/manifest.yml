@@ -1,0 +1,39 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/vvzvlad/busybar-ci-status.git
+    commit_sha: 36184fcdc6cd15fee31d103413e9ba0d311f98d0
+category: dev-monitoring
+short_description: "The last GitHub Actions run of up to four repositories: a green check, a red cross or a yellow spinner."
+description: |-
+  A build light for your desk: how the latest GitHub Actions run on your repository went.
+
+  ## How to use
+
+  In the app's settings, set:
+
+  - up to four **repositories**, separated by commas: owner/repo for the default branch, owner/repo@branch for another one;
+  - an optional GitHub **token**, for private repositories and a higher request limit;
+  - how often to check, and the **sound** on or off.
+
+  Turn the wheel to go through the repositories.
+
+  ## What you see
+
+  The latest run's pictogram, the repository's name, the branch and how long ago the run ended: a green check when it passed, a red cross when it failed, a yellow spinner while it runs, a gray circle struck through when it was cancelled or skipped.
+
+  When a run fails after a pass, the status light blinks red with a sound; when it passes after a failure, green with another sound. A repository whose run changes comes to the front by itself.
+
+  The back display shows the workflow, the branch, the commit's first line, who started the run, when it ended and how long it took, and a strip of the last 10 runs the app has seen. NOT FOUND, BAD TOKEN, NO ACCESS and RATE LIMIT tell what went wrong; without a connection the last run stays, dimmed, with a red cross next to it.
+
+  ## Data
+
+  Only GitHub's REST API (api.github.com). The token stays in the app's settings on your BUSY Bar. Without a token GitHub allows 60 requests an hour, so the app then checks no more often than once every 75 seconds per repository: four repositories at most every 5 minutes, no more than 48 requests an hour on average.
+changelog: "First release: up to four repositories on the wheel, passed, failed, running and skipped runs, a red or green blink with a sound when the result turns, the run's details and the last 10 runs on the back display, an optional token."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+back_screenshots:
+  - screenshots/back-1.png
