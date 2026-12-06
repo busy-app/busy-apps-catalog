@@ -1,0 +1,30 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/bmwilliamsca/vault_cracker.git
+    commit_sha: ae55ef9cd97c3ae373fa59401e637f4551337f22
+category: games
+short_description: Spin the wheel to crack the vault! Zero in on hidden pins by color glow and beat the alarm timer.
+description: Spin the wheel to crack the vault! Zero in on hidden pins by color glow and beat the alarm timer.
+changelog: |-
+  Tactile safe-cracking gameplay built for the BUSY Bar's encoder wheel and 72x16 LED display
+
+  Color-coded proximity feedback (blue, orange, yellow, bright green) to help you zero in on each hidden pin
+
+  Alarm countdown bar with time penalties for wrong clicks and escalating warning ticks as time runs low
+
+  Custom sound effects for dial ticks, pin locks, penalties, and cracking the vault, plus a Sound Effects toggle in settings
+
+  Three difficulty levels in settings (Easy: 3 pins/45s, Normal: 4 pins/40s, Hard: 5 pins/35s) and an option to invert wheel direction
+
+  Local best-time tracking saved per difficulty with a "NEW BEST!" callout when you beat your record
+
+  Runs 100% offline with zero network calls
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
