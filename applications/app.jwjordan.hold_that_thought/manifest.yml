@@ -1,0 +1,32 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/jwjordan/hold-that-thought.git
+    commit_sha: 81bbf2bedd4c463d906dbca6a33daeadfee93328  # v1.0.0
+    subdir: bar
+
+category: productivity
+
+short_description: "Press Start when someone interrupts you: the bar remembers what you were doing and tells the room you are busy."
+
+description: "@CATALOG.md"
+
+controls:
+  start: Press when someone interrupts you to hold your place. Press again when you are back.
+  encoder: Turn to pick what you are working on. While a thought is held, turn to page through a long cue.
+  ok: Hold down to forget the held thought without counting it.
+  back: Close the app. A held thought is still there when you reopen it.
+
+changelog: First release. Holds one thought on the bar alone, or a cue and a Chrome tab sent by the optional companion.
+
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
