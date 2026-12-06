@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 83f73b219e8031d40b1d9f8769204b94c582c95f  # v1.0.2
+    commit_sha: 66a630f21184f065a889883ffeaec4929a036ba9  # v1.0.2
     subdir: stocks
 
 category: info-feeds
