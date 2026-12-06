@@ -1,0 +1,17 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/MortzArt/morsel.git
+    commit_sha: c54dcf7c54eab6c323e576c9c5ccbc7aa3066892
+category: games
+short_description: Learn Morse code by keying words with the Start button
+description: "Morsel shows a short word and you key it in Morse code with the Start button: tap for a dot, hold for a dash, with a real key tone. Morsel, a hungry little chomper, eats every letter you get right; a fuse shows when a letter ends. New letters come a few at a time over 9 levels, from E T A N to Q X Z, with nearly 300 friendly words, and the code is shown while you learn and played on request. Five clean words open the next level, and the last level speeds up every 10 clean words in a row, with Morsel changing colour. The back display is a Morse chart of the letters you know. Slow, normal or fast keying in the settings. The status light blinks green when you finish a word, and yellow when you reach a new level or level 10 gets faster."
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
