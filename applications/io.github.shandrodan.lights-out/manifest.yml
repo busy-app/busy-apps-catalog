@@ -1,0 +1,26 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/shandrodan/lights-out.git
+    commit_sha: 51b9d092e57f98d3ef20a6d535cf4a2eb82b13c0
+category: games
+short_description: "Racing-style reaction game: five red lights, then lights out. Press Start as fast as you can."
+description: |-
+  Five red lights come on one per second, hold for a random moment, then go out together. Press Start the instant they go out and see your reaction time in seconds. Press before they go out and it's a jump start.
+
+  - Pixel-art start screen, chequered flag wipe and a lights gantry, all animated by the bar itself
+  - Reaction time to the millisecond, from the key going down
+  - Your personal best is kept between launches and flashes green when you beat it
+  - Start (or the wheel press) plays and stops the clock; Back leaves
+controls:
+  start: "Starts a race, stops the clock when the lights go out, then back to the start screen"
+  ok: "Same as Start"
+  back: "Exits from the start or result screen; during a race, aborts it"
+changelog: "First release: five-light start, reaction timer, jump start and personal best."
+screenshots:
+  - screenshots/front-14.png
+  - screenshots/front-1.png
+  - screenshots/front-15.png
+  - screenshots/front-3.png
+  - screenshots/front-18.png
+  - screenshots/front-7.png
