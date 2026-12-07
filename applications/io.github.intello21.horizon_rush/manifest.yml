@@ -1,0 +1,18 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/intello21/horizon-rush.git
+    commit_sha: 9e8d497e11eff483f84d111c8294c8b76ee54c50  # v1.0.0, 40-char SHA
+category: games
+short_description: "A night-time perspective racer on the back display: dodge rivals and beat the clock."
+description: "@README.md"
+changelog: First release.
+controls:
+  start: "Starts a race from the title or result screen."
+  encoder: "Steers your car left and right."
+  ok: "Brakes for a moment during a race, starts a race from the title or result screen."
+  back: "Returns to the title screen during a race, quits the app from the title screen."
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
