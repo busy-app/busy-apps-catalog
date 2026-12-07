@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/kitiyeung/conch.git
-    commit_sha: "cda5022374ae5e4681636edd071bc7cebb18c7d5"  # kitiyeung/conch main, ClawHub install line (from busybar-openclaw db23814), pinned Dec 7
+    commit_sha: "9d1c3d205e2f1065d23eafcc0346799af493603b"  # kitiyeung/conch main, ClawHub install line (from busybar-openclaw db23814), pinned Dec 7
     subdir: bar-app
 category: utilities
 short_description: A remote for your OpenClaw agents. Turn the wheel to a pad, press Start, read the answer on the back.
