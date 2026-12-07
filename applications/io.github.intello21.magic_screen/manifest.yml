@@ -1,0 +1,17 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/intello21/magic-screen.git
+    commit_sha: 695d83f8a0ed4121814aee03060e6dfc57dc2db3
+category: art
+short_description: "Draw on the BUSY Bar with the encoder, then shake the bar to wipe the screen clean."
+description: "@README.md"
+changelog: First release.
+controls:
+  start: "Long press: shakes the screen and erases the drawing."
+  encoder: "Moves the cursor and draws a line along the active axis."
+  ok: "Switches the drawing axis between horizontal and vertical."
+  back: "Quits the app."
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
