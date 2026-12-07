@@ -1,0 +1,17 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/intello21/neon-drive.git
+    commit_sha: 764650d06e343590a43f76a9a6722e5528199f20
+category: games
+short_description: "A synthwave lane racer: dodge the rivals across three neon lanes."
+description: "@README.md"
+changelog: First release.
+controls:
+  start: "Fires the nitro: the car turns white and the road doubles its pace."
+  encoder: "Moves your car one lane up or down."
+  ok: "Brakes to open a gap, and starts a new run after a crash."
+  back: "Quits the app."
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
