@@ -1,0 +1,27 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/n-gineer/hangman.git
+    commit_sha: 3b2197d723e61fa1b838615c21981e27374073e6
+
+category: games
+
+short_description: A 2-player local Hangman game with custom word entry on the back screen and animated gallows on the front.
+
+description: |
+  Hangman brings the classic paper-and-pencil word game to your desk display.
+
+  * Player 1 (Setter) uses the scroll wheel and back OLED screen (160x80 px) to pick or type a secret word using an interactive alphabet grid, [SPC] space bar, and [DONE] confirmation button.
+  * Player 2 (Guesser) looks at the front RGB LED screen (72x16 px) to guess letters one by one using the wheel. Correct guesses reveal hidden letters, while wrong guesses progressively build a custom 10-strike gallows animation.
+
+changelog: |
+  First release.
+
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
