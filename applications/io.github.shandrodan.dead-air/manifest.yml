@@ -1,0 +1,46 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/shandrodan/dead-air.git
+    commit_sha: 35ef1c9d2dda78b202b97036058948960562b222
+category: music
+short_description: "A radio you tune by hand. Turn the wheel and find a station; the static thins as the needle gets close."
+description: |-
+  I wanted a radio on my desk that isn't my phone. The bar was already sitting there, and a wheel is a better tuning knob than a piece of glass.
+
+  So the front screen is a valve set. An amber scale warms up from the middle when the app starts, a brass needle sits on it, and a five bar signal meter fills at the right as you get close to something. Between stations there is static. On the two stations that have a programme, a step or two away the hiss thins out and the station bleeds through, dimmer than the real thing. Land on it and it comes through clean, with the name in place of the frequency.
+
+  The stations run on the wall clock, like real radio. Tune away for ten minutes and come back, and you have missed ten minutes, the same as on a real station.
+
+  The back screen is the station's log card: the frequency, the name, one line about what is on, and the signal. Between stations it says SEARCHING and names the nearest one.
+
+  About the sound, since you will notice: this first version ships generated audio, not recordings. Bach is a synthesised tune and Lost Dog is one text to speech voice. Static fills the rest. Hot Jazz, Sea Areas, Numbers and Dead Air have no programme yet, so they tune to static with their names on the scale. Real recordings are the next job, and they will replace the generated files without changing anything you press.
+
+  ## Controls
+
+  - **Wheel**: tune. One step moves the needle one position.
+  - **Start**: mute or unmute. The scale dims while muted and the log card says MUTED.
+  - **OK, held**: jump to the next station along. For when you just want something on.
+  - **Back**: quit. It stops the sound before it goes.
+
+  ## Settings
+
+  There are none yet. The dial always starts two steps below Hot Jazz, so the first turn of the wheel finds music. A remembered dial and a starting station are planned.
+
+  OK on its own does nothing yet. Volume mode is the next thing to build, so the volume is the bar's for now.
+
+  Nothing leaves the bar. The app has no network code and no settings to send.
+controls:
+  start: "Mutes or unmutes the radio"
+  encoder: "Tunes the radio, one position per step"
+  ok: "Hold to jump to the next station"
+  back: "Stops the sound and quits"
+changelog: "First version. A 72 position tuning scale with six stations, static that thins as the needle nears one, a signal meter, stations running on the wall clock, mute, jump to the next station, and a log card on the back screen."
+screenshots:
+  - screenshots/catalog/front-1.png
+  - screenshots/catalog/front-2.png
+  - screenshots/catalog/front-3.png
+  - screenshots/catalog/front-4.png
+back_screenshots:
+  - screenshots/catalog/back-1.png
+  - screenshots/catalog/back-2.png
