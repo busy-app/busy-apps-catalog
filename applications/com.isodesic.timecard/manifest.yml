@@ -1,0 +1,32 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/isodesic/timecard.git
+    commit_sha: fdbc7dfc2dbf77661fdeac880b2fdb49600ac458  # 1.0.0
+
+category: productivity
+
+short_description: "Track time per client, project, or activity, logged to a CSV, Airtable, or Clockify, for billing or time management."
+
+description: "@DESCRIPTION.md"
+
+controls:
+  start: "Start timing the chosen client or project, pause, and continue. Also confirms on the other screens."
+  encoder: "Turn to choose a client, a paused-menu option, a time adjustment, or a task."
+  ok: "Choose the highlighted option: on the pause menu, the time adjustment, and the task list."
+  back: "While timing: ask to discard. Paused: continue. Hold to leave the app (the timer keeps running)."
+
+changelog: "First release."
+
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
+  - screenshots/4.png
+  - screenshots/5.png
+  - screenshots/6.png
+
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
