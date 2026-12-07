@@ -1,0 +1,50 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/kitiyeung/conch.git
+    commit_sha: "cda5022374ae5e4681636edd071bc7cebb18c7d5"  # kitiyeung/conch main, ClawHub install line (from busybar-openclaw db23814), pinned Dec 7
+    subdir: bar-app
+category: utilities
+short_description: A remote for your OpenClaw agents. Turn the wheel to a pad, press Start, read the answer on the back.
+description: |-
+  Conch turns your BUSY Bar into a remote for your OpenClaw agents. Turn the wheel to a pad such as "Brief me" or "Triage inbox" and press Start. Ink the octopus thinks while your agent works, and a few seconds later the answer is on the private back screen with a soft chime. No phone, no switching windows.
+
+  ## Try it now: demo mode
+
+  With no listener address set, the app runs a demo: three agents, five pads and real-looking answers after a few seconds. No OpenClaw needed and no network requests.
+
+  ## Controls
+
+  - **Wheel:** pick a pad; scroll an answer.
+  - **Start:** run the pad. Pressing it again while it runs never starts a second run.
+  - **OK:** read the pad's latest answer.
+  - **Hold OK:** switch agent, when you have more than one. The Bar remembers your choice.
+  - **Back:** from an answer back to the pads; on the pads, quit.
+
+  Pads keep running when you leave: the front says "Answer ready" and the pad is marked with a star until you read it.
+
+  ## Connect your agents
+
+  Install the Conch plugin for OpenClaw in one line from ClawHub, **@kitiyeung/openclaw-conch** (setup in the [source repository](https://github.com/kitiyeung/conch)). Ask your agent for clawpad_status and paste the listener address and token it gives you into this app's settings. The presets work right away: Brief me, What's next?, Triage inbox, Summarise today and Standup notes. Ask your agent to change them any time, for example "add a House check pad that asks home about the doors and heating". Gateway and Bar can run anywhere, as long as the Bar can reach the plugin's listener on its network.
+
+  ## Privacy
+
+  The front screen faces the room: it shows only a pad's short public label and whether an answer is ready, never the answer. Choose which screens face other people: the front, the back, both or neither. A public screen never shows an answer or a pad's own label, and on a public back answers are not even fetched. Answers go to the Bar only, never to your chat channels. In demo mode the app makes no network requests; connected, it talks only to the address you set. Privacy policy: [PRIVACY.md](https://github.com/kitiyeung/conch/blob/main/PRIVACY.md).
+
+  Part of a family of three BUSY Bar apps for OpenClaw: Clawback keeps your agents quiet while you focus, Conch is how you ask them something between blocks, and Reef puts their Workboard on the Bar.
+
+  Not affiliated with OpenClaw.
+controls:
+  start: "Ask the selected pad. On an answer, ask again."
+  encoder: "Turn to pick a pad, or scroll an answer."
+  ok: "Open the pad's latest answer. Hold to switch agent, when more than one is set up."
+  back: "From an answer, back to the pads. On the pads, quit."
+changelog: First release. Preset pads, agent switching, answers on the back screen with scrolling, Ink animations and sounds, screen roles and demo mode.
+screenshots:
+  - screenshots/2-front-asking.png
+  - screenshots/3-front-answer-ready.png
+  - screenshots/1-front-idle.png
+back_screenshots:
+  - screenshots/4-back-pads.png
+  - screenshots/5-back-asking.png
+  - screenshots/6-back-answer.png
