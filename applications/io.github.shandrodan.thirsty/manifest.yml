@@ -1,0 +1,43 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/shandrodan/thirsty.git
+    commit_sha: ab344a474f85dd386c72e662f357da156700684a
+category: smart-home
+short_description: "A pot plant that wilts as the soil dries, from the weather. It tells you when to water it tonight."
+description: |-
+  I wanted to know when the balcony pots need water without putting a moisture probe in every one of them. So the bar works it out from the weather. It takes the day's reference evapotranspiration, the number farmers use for how much water a plant loses, subtracts the rain that actually reaches the roots, and keeps a running balance of millimetres of water in the soil.
+
+  A small pixel plant on the front shows that balance. It stands up straight while the soil is wet and droops and turns amber as it dries. When the deficit reaches the level of what you're growing, the message says WATER TONIGHT. If rain is forecast to cover the gap, it says RAIN WILL DO IT instead, with a small cloud. Otherwise it tells you how many days are left, like 3 DAYS TO DRY.
+
+  When someone waters the plant, they press Start. That sets the balance back to full and the plant stands up. Anyone at home can press it, so the next person sees it's done and nobody waters twice. The back shows the last seven days as bars: water lost, rain as a hollow frame, and a mark on each day someone pressed Start.
+
+  This is for outdoor plants only. The numbers come from outdoor weather, so they say nothing about a plant in a living room.
+
+  ## Controls
+
+  - **Start**: logs a watering now. The soil goes back to full, water drops fall, and the plant stands up.
+  - **OK (hold)**: undoes the last watering, if someone pressed it by mistake. One hold removes one watering.
+  - **OK (short)**: drops the wheel's pick and puts the chart back to the last watering.
+  - **Wheel turn**: steps through the seven days on the back chart. Each day shows what left the soil and what rain came back.
+  - **Start (hold)**: plays a fast hot July week, so you can see the plant wilt and recover in a few seconds. Press Start again to stop.
+  - **Back**: quits, or stops the July week if it is playing.
+
+  ## Settings
+
+  - **What grows**: balcony pots, garden bed or lawn. Pots dry fastest and have the smallest bucket; a lawn holds the most water. Each one has its own crop factor and its own point where the bar says to water.
+  - **Place**: a fixed location, or Auto. Auto asks a keyless service where the bar is, and falls back to a labelled demo week if that fails.
+  - **Light when it needs water**: after 17:00, the LED blinks once when the plant reaches WATER TONIGHT. Once a day at most.
+
+  The app asks get.geojs.io for a rough city when Place is set to Auto, and Open-Meteo for the evapotranspiration and the rain. It only downloads: your waterings and the balance stay on the bar, and there is no account and no key.
+controls:
+  start: "Logs a watering now. Hold to play a fast hot July week"
+  encoder: "Steps through the last seven days on the back chart"
+  ok: "Short press: back to the last watering. Hold: undo the last watering"
+  back: "Quits, or stops the July week if it is playing"
+changelog: "First version. A water balance from the weather, a pixel plant that wilts, one press to log a watering, a hold to undo it, and the back chart of the last seven days."
+screenshots:
+  - screenshots/catalog/front-1.png
+back_screenshots:
+  - screenshots/catalog/back-1.png
+  - screenshots/catalog/back-2.png
