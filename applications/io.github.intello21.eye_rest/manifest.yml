@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/intello21/eye-rest.git
-    commit_sha: 04356be6b322429fb31121ad181ef563db6deb78
+    commit_sha: 390b03e892f30d1def86ba38ac24a44a46b59ff5
 category: utilities
 short_description: "Blink reminders and 20-20-20 eye breaks for long screen sessions."
 description: "@README.md"
