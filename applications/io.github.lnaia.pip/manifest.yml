@@ -2,15 +2,40 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/lnaia/busy-bar-pip.git
-    commit_sha: c1393009b60256c25bc58f3171f44bf0aef42910
+    commit_sha: d0c3f864e5a122c5ecbbaa976ac4bf8bed12f57e
 category: clocks
 short_description: A clock with Pip, a small character who keeps you company and reacts to the time of day.
-description: "Pip is a clock with a character living next to the time. The first time the app starts, a bird crashes into the clock, breaks a piece off and leaves an egg. Pip hatches, picks up the pieces and mends the clock. By day Pip keeps busy: a picnic with three friends, a frog to chase, a bunny who plays ball, bugs flying over the clock, a root to dig up, stars to juggle. Between two scenarios nothing jumps: Pip walks over and the stage clears by itself. In the mornings Pip looks after a garden that grows, blooms and fades over nine days. On the hour Pip cheers and the clock changes colour. At 17:00 Pip throws a party with friends. From 22:00 to 07:00 Pip sleeps and the clock dims, and at 07:00 Pip wakes up, yawns and stretches. Press Start to drop a gift from the sky: a box, an apple or a shower of stars. Press the wheel to get a wave back. The app makes no sound. In December Pip dresses up a little differently every day, and on the 25th Pip is Santa, handing gifts to friends. A setting turns the season off. On New Year's Eve, from 23:59 to 00:01, the clock goes dark for a party, a countdown and fireworks. Leave the buttons alone for a couple of hours and Pip starts to look for you: wondering where you are, calling out, knocking on the glass. Press Start after a long absence and Pip welcomes you back before anything else. Everything runs on the BUSY Bar itself: no program on your computer, no network. Everything Pip does is data: a scenario is a list of frames, so new ones can be added without touching the engine. Pip's story, the manual with a recording of every scenario, and a day with Pip hour by hour: [lnaia.github.io/busy-bar-pip](https://lnaia.github.io/busy-bar-pip/)"
+description: |
+  Pip is a small blue character who lives next to your clock.
+
+  The first time you open the app, a bird flies into the clock, knocks a piece off and leaves an egg behind. Pip hatches from it, picks up the pieces and fixes the clock. After that he stays.
+
+  **His day**
+
+  - He wakes up at 07:00 with a yawn and a stretch, and spends the morning looking after a little garden. It grows, blooms and fades over nine days, then he plants a new one.
+  - He keeps himself busy: a picnic with friends, a frog to chase, a ball game with a bunny, stars to juggle. Sometimes a balloon carries him off the floor, or a cat falls asleep on top of the clock.
+  - He eats with company. Lunch, an afternoon snack and dinner each turn up at a slightly different minute every day, and the guest changes too: a friend, the frog, the bunny, a mouse, a cat. Some afternoons an ice cream cart rolls in.
+  - Every hour he cheers. At 17:00 he throws a party.
+  - At 22:00 he goes to sleep and the clock dims.
+
+  **You and Pip**
+
+  - Press Start and a gift drops from the sky.
+  - Press the wheel and he waves back.
+  - Leave him alone for a couple of hours and he starts looking for you. Come back after a long break and he is glad to see you.
+
+  **Through the year**
+
+  In December he wears something different every day, and on the 25th he is Santa. On New Year's Eve there is a countdown and fireworks. You can switch the season off in the settings.
+
+  Pip never makes a sound, so he will not interrupt a call. Everything runs on the BUSY Bar itself: nothing to install on your computer, no network needed.
+
+  See every scene, and a full day with Pip hour by hour: [lnaia.github.io/busy-bar-pip](https://lnaia.github.io/busy-bar-pip/)
 controls:
   start: "Drops a gift: a box, an apple or stars. After six hours without a press, Pip welcomes you back first."
   encoder: "Press the wheel and Pip waves back. Turning it does nothing."
   back: "Leaves the app."
-changelog: "First version: a clock with Pip. Birth, daytime scenarios with friends, a garden that grows over nine days, an hourly cheer, a 17:00 party, sleep and wake-up, gifts, a holiday season in December, New Year's Eve, and a Pip who looks for you and welcomes you back."
+changelog: "First version. Pip is born, keeps busy through the day, eats with friends, tends a garden, cheers the hour, throws a party at five, sleeps at night, dresses up in December and celebrates New Year. He looks for you when you are away and welcomes you back."
 screenshots:
   - screenshots/front-54.png
   - screenshots/front-55.png
