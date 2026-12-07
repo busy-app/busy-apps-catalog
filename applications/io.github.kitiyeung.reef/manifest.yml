@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/kitiyeung/reef.git
-    commit_sha: "e345ea5d10f967fb11c38d9a14df864de0f58513"  # kitiyeung/reef main, ClawHub install line (from busybar-openclaw db23814), pinned Dec 7
+    commit_sha: "4fa07e764a6fcdd34c4727ccdf4cd0394b86515e"  # kitiyeung/reef main, ClawHub install line (from busybar-openclaw db23814), pinned Dec 7
     subdir: bar-app
 category: dev-monitoring
 short_description: Your OpenClaw Workboard on the Bar. Bolt shows how your agents are doing; approve and dispatch with the buttons.
