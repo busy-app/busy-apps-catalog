@@ -1,0 +1,45 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/shandrodan/standup-pacer.git
+    commit_sha: 6fc8aeaa07c0127cce77a16ee2e2042c8ee048a5
+category: productivity
+short_description: "Runs the daily stand-up: a shuffled order, a big clock per speaker, and Start to pass the turn."
+description: |-
+  The whole room can see whose turn it is and how long they have left, and nobody has to ask who's next.
+
+  Press Start and the bar shuffles the team and starts the first speaker. Their time left is the big number on the front, over a floor of light that closes in as it runs out: green, then amber for the last half, then red for the last fifth. When the time is up a soft tone plays once, the floor turns full red and the clock counts the overrun. Start passes the turn to the next person. After the last one you get the total time.
+
+  ## Controls
+
+  - **Start:** begin, then pass to the next speaker
+  - **Hold Start:** go back to the previous speaker, with the time they had
+  - **OK:** pause or resume the clock
+  - **Wheel:** before starting, the team size; while someone speaks, add or take away 15 seconds for this turn
+  - **Back:** skip someone who isn't there; on the ready and summary screens, quit
+
+  The back screen lists the whole order, with each person's time and who was skipped.
+
+  ## Settings
+
+  - Team size, 2 to 12
+  - Time per speaker: 1, 1.5, 2 or 3 minutes
+  - Names, typed in the web UI (Latin letters only); without them speakers are P1, P2 and so on
+  - Shuffle the order, or keep yours
+  - The tone at zero, on or off
+
+  It works offline and fetches nothing.
+controls:
+  encoder: "Before the stand-up, sets the team size. While someone speaks, adds or takes away 15 seconds for this turn."
+  ok: "Pauses or resumes the clock."
+  start: "Begins the stand-up, then passes the turn to the next speaker. Hold it to go back to the previous speaker."
+  back: "Skips someone who isn't there. On the ready and summary screens, leaves the app."
+changelog: First version. Shuffled order, a big clock over a floor of light per speaker, pause, skip, going back a speaker and a summary at the end.
+screenshots:
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+back_screenshots:
+  - screenshots/back-2.png
