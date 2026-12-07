@@ -2,21 +2,27 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/shandrodan/lights-out.git
-    commit_sha: 51b9d092e57f98d3ef20a6d535cf4a2eb82b13c0
+    commit_sha: dd1b8dc96f2ce7cebe3888c6b29469b9d2d89bf2
 category: games
-short_description: "Racing-style reaction game: five red lights, then lights out. Press Start as fast as you can."
+short_description: Five red lights come on, then go out. Hit Start the moment they do. Too early and it's a jump start.
 description: |-
-  Five red lights come on one per second, hold for a random moment, then go out together. Press Start the instant they go out and see your reaction time in seconds. Press before they go out and it's a jump start.
+  Five red lights come on one per second. They hold for a random moment, then all go out together. That's your cue. Hit Start as fast as you can and the bar shows your reaction time to the millisecond.
 
-  - Pixel-art start screen, chequered flag wipe and a lights gantry, all animated by the bar itself
-  - Reaction time to the millisecond, from the key going down
-  - Your personal best is kept between launches and flashes green when you beat it
-  - Start (or the wheel press) plays and stops the clock; Back leaves
+  Press before they go out and it's a jump start. You get a big yellow JUMP and you go again.
+
+  Your best time stays between launches. Beat it and the number turns green for a couple of seconds, which is honestly the best part.
+
+  I drew every screen by hand first: the START screen with its green signal, the chequered flag, the gantry and the JUMP. The bar plays all the motion itself, so the lights come on a second apart instead of whenever the script gets around to it.
+
+  ## Controls
+
+  - **Start or OK:** start a race, stop the clock, go back to the start screen
+  - **Back:** leave the app, or cancel a race that's running
 controls:
-  start: "Starts a race, stops the clock when the lights go out, then back to the start screen"
-  ok: "Same as Start"
-  back: "Exits from the start or result screen; during a race, aborts it"
-changelog: "First release: five-light start, reaction timer, jump start and personal best."
+  start: "Starts a race. Press it the moment the lights go out to stop the clock, then again for a new race."
+  ok: "Does the same as Start."
+  back: "Leaves the app. During a race it cancels the race instead."
+changelog: First version. The five lights, the reaction timer, jump starts and your personal best.
 screenshots:
   - screenshots/front-14.png
   - screenshots/front-1.png
