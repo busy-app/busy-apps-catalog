@@ -2,14 +2,15 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/subjektz3ro/skystrip.git
-    commit_sha: 8612f01e43deccefdc947550bddc16f3234bf64a
+    commit_sha: 2befd06a7ac3b015a7081b473dfe6ee868f36a79
 category: info-feeds
-short_description: "The weather outside, drawn live in pixel art: rain, snow, fog, wind, sun and moon. The wheel plays the next 24 hours."
+short_description: "The weather outside in pixel art, lit by the real sun and moon: rain, snow, fog, wind. The wheel plays 24 hours ahead."
 description: "@DESCRIPTION.md"
 changelog: >-
   First release: five animated landscapes (House, Forest, Skyline, Grove, Lakefront) that follow
-  live local weather anywhere in the world, assembled from more than 18,000 pre-rendered animation
-  layers. A 24-hour forecast on the wheel, a written report, US severe weather warnings, trees that
+  live local weather anywhere in the world, lit by the sun, sky and moon from their real position
+  and by their own campfire, windows and lamps, assembled from more than 23,000 pre-rendered
+  animation layers. A 24-hour forecast on the wheel, a written report, US severe weather warnings, trees that
   change with the local temperature history, holiday details, heat shimmer and lake ice, a scene
   demo with fifteen presets, and a guided tutorial.
 controls:
