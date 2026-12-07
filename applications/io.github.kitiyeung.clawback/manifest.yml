@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/kitiyeung/clawback.git
-    commit_sha: "a70028a3e54765f29b4b40b8754d521465f92424"  # kitiyeung/clawback main, ClawHub install line (from busybar-openclaw db23814), pinned Dec 7
+    commit_sha: "57e20f6f604345266087377730a0d6f53e2c3e74"  # kitiyeung/clawback main, ClawHub install line (from busybar-openclaw db23814), pinned Dec 7
     subdir: bar-app
 category: productivity
 short_description: Agents wait while you focus. OpenClaw agents hold what they send; between blocks, read it and start the next block.
