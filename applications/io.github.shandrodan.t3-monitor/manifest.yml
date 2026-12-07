@@ -1,0 +1,43 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/shandrodan/t3-monitor.git
+    commit_sha: 426b01c1e1684bee3bc14a3158acc5ddb9873afe
+category: dev-monitoring
+short_description: Your T3 Code threads as lights. See which one needs you without switching windows.
+description: |-
+  If you run a few T3 Code threads at once, you keep switching windows just to check which one is stuck waiting for you. This puts every open thread on the front of the bar as T3's own status icon, so you see it from across the desk.
+
+  A thread that needs your approval or has a question flares up, chimes, and keeps blinking once a second until you answer it. A working thread has a light running round its ring. When a thread finishes, a green flash rolls out of it.
+
+  Turn the wheel to go through the threads. You get how long it has been in that state, big, and the full title on the back. Press Start to watch one, and the bar chimes when it is done.
+
+  ## You need
+
+  - T3 Code on your Mac
+  - The T3 Monitor companion, a small Node script that reads your threads with the t3 CLI and sends them to the bar every 5 seconds, over USB or Wi-Fi
+
+  Setup for both in one command: npm run setup -- --emulator --service (or --usb for a bar on USB). Its README has the manual steps, a doctor command and the troubleshooting table.
+
+  ## Settings
+
+  - Chime on or off
+  - How long without an update before the icons dim (1 to 30 minutes)
+
+  Nothing is sent to a server. Thread titles go from your Mac to your bar and nowhere else.
+controls:
+  encoder: "Turn to pick a thread: how long it has been in that state, big, and its initials"
+  start: "Watch the picked thread: a chime when it finishes"
+  back: "Back to the row of lights; in the row, quit"
+changelog: First version. Open T3 Code threads as animated status lights, a green wave when one finishes, and a companion that pushes them from your Mac.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
