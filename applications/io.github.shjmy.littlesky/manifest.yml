@@ -1,0 +1,26 @@
+{
+  "sourcecode": {
+    "type": "git",
+    "location": {
+      "origin": "https://github.com/shjmy/little-sky.git",
+      "commit_sha": "e9b8e7c95201dc30a61221e379f53540f378f93b"
+    }
+  },
+  "category": "art",
+  "short_description": "The real sky over your home, checked against NASA JPL. Turn the wheel through the day, or see the night you were born.",
+  "description": "@CATALOG.md",
+  "changelog": "First release. A live panorama of the sky over your place: sky colours that follow the sun, the sun and the moon with its real phase, the 109 brightest stars and four planets, and a little house whose windows light up at dusk. Wheel time travel up to a day either way, the sky of a special night you choose (1900 to 2050), a 24-hour time-lapse in 60 seconds, and a back screen with sunrise, sunset, golden hour, the moon and what is up. Works offline; the location defaults to the bar's time zone city.",
+  "screenshots": [
+    "screenshots/front-1.png",
+    "screenshots/front-2.png",
+    "screenshots/front-3.png",
+    "screenshots/front-4.png",
+    "screenshots/front-5.png",
+    "screenshots/front-6.png"
+  ],
+  "back_screenshots": [
+    "screenshots/back-1.png",
+    "screenshots/back-2.png",
+    "screenshots/back-3.png"
+  ]
+}
