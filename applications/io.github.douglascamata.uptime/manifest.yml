@@ -1,0 +1,36 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/douglascamata/busyuptime.git
+    commit_sha: c6f7bc68705cebaa947e86accabf36072e083940 # v0.1.0
+
+category: dev-monitoring
+
+short_description: Live status and active incidents for GitHub, OpenAI, Anthropic, Jira, AWS, Azure, GCP, and more.
+
+description: "@DESCRIPTION.md"
+
+controls:
+  start: Switch between the summary and provider detail screens.
+  encoder: |-
+    Summary: step through services with issues.
+    Detail: choose a service, or browse its incident cards.
+  ok: |-
+    Summary: refresh all services.
+    Detail: browse incident cards; hold to refresh the selected service.
+  back: Exit card browsing, return to the summary, or quit Uptime.
+
+changelog: |
+  Initial release: live status summary and active incident cards for GitHub, OpenAI, Anthropic, Jira, AWS, Azure, Google Cloud, and Hay ahora futbol, with configurable refresh intervals, per-provider toggles, logo or name display, and stale-data dimming.
+
+screenshots:
+  - screenshots/summary.png
+  - screenshots/summary-issue.png
+  - screenshots/detail-incident.png
+  - screenshots/detail-healthy.png
+
+back_screenshots:
+  - screenshots/back-summary.png
+  - screenshots/back-summary-issue.png
+  - screenshots/back-detail-incident.png
+  - screenshots/back-detail-healthy.png
