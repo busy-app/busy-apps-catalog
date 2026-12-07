@@ -1,0 +1,48 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/shandrodan/dawn.git
+    commit_sha: f3d8678e52ea6239663fb6fc84f7aec8f3711dba
+category: smart-home
+short_description: "The bar glows the colour of the sky outside right now, and can wake you with a sunrise."
+description: |-
+  I wanted a window on my desk, so I made the bar one. It glows the colour of the sky outside at this minute: pale blue at noon, amber near sunset, deep indigo in twilight, near black at night. Where the sky meets the water there is a thin line of the sun's own colour, and the sun sits on it at its real height. At night the stars come out and the moon shows its real phase.
+
+  The sky is worked out on the bar itself from the date, the time and the place: the sun's position, the light on the horizon, the colour in between. Nothing has to be downloaded for that. Clouds come from Open-Meteo once an hour, so an overcast day looks greyer than a clear one.
+
+  At night the bar becomes a wake-up light. Arm it and it starts a sunrise before your alarm, 15, 30 or 45 minutes out, and the backlight climbs with it, ending at full brightness.
+
+  ## Controls
+
+  - **Start**: a 20 second preview of the sunrise, so you can see the whole thing without waiting a night. Press it again to stop.
+  - **OK (short)**: time travel. Turn the wheel to move through today and watch the sky follow; press OK again to come back to now.
+  - **OK (long)**: arm or disarm the wake-up light. The back screen then shows when the sunrise starts.
+  - **Wheel**: brightness, from 5 to 100 percent. The level stays after a sunrise. During time travel the wheel moves through the day instead.
+  - **Back**: back to the live sky from any of these. From the live sky it quits.
+
+  ## Settings
+
+  - **Place**: pick a fixed place for the sky. Auto uses the bar's network address once and keeps it, so the app works offline after that.
+  - **Wake-up time**: when the sunrise should reach full brightness.
+  - **Sunrise length**: 15, 30 or 45 minutes.
+  - **Birdsong at the end**: on by default. The sound is not in this version yet, so the sunrise ends quietly.
+  - **Clouds dull the sky**: on by default. Off keeps the colours of a clear sky.
+
+  Your place stays on the bar. With a fixed place in the settings the app sends nothing out at all. In auto mode it asks get.geojs.io once for a rough city from the bar's network address, and it asks Open-Meteo for the cloud cover with only the coordinates, no name and no account.
+controls:
+  start: "Plays a 20 second preview of the sunrise. Press again to stop"
+  encoder: "Brightness. During time travel it moves through the day"
+  ok: "Short press: time travel through today. Hold: arm or disarm the wake-up light"
+  back: "Back to the live sky. From the live sky, it quits"
+changelog: "First version. The bar glows the colour of the sky outside, with the sun on the horizon and stars at night, a sunrise wake-up light, time travel with the wheel and a brightness wheel."
+screenshots:
+  - screenshots/catalog/front-1.png
+  - screenshots/catalog/front-2.png
+  - screenshots/catalog/front-3.png
+  - screenshots/catalog/front-5.png
+back_screenshots:
+  - screenshots/catalog/back-1.png
+  - screenshots/catalog/back-2.png
+  - screenshots/catalog/back-3.png
+  - screenshots/catalog/back-4.png
+  - screenshots/catalog/back-5.png
