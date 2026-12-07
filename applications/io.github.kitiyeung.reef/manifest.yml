@@ -1,0 +1,57 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/kitiyeung/reef.git
+    commit_sha: "e345ea5d10f967fb11c38d9a14df864de0f58513"  # kitiyeung/reef main, ClawHub install line (from busybar-openclaw db23814), pinned Dec 7
+    subdir: bar-app
+category: dev-monitoring
+short_description: Your OpenClaw Workboard on the Bar. Bolt shows how your agents are doing; approve and dispatch with the buttons.
+description: |-
+  Reef puts your OpenClaw Workboard on the BUSY Bar. The front tells the room how your agents are doing; the back is the board, and the buttons make the two calls that need you: is this card done, and should work start.
+
+  ## Try it now: demo mode
+
+  With no listener address set, the app runs a sample board that moves by itself: workers finish into review, new cards arrive, and every button works. No OpenClaw needed.
+
+  ## What you see
+
+  - **Front (public):** Bolt the robot runs the workshop. It hammers while your agents work and raises its arms when a card waits for you, next to the one count that matters most: cards in review, blocked, working or ready. Never a card title.
+  - **Back (private):** the board in the order that needs you first, a mark for each card's column, and under the selected card who has it, how long, the last heartbeat, and the agent's latest summary.
+
+  ## Controls
+
+  - **Wheel:** move through the cards.
+  - **OK:** open a card. OK again: close it.
+  - **Start:** approve a card in review, retry a blocked one, queue one from the inbox, or (press twice) start a worker on a ready card.
+  - **Hold OK:** send a card in review or blocked back with a reason: needs changes, try another way, not now, or blocked on you.
+  - **Hold Start:** run a dispatch pass, after a confirmation.
+  - **Back:** close or cancel; on the list, jump to the top, then quit.
+
+  Short sounds answer your presses, and a chime plays when a card is ready for review. You can turn them off.
+
+  ## Connect your agents
+
+  You need OpenClaw 2026.11.4 or later (Node 24) with Workboard turned on. Install the Reef plugin in one line from ClawHub, **@kitiyeung/openclaw-reef**, as the [setup guide](https://github.com/kitiyeung/reef/tree/main#set-it-up) shows, then ask your agent for clawboard_status. Paste the listener address it lists, and the token from the file it names, into this app's settings. The gateway can run anywhere the Bar can reach. To start workers from the Bar, sandbox the agent or turn on the plugin's fullHostWorkers setting.
+
+  ## Privacy
+
+  Choose who can see the screens: front public and back private (default), or both public with counts only. In demo mode the app makes no network requests; connected, it talks only to the listener you set. Privacy policy: [PRIVACY.md](https://github.com/kitiyeung/reef/blob/main/PRIVACY.md).
+
+  Part of a family of three BUSY Bar apps for OpenClaw: Clawback keeps your agents quiet while you focus, Conch is how you ask them something between blocks, and Reef puts their Workboard on the Bar.
+
+  Not affiliated with OpenClaw.
+controls:
+  start: "Next step for the card: approve, retry, queue or run now. Hold for a dispatch pass, with a confirm screen."
+  encoder: "Turn to move through the cards, or the send-back reasons."
+  ok: "Open or close the card. Hold to send a card in review or blocked back, with a reason."
+  back: "Close a view or cancel; on the list, jump to the top, then quit. Hold to quit."
+changelog: First release. The Workboard on both screens with Bolt, approve, retry, queue, run and send back from the buttons, dispatch with a hold, sounds, screen roles, and a demo board.
+screenshots:
+  - screenshots/1-review-front.png
+  - screenshots/3-working-front.png
+  - screenshots/2-approved-front.png
+back_screenshots:
+  - screenshots/1-board-back.png
+  - screenshots/2-card-back.png
+  - screenshots/3-send-back-back.png
+  - screenshots/4-dispatch-back.png
