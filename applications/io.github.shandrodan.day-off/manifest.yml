@@ -1,0 +1,40 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/shandrodan/next-day-off.git
+    commit_sha: d976d8b86f89745bfce150b332c62bfe1ab51b73
+category: clocks
+short_description: Counts down to your next day off. The front fills up as it gets closer, with confetti on the day.
+description: |-
+  It's one number the whole team can look forward to, and nobody has to open a calendar to find it. It shows how many days are left until the next public holiday, big, with its name next to it.
+
+  The colour behind it fills up as the day gets closer. It's a short stub when you're 60 days or more away and covers the whole front on the day itself. The number changes colour when it's tomorrow, and on the day you get a bit of confetti and a star.
+
+  Turn the wheel to look through the next holidays. Press OK to see the next long weekend instead. The back screen lists the next five holidays and tells you which day to take off to make the long weekend longer.
+
+  ## Settings
+
+  - Your country, out of 30
+  - Count calendar days or working days
+  - Six colours: amber, soft pink, mandarine, pistachio, lavender and sky
+  - Up to ten days off of your own, like company days
+  - A switch to turn public holidays off and keep only your own days
+
+  Your own days are typed in the web UI as a date and a name. Holidays come from Nager.Date, with no key or account. Only nationwide ones are shown, so regional holidays are not there. The app fetches them once a day and keeps counting from the saved list when you're offline.
+controls:
+  encoder: "Steps through the next eight holidays. Does nothing in the long weekend view."
+  ok: "Switches between the next holiday and the next long weekend."
+  start: "Fetches the holidays again now."
+  back: "Leaves the app."
+changelog: First version. Countdown to the next public holiday or long weekend, six colours and your own days off.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-8.png
+  - screenshots/front-9.png
+  - screenshots/front-10.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+back_screenshots:
+  - screenshots/back-1.png
