@@ -1,0 +1,18 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/intello21/light-cycles.git
+    commit_sha: 5000b070d6f448d07a67ff92d782b43d8751814b
+category: games
+short_description: "A light-cycle duel on the front display: outlast the AI without crossing a trail."
+description: "@README.md"
+changelog: First release.
+controls:
+  start: "Pauses and resumes the round."
+  encoder: "Steers your bike left or right, countdown included."
+  ok: "Starts the next round after a result screen."
+  back: "Quits the app."
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
