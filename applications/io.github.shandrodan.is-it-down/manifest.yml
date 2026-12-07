@@ -1,0 +1,44 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/shandrodan/is-it-down.git
+    commit_sha: 468340cb34ce061cf92cf7d38b985b14edd032e3
+category: dev-monitoring
+short_description: Green when your services are up. When one breaks, the whole bar says which one.
+description: |-
+  When something stops working, the first thing you do is blame your own Wi-Fi. This puts the answer on the desk. It watches the public status pages of the services you work with, and when they're all fine the whole front is just green.
+
+  When one breaks, the front turns amber or red with its name, big enough to read from across the room. If several break at once you get one panel for each, worst first. The ones that work aren't shown, because you don't need to know about them.
+
+  A new incident chimes, blinks the LEDs and lights up under Start. Press Start to say you've seen it. The colour stays until the service is back.
+
+  Turn the wheel to check one service. The back screen lists all of them and how long each has been that way.
+
+  ## Services
+
+  - Dev team: GitHub, Cloudflare, OpenAI, Claude, Slack, Zoom
+  - Office: Slack, Zoom, Atlassian, Notion, Figma, Discord
+  - AI: OpenAI, Claude, GitHub, Cloudflare
+
+  ## Settings
+
+  - Which of the three sets to watch
+  - Chime on or off
+  - How often to check, from 2 to 15 minutes
+
+  No account, no key. It only reads the public status pages. If one of them doesn't answer, the front says 5/6 UP instead of pretending everything is fine.
+controls:
+  start: "Says you've seen a new alert. With nothing waiting, checks all services now"
+  encoder: "Turn to see one service across the whole front"
+  ok: "Checks all services now"
+  back: "Back to the overview; from the overview, quits"
+changelog: First version. A green front when everything is up, amber or red with the name when something breaks, and a chime for new incidents.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-4.png
+  - screenshots/front-3.png
+  - screenshots/front-5.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
