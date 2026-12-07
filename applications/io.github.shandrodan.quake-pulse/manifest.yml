@@ -1,0 +1,45 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/shandrodan/quake-pulse.git
+    commit_sha: dba4b33eb8006c28b1ec24956ed3ecb520ac4e0c
+category: info-feeds
+short_description: Live earthquakes on a world map. It zooms in to each one and sends waves out as far as people would feel it.
+description: |-
+  I wanted to see earthquakes as they happen around the world, not as a list of numbers. So the bar shows the planet, and every quake of the last 24 hours is a dot on it. The recent ones pulse.
+
+  Then it zooms in to one of them, right to the epicentre, and sends waves out roughly as far as people would feel it. A small quake barely ripples. A big one fills the screen. After that it shows the magnitude and the nearest town, pulls back out and moves on to the next quake. It takes turns over all of them, newest first.
+
+  When something big happens (M6 and up by default, anywhere in the world), the screen sweeps red and the LEDs blink. If you set a fixed location in the settings, quakes of M4 and up near you alert too.
+
+  The data comes from the public USGS earthquake feeds, checked every 2 minutes. The waves are an illustration, and the felt distance is an estimate from the magnitude and depth, so a real quake can be felt half as far or several times further. The back screen lists the latest quakes with how long ago they happened, and the exact place, like "35 KM NE OF HANAMAKI".
+
+  ## Controls
+
+  - **Wheel**: step through the day's quakes. Stop turning and it zooms in to the one you picked.
+  - **OK**: the last ten quakes as bars. Press again to go back.
+  - **Start**: zoom to the newest quake now and refresh the data.
+  - **Back**: back to the live view. From the live view, it quits.
+
+  ## Settings
+
+  - **Alert for quakes of magnitude**: M5, M6 or M7 and up.
+  - **Your location** and **Near-me radius**: for near-me alerts. They need a fixed place you set on the web page. The app never looks up where you are by itself.
+  - **Zoom into the map**: turn it off to cut straight to the close-up.
+
+  Your location stays on the bar. The app only downloads the public USGS feeds and sends nothing about you.
+controls:
+  start: Zooms to the newest quake now and refreshes the data
+  encoder: Turn to step through the day's quakes. Stop turning and it zooms in to the one you picked
+  ok: Shows the last ten quakes as bars. Press again to go back
+  back: Back to the live view. From the live view, it quits
+changelog: First version. Live quakes on a world map, a zoom to each epicentre with waves out to the felt distance, and alerts for big or nearby quakes.
+screenshots:
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+  - screenshots/front-7.png
+back_screenshots:
+  - screenshots/back-2.png
