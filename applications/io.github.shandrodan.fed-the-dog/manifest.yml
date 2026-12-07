@@ -1,0 +1,40 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/shandrodan/who-fed-the-dog.git
+    commit_sha: c187b47c1cb5c900bd98e8424c21ddb72cd22623
+category: utilities
+short_description: One press logs a meal, so everyone at home can see when the dog was last fed and when the next meal is due.
+description: |-
+  Did anyone feed the dog? This answers it without a group chat or another app on everyone's phone. Press Start when you feed the dog, and everyone at home can see how long ago it was.
+
+  The colour tells you the rest. Green means fed. Amber means the next meal is due in the next 30 minutes. Red means it's late, and it pulses gently until somebody does something about it.
+
+  If you want to know who did it, turn the wheel after pressing Start and pick a name. Stop turning and it switches to FEED, press Start again and it's logged. Don't care about names? Start, Start, Start logs it as Someone.
+
+  The back screen shows today's meals with the time and who fed, plus how many there were yesterday. Hold Start to undo the last one, for when somebody's thumb slipped.
+
+  ## Settings
+
+  - Meals per day, 1 to 4, and their times
+  - Your dog's name, shown on the back
+  - Up to eight people
+  - The dog icon, out of 12 breeds
+  - A reminder that blinks the lights and plays a sound once a meal is late
+
+  Meal times and the dog's name are set in the web UI. Everything stays on the bar. No account, no network, nothing to install.
+controls:
+  start: "Press to log a meal: once to open, again to skip to FEED, once more to save. Hold to undo the last meal."
+  encoder: "Turn to pick who fed the dog."
+  back: "Cancels the feeding without logging. On the main screen, leaves the app."
+changelog: First version. A one-press feeding log, who fed the dog, meal times with a late warning and 12 dog breeds to pick from.
+screenshots:
+  - screenshots/front-57.png
+  - screenshots/front-53.png
+  - screenshots/front-54.png
+  - screenshots/front-55.png
+  - screenshots/front-56.png
+  - screenshots/front-58.png
+  - screenshots/front-59.png
+back_screenshots:
+  - screenshots/back-17.png
