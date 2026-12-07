@@ -1,0 +1,38 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/jsonMartin/busymon.git
+    commit_sha: '6426e375279998f9ec5f80b1ef75cc6fc9dfb379'
+    subdir: bar
+category: dev-monitoring
+short_description: Watch live Mac CPU, GPU, memory, power, temperatures and more on your BUSY Bar.
+description: |
+  BusyMon shows readings from an Apple Silicon Mac on the BUSY Bar. Eleven widgets cover CPU, per-core CPU, GPU, RAM, memory pressure, power, power split across CPU, GPU, Neural Engine and DRAM, fan speeds, temperatures, SSD and network throughput. CPU, GPU and RAM shade from green through amber to red as load rises. Set each widget to a fixed color or choose its own colors and thresholds.
+
+  Nine configurable pages rotate every five seconds by default. You can regroup widgets in pairs or one at a time, and choose each page's layout in BusyMon settings. Turning the dial to a page gives it a full rotation interval. Press Start to turn rotation off or on. While ROTATE ON is showing, turn the dial clockwise for a longer interval or counterclockwise for a shorter one. BusyMon reopens on the page you last selected with the dial or left with Back.
+
+  Choose bytes or bits per second for network speeds and Celsius or Fahrenheit for temperatures. Show units is on by default for network, SSD and temperatures. Full-width network and SSD values use K, M or G as needed, and the graphs scale to the visible rates. The full-width network, SSD and temperature pages anchor their readings at the sides and draw line graphs. The temperature page labels its readings CPU: and GPU:.
+
+  Install the open-source companion on your Apple Silicon Mac with Cargo and connect the Bar by USB. Follow the [setup instructions](https://github.com/jsonMartin/busymon#setup). BusyMon requires no account and sends no data to the internet during use.
+
+  Without the companion, BusyMon starts a demo with simulated readings marked DEMO. The screenshots of readings show DEMO, including the full-width network, SSD and temperature pages.
+controls:
+  start: While readings are showing, turn automatic page rotation off or on. BusyMon remembers the choice.
+  encoder: Turn the dial to switch pages. While ROTATE ON is showing, turn it to adjust the rotation interval.
+  ok: Press OK to leave the demo for the NO MAC screen. Press again to return to the demo.
+  back: Press Back to exit BusyMon. It reopens on the same page.
+changelog: |
+  The first release has eleven widgets, nine configurable pages with automatic rotation, adjustable colors and thresholds, and a labeled demo. The app icon depicts a monitor with a graph.
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
+  - screenshots/4.png
+  - screenshots/5.png
+  - screenshots/6.png
+  - screenshots/7.png
+  - screenshots/8.png
+  - screenshots/9.png
+  - screenshots/10.png
+back_screenshots:
+  - screenshots/back-1.png
