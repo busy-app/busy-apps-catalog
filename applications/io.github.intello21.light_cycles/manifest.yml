@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/intello21/light-cycles.git
-    commit_sha: c5597fcd4c94205ae1eb42e95a8d164d41764c43
+    commit_sha: ccd9fc5e6acc48727c5d63155ce83674a1963410
 category: games
 short_description: "A light-cycle duel on the front display: outlast the AI without crossing a trail."
 description: "@README.md"
