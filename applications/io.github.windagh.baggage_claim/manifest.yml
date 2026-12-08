@@ -12,16 +12,15 @@ short_description: "An airport baggage belt for your desk, seen from above: endl
 description: "@CATALOG.md"
 
 changelog: |
-  Dusk is amber and night is a deep-blue hall. At night, things that glow (the pumpkin, the disco ball, the birthday cake...) light up on their own. When the tag comes out, the hall dims and a warm light follows the named item. The floor change is a lit steel-and-concrete slab with a glowing BELT number. The tag's pointer is easier to see. Fixed: glowing items showed through the rubber flaps, and the tag vanished too early on a belt change. A new card cover. A trench-coated hand now and then reaches up to claim someone's bag, and an amber beacon spins over the belt number whenever the belt restarts or arrives. Fix: the hall stays evenly dim under the name-tag spotlight instead of flickering. A claimed bag no longer collides with the next bag on the belt.
+  Dusk is amber and night is a deep-blue hall. At night, things that glow (the pumpkin, the disco ball, the birthday cake...) light up on their own. When the tag comes out, the hall dims and a warm light follows the named item. The floor change is a lit steel-and-concrete slab with a glowing BELT number. The tag's pointer is easier to see. Fixed: glowing items showed through the rubber flaps, and the tag vanished too early on a belt change. A trench-coated hand now and then reaches up to claim someone's bag, and an amber beacon spins over the belt number whenever the belt restarts or arrives. Fix: the hall stays evenly dim under the name-tag spotlight instead of flickering. A claimed bag no longer collides with the next bag on the belt.
 
 screenshots:
-  - screenshots/1.png
+  - screenshots/7.png
   - screenshots/2.png
   - screenshots/3.png
   - screenshots/4.png
   - screenshots/5.png
   - screenshots/6.png
-  - screenshots/7.png
   - screenshots/8.png
   - screenshots/9.png
   - screenshots/10.png
