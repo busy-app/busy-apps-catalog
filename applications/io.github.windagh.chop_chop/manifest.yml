@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 60d1fc7a4dfc30928cb96c7a5a30ac97fdd82e9b  # v1.0.1
+    commit_sha: f095e1c17a6751b75230f6be899edddee4cb600b  # v1.0.2
     subdir: chop_chop
 
 category: games
@@ -12,7 +12,7 @@ short_description: Cut bread, fish and more into even pieces before the time run
 description: "@CATALOG.md"
 
 changelog: |
-  The verdict (PERFECT, CLEAN...) is now the star of the result page, in the title's letters, revealed by a blade of light. Each cut lights its faces with a flash and gold crumbs. The game-over total is in gold letters with a sweep of light on a new best, and a run of clean rounds shows N IN A ROW. Guide arrows no longer touch the words. Fixed: the NEW BEST sweep restarted on every knob turn, and the verdict briefly dimmed the score. A ruined round now shows RUINED once instead of twice, and a dark row always separates the verdict from the score.
+  The verdict (PERFECT, CLEAN...) is now the star of the result page, in the title's letters, revealed by a blade of light. Each cut lights its faces with a flash and gold crumbs. The game-over total is in gold letters with a sweep of light on a new best, and a run of clean rounds shows N IN A ROW. Guide arrows no longer touch the words. Fixed: the NEW BEST sweep restarted on every knob turn, and the verdict briefly dimmed the score. A ruined round now shows RUINED once instead of twice, and a dark row always separates the verdict from the score. Every food now has its own restaurant wall behind it (the title, guide and scores stand on the house wall), with soft drop shadows and a bright red RUINED.
 
 screenshots:
   - screenshots/1.png
