@@ -12,12 +12,11 @@ short_description: Cut bread, fish and more into even pieces before the time run
 description: "@CATALOG.md"
 
 changelog: |
-  The verdict (PERFECT, CLEAN...) is now the star of the result page, in the title's letters, revealed by a blade of light. Each cut lights its faces with a flash and gold crumbs. The game-over total is in gold letters with a sweep of light on a new best, and a run of clean rounds shows N IN A ROW. Guide arrows no longer touch the words. Fixed: the NEW BEST sweep restarted on every knob turn, and the verdict briefly dimmed the score. A new card cover. A ruined round now shows RUINED once instead of twice, and a dark row always separates the verdict from the score.
+  The verdict (PERFECT, CLEAN...) is now the star of the result page, in the title's letters, revealed by a blade of light. Each cut lights its faces with a flash and gold crumbs. The game-over total is in gold letters with a sweep of light on a new best, and a run of clean rounds shows N IN A ROW. Guide arrows no longer touch the words. Fixed: the NEW BEST sweep restarted on every knob turn, and the verdict briefly dimmed the score. A ruined round now shows RUINED once instead of twice, and a dark row always separates the verdict from the score.
 
 screenshots:
-  - screenshots/1.png
-  - screenshots/2.png
   - screenshots/3.png
+  - screenshots/2.png
   - screenshots/4.png
   - screenshots/5.png
   - screenshots/6.png
