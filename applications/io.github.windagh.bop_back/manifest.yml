@@ -12,10 +12,9 @@ short_description: Watch a little act play a rhythm, then play it back with Star
 description: "@CATALOG.md"
 
 changelog: |
-  START lights up in the verdict's colour on every hit, with sparks on a perfect one. Game over is a curtain call: a velvet curtain falls and the letters land one by one. Lost hearts are dark, and a gold star with x2, x3... marks a run of SUPERB rounds. Signs read more clearly: their glow no longer fills the gaps between letters. Fixed: on quick double hits START lit in the previous hit's colour, and each round started a little late. A new card cover. Each new level is announced on its first round card with rising amber chevrons and LV n, and a new best gets a glint across BEST and gold flakes drifting down the curtain. The level-up hint shows only on a new level's first round card, not again when that round is replayed.
+  START lights up in the verdict's colour on every hit, with sparks on a perfect one. Game over is a curtain call: a velvet curtain falls and the letters land one by one. Lost hearts are dark, and a gold star with x2, x3... marks a run of SUPERB rounds. Signs read more clearly: their glow no longer fills the gaps between letters. Fixed: on quick double hits START lit in the previous hit's colour, and each round started a little late. Each new level is announced on its first round card with rising amber chevrons and LV n, and a new best gets a glint across BEST and gold flakes drifting down the curtain. The level-up hint shows only on a new level's first round card, not again when that round is replayed.
 
 screenshots:
-  - screenshots/1.png
   - screenshots/2.png
   - screenshots/3.png
   - screenshots/4.png
