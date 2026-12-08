@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/shandrodan/t3-monitor.git
-    commit_sha: 426b01c1e1684bee3bc14a3158acc5ddb9873afe
+    commit_sha: cf3cfb21b415fdf8e581c53cabf3a80c6f7fbfa0
 category: dev-monitoring
 short_description: Your T3 Code threads as lights. See which one needs you without switching windows.
 description: |-
@@ -17,7 +17,7 @@ description: |-
   - T3 Code on your Mac
   - The T3 Monitor companion, a small Node script that reads your threads with the t3 CLI and sends them to the bar every 5 seconds, over USB or Wi-Fi
 
-  Setup for both in one command: npm run setup -- --emulator --service (or --usb for a bar on USB). Its README has the manual steps, a doctor command and the troubleshooting table.
+  Once T3 Monitor is on your bar, clone [the repo](https://github.com/shandrodan/t3-monitor) and set up the companion with one command, npm run setup -- --usb --service. If something's off, t3-monitor doctor tells you what's wrong and how to fix it.
 
   ## Settings
 
