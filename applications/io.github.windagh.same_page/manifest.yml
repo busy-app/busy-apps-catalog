@@ -15,9 +15,9 @@ changelog: |
   The closed door is now frosted glass with a slow sweep of light. On reveal, light gathers at the marker and the frost melts outward from it; on close, it grows back in from both ends. Fix: a turn of the knob while the Back card opens is no longer lost, so Start always takes the option the card shows.
 
 screenshots:
-  - screenshots/4.png
   - screenshots/2.png
   - screenshots/3.png
+  - screenshots/4.png
   - screenshots/5.png
   - screenshots/6.png
   - screenshots/7.png
