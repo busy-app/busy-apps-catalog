@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/subjektz3ro/skystrip.git
-    commit_sha: e8595408267919226d7dd84a19f428178e07e179
+    commit_sha: 129e7bdd64196e0b194c726c50d17a2e497a3275
 category: info-feeds
 short_description: "The weather outside in pixel art, lit by the real sun and moon: rain, snow, fog, wind. The wheel plays 24 hours ahead."
 description: "@DESCRIPTION.md"
