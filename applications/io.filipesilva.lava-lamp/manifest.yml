@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/filipesilva/busybar-lava-lamp.git
-    commit_sha: f9c9cfa5854c92eb9e0e0915bc3e4eafb44a978f  # 1.1.0
+    commit_sha: 7cefd5709d88022e5b46851021bfc2266e5219ee  # 1.1.1
 category: art
 short_description: An interactive lava lamp. Warm wax rises, cools and sinks. Push it, stir it or turn off the heater.
 description: |-
