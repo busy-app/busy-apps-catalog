@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/intello21/now-playing.git
-    commit_sha: e32171cf8f56fd0a802ecd1d64cbdfbe8f8e6c7f
+    commit_sha: 643db7e496c94e550e5d3d2104bc8461067053cb
 category: music
 short_description: "What your Jellyfin or Navidrome server is playing, on both displays, with a Jellyfin remote."
 description: "@README.md"
