@@ -2,9 +2,9 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/intello21/magic-screen.git
-    commit_sha: 32be278377e683a628d648544b88186ddc19245b
+    commit_sha: a66f589f19373d77ccc50d7efc4b9dfb80bdc733
 category: art
-short_description: "Draw on the BUSY Bar with the encoder, then shake the bar to wipe the screen clean."
+short_description: "Draw on the BUSY Bar with the encoder, then long-press Start to shake the screen clean."
 description: "@README.md"
 changelog: First release.
 controls:
