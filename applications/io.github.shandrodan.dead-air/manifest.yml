@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/shandrodan/dead-air.git
-    commit_sha: 35ef1c9d2dda78b202b97036058948960562b222
+    commit_sha: 281b72c27a8f9f72b459c73aee3cf592515c26cc
 category: music
 short_description: "A radio you tune by hand. Turn the wheel and find a station; the static thins as the needle gets close."
 description: |-
@@ -14,7 +14,7 @@ description: |-
 
   The back screen is the station's log card: the frequency, the name, one line about what is on, and the signal. Between stations it says SEARCHING and names the nearest one.
 
-  About the sound, since you will notice: this first version ships generated audio, not recordings. Bach is a synthesised tune and Lost Dog is one text to speech voice. Static fills the rest. Hot Jazz, Sea Areas, Numbers and Dead Air have no programme yet, so they tune to static with their names on the scale. Real recordings are the next job, and they will replace the generated files without changing anything you press.
+  About the sound, since you will notice: this first version ships generated audio, not recordings. Bach is a synthesised tune and Lost Dog is one text to speech voice, Kokoro, whose voices are free to share (Apache 2.0). Static fills the rest. Hot Jazz, Sea Areas, Numbers and Dead Air have no programme yet, so they tune to static with their names on the scale. Real recordings are the next job, and they will replace the generated files without changing anything you press.
 
   ## Controls
 
