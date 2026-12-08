@@ -12,16 +12,15 @@ short_description: "A three-reel slot machine with play coins only. Spin, set yo
 description: "@CATALOG.md"
 
 changelog: |
-  Near misses build suspense: while the third reel spins on, its edges glow like a heartbeat (odds and timing unchanged). Three bells or three clovers light a running marquee. At rest, a gleam sweeps the title and the reels, and the coins turn. JACKPOT flashes are gold now, and the JACKPOT letters read more clearly. Fixed: a turning coin could be left on the info page, the marquee touched the numbers, and the reels went dark for a moment after JACKPOT. A new card cover. On a near miss the third reel now slows to a crawl: a 7 creeps onto the pay line and pauses, then slips one notch, while on a real jackpot a lemon settles first and the 7 drops in.
+  Near misses build suspense: while the third reel spins on, its edges glow like a heartbeat (odds and timing unchanged). Three bells or three clovers light a running marquee. At rest, a gleam sweeps the title and the reels, and the coins turn. JACKPOT flashes are gold now, and the JACKPOT letters read more clearly. Fixed: a turning coin could be left on the info page, the marquee touched the numbers, and the reels went dark for a moment after JACKPOT. On a near miss the third reel now slows to a crawl: a 7 creeps onto the pay line and pauses, then slips one notch, while on a real jackpot a lemon settles first and the 7 drops in.
 
 screenshots:
-  - screenshots/1.png
+  - screenshots/8.png
   - screenshots/2.png
   - screenshots/3.png
   - screenshots/4.png
   - screenshots/5.png
   - screenshots/6.png
   - screenshots/7.png
-  - screenshots/8.png
   - screenshots/9.png
   - screenshots/10.png
