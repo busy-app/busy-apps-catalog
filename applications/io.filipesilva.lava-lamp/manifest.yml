@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/filipesilva/busybar-lava-lamp.git
-    commit_sha: 7cefd5709d88022e5b46851021bfc2266e5219ee  # 1.1.1
+    commit_sha: cf6ae13d567d0664fbbd10572057d7896943cbd0  # 1.2.0
 category: art
 short_description: An interactive lava lamp. Warm wax rises, cools and sinks. Push it, stir it or turn off the heater.
 description: |-
@@ -10,8 +10,8 @@ description: |-
 
   ## Settings
 
-  - **Lava:** red, orange, yellow, lime, cyan, blue, purple, pink or white.
-  - **Background:** black, or a dark red, orange, green, cyan, blue, purple, pink or grey.
+  - **Lava:** red, orange, yellow, lime, cyan, blue, purple, pink, white or random.
+  - **Background:** black, or a dark red, orange, green, cyan, blue, purple, pink or grey, or random.
   - **Speed:** very slow, slow, normal, fast or very fast.
   - **Clock:** the time in the top right corner, 24-hour, 12-hour or off.
   - **Clock colour:** white or black.
@@ -24,7 +24,7 @@ controls:
   encoder: Turn to shear the top of the lava sideways.
   ok: Turn the heater off or on. With the heater off, the wax cools and settles into the pool.
   back: Quit the app.
-changelog: First release in the catalog, with push, shear and heater controls, nine lava colours, nine backgrounds, five speeds and an optional clock in white or black.
+changelog: First release in the catalog, with push, shear and heater controls, nine lava colours, nine backgrounds, random colours, five speeds and an optional clock in white or black.
 screenshots:
   - screenshots/1.png
   - screenshots/2.png
