@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/lnaia/busy-bar-pip.git
-    commit_sha: d0c3f864e5a122c5ecbbaa976ac4bf8bed12f57e
+    commit_sha: 943502b56784a56c8e0de03445046f79aa31de7a
 category: clocks
 short_description: A clock with Pip, a small character who keeps you company and reacts to the time of day.
 description: |
