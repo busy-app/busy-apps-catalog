@@ -10,14 +10,18 @@ description: |-
 
   The sky is worked out on the bar itself from the date, the time and the place: the sun's position, the light on the horizon, the colour in between. Nothing has to be downloaded for that. Clouds come from Open-Meteo once an hour, so an overcast day looks greyer than a clear one.
 
-  At night the bar becomes a wake-up light. Arm it and it starts a sunrise before your alarm, 15, 30 or 45 minutes out, and the backlight climbs with it, ending at full brightness.
+  At night the bar becomes a wake-up light. Arm it and it starts a sunrise before your alarm, 15, 30 or 45 minutes out, and the backlight climbs with it up to your lamp level. Dawn has to stay open overnight for this: closing the app disarms it.
+
+  ## Brightness
+
+  Dawn uses the bar's own backlight as its lamp, and it doesn't put the old level back when you quit. When it opens, it keeps the bar's brightness. If the bar is on Auto brightness (the factory setting), it sets 100 % and turns Auto off. The wheel changes the brightness from 5 to 100 %, and that level stays after you quit. A sunrise starts the backlight at 4 % and brings it back up to your level. If you hold Back during a sunrise, the bar keeps whatever brightness it had reached, so turn the wheel next time to bring it back.
 
   ## Controls
 
   - **Start**: a 20 second preview of the sunrise, so you can see the whole thing without waiting a night. Press it again to stop.
   - **OK (short)**: time travel. Turn the wheel to move through today and watch the sky follow; press OK again to come back to now.
   - **OK (long)**: arm or disarm the wake-up light. The back screen then shows when the sunrise starts.
-  - **Wheel**: brightness, from 5 to 100 percent. The level stays after a sunrise. During time travel the wheel moves through the day instead.
+  - **Wheel**: brightness, from 5 to 100 percent. The level stays after you quit. During time travel the wheel moves through the day instead.
   - **Back**: back to the live sky from any of these. From the live sky it quits.
 
   ## Settings
@@ -28,7 +32,7 @@ description: |-
   - **Birdsong at the end**: on by default. The sound is not in this version yet, so the sunrise ends quietly.
   - **Clouds dull the sky**: on by default. Off keeps the colours of a clear sky.
 
-  Your place stays on the bar. With a fixed place in the settings the app sends nothing out at all. In auto mode it asks get.geojs.io once for a rough city from the bar's network address, and it asks Open-Meteo for the cloud cover with only the coordinates, no name and no account.
+  Your place stays on the bar. While Clouds dull the sky is on, its coordinates, rounded to about 1 km, go to Open-Meteo when the app starts and once an hour for the cloud cover, with no name and no account. With that setting off and a fixed place, the app sends nothing out. In auto mode it also asks get.geojs.io once for a rough city from the bar's network address.
 controls:
   start: "Plays a 20 second preview of the sunrise. Press again to stop"
   encoder: "Brightness. During time travel it moves through the day"
