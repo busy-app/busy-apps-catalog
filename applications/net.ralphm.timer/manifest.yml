@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/ralphm/busybar-timer.git
-    commit_sha: 8ec89dd7e51c00da1c878c96df99b4e3722268f1  # v1.0.1
+    commit_sha: a5c8d2e1834c41abf171c6137cbc99bcc0383035  # v1.0.2
 
 category: clocks
 
