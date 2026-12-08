@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/shandrodan/dead-air.git
-    commit_sha: 281b72c27a8f9f72b459c73aee3cf592515c26cc
+    commit_sha: b75dab7a407197d869a602b9a77aa2a8bd3f4bb0
 category: music
 short_description: "A radio you tune by hand. Turn the wheel and find a station; the static thins as the needle gets close."
 description: |-
