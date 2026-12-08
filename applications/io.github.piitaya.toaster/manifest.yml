@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/piitaya/busy-bar-toaster.git
-    commit_sha: dd2957d7d92f1a23a6f14d521c2f906426352e83
+    commit_sha: 44c39e358e48ca7840186ec593de1a9fd61d93ca
 category: games
 short_description: "Five orders, one toaster: pop each slice at the right color, and try not to burn the toast."
 description: |-
@@ -13,7 +13,7 @@ description: |-
 
   Each order comes with a random bread that browns at its own speed. Brioche goes fast, sourdough takes its time.
 
-  Your best game stays on the bar. Sound and LED blinks can be turned off in the settings.
+  Your best game stays on the bar. The status light blinks while you play: orange when the bread drops and every second while it toasts (red once it's on fire), in the result's color when a toast lands, and green when you beat your best game. Sound and blinks can be turned off in the settings.
 changelog: First release.
 screenshots:
   - screenshots/front-1.png
