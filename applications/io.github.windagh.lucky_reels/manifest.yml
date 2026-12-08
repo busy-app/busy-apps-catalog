@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: dd711be35bb60e03d683c093fb58e51c38d766aa  # v1.0.1
+    commit_sha: 2a32759d927253b9c2e5e90fa3c058e998037af5  # v1.0.1
     subdir: lucky_reels
 
 category: games
@@ -15,12 +15,13 @@ changelog: |
   Near misses build suspense: while the third reel spins on, its edges glow like a heartbeat (odds and timing unchanged). Three bells or three clovers light a running marquee. At rest, a gleam sweeps the title and the reels, and the coins turn. JACKPOT flashes are gold now, and the JACKPOT letters read more clearly. Fixed: a turning coin could be left on the info page, the marquee touched the numbers, and the reels went dark for a moment after JACKPOT. On a near miss the third reel now slows to a crawl: a 7 creeps onto the pay line and pauses, then slips one notch, while on a real jackpot a lemon settles first and the 7 drops in.
 
 screenshots:
-  - screenshots/8.png
+  - screenshots/1.png
   - screenshots/2.png
   - screenshots/3.png
   - screenshots/4.png
   - screenshots/5.png
   - screenshots/6.png
   - screenshots/7.png
+  - screenshots/8.png
   - screenshots/9.png
   - screenshots/10.png
