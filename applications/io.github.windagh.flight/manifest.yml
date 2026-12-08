@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 722a354d6885c3644b527a6e7d3031078a8f3136  # v1.0.1
+    commit_sha: 60d1fc7a4dfc30928cb96c7a5a30ac97fdd82e9b  # v1.0.1
     subdir: flight
 
 category: productivity
@@ -15,12 +15,13 @@ changelog: |
   New sky colours and clouds in the window. With Real weather on, rain or a thunderstorm shows in the air as a dark cloud deck below the wing with soft lightning, and the arrival screen shows rain only when it is raining at the destination. The welcome on arrival shows the destination's sky (night, dusk or day) with a row of city lights, and LANDING SOON has a soft glowing edge. On arrival the city name sits clear of the clock and the lights, and long city names scroll instead of being cut, in the hall too. The surprises outside the window are redrawn. New screenshots. The board's route now glows from departure to the aircraft with a light that runs along it, and the logbook shows each flight as a used boarding pass stamped on landing. A turn or press made while a logbook pass slides or the end-flight question rolls in is taken at once. The stub of each logbook pass says ON TIME in green or LATE in red.
 
 screenshots:
-  - screenshots/7.png
+  - screenshots/1.png
   - screenshots/2.png
   - screenshots/3.png
   - screenshots/4.png
   - screenshots/5.png
   - screenshots/6.png
+  - screenshots/7.png
   - screenshots/8.png
   - screenshots/9.png
   - screenshots/10.png
