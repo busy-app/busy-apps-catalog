@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 6668ef914c8a5e7e860507ae7a990573a124c509  # v1.0.1
+    commit_sha: 60d1fc7a4dfc30928cb96c7a5a30ac97fdd82e9b  # v1.0.1
     subdir: slosh
 
 category: art
@@ -15,9 +15,10 @@ changelog: |
   Gentler, nicer water: colour that deepens with depth, a lit surface, foam on steep wave fronts, and a shaded rubber duck with a reflection. On the main screen the SLOSH letters fill with water that sloshes and settles. Bubbles rise now and then when the tank is still. Mercury now looks like metal. Mercury's title letters are readable again, and bubbles wait a few seconds after the water calms. New screenshots.
 
 screenshots:
-  - screenshots/4.png
+  - screenshots/1.png
   - screenshots/2.png
   - screenshots/3.png
+  - screenshots/4.png
   - screenshots/5.png
   - screenshots/6.png
   - screenshots/7.png
