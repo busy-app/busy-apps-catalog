@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/ralphm/busybar-timer.git
-    commit_sha: 44dee5890fa431f99b3fa016408dabaab28fc372  # v1.0.0
+    commit_sha: 774c91b177b04e1a410d6427efef1ee1914d02eb  # v1.0.0
 
 category: clocks
 
@@ -21,21 +21,24 @@ description: |
   ## What you see
   - A large white MM:SS beside a pouring hourglass, readable across a room.
   - The last seconds flash red with ticking and a status-LED blink, like the bar's own timer.
-  - At zero, a red DONE announcement and a finish cue.
+  - At zero, a red DONE announcement, a red status-LED blink and a finish cue.
   - Pausing lays the hourglass on its side until you resume.
 
   ## Long countdowns
   For sessions that run past a minute, the time can turn amber through the last warning
   seconds and red through the last critical seconds in 5-second steps, but only when the
   countdown started beyond those marks — so a round that begins inside one never changes
-  colour. Both stages are optional and off by default.
+  colour. Entering the amber or red stage blinks the status LED once in that colour. Both
+  stages are optional and off by default.
 
   ## Settings
   - **duration**: 5 s to 59:55 in 5-second steps.
   - **warning_seconds** / **critical_seconds**: the amber and red final stages; 0 turns each off.
   - **sound**: the ticking and finish cues on or off.
 
-  All values are stored on the device and survive a restart. The app works fully offline.
+  Set these on the bar's Settings screen; they are stored on the device and survive a
+  restart. The start-screen encoder nudges the duration for the current session only.
+  The app works fully offline.
 
 changelog: |
   First release: an accurate on-device countdown with an encoder-set duration, the red
