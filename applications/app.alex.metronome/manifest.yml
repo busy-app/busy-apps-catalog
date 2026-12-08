@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/mjsnui/click-busy-bar.git
-    commit_sha: 7360e50c9d1c6cb711d1a86febf8c944c9213fa2
+    commit_sha: 2e6bf64d9ad9b03737395f3fd02cb1054632a6af
 
 category: music
 short_description: A metronome with tap tempo and adjustable beat patterns for BUSY Bar.
@@ -12,6 +12,10 @@ description: |
   find your pace. Setup includes time signature presets and three
   front-display colour schemes.
 
+  By default, Click uses the BUSY Bar's current speaker volume. Choose a
+  percentage under Volume in Setup to set the Bar's system speaker volume
+  each time Click opens. That level stays in effect after you exit Click.
+
 controls:
   start: Press to start or stop playback. Hold to mute or unmute the click.
   encoder: Turn to adjust the selected value. Press to cycle fields. Hold for tap tempo.
@@ -20,6 +24,7 @@ controls:
 changelog: |
   First catalog release. Includes tap tempo, time signature presets,
   three front-display colour schemes, and up to ten beats per cycle.
+  Click inherits the Bar's speaker volume by default.
 
 screenshots:
   - screenshots/front-lcd.png
