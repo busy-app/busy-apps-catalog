@@ -15,8 +15,8 @@ changelog: |
   First release: what you are listening to as a record player. Twenty-three records of many kinds (black, clear, marbled, splatter, gold, a picture disc, a 7-inch single...), one per album, with an arm that comes down when the music starts and lifts when it pauses; two views (song info: title, artist and album; waves: a ribbon of light in the record's colours); Start plays and pauses, the knob sets the volume; a film projector for videos. The app opens on its main screen, a turning record with a glowing VINYL: Start enters, pressing the knob (OK) opens the guide. What is playing comes from Vinyl for Mac (in this folder, with SETUP.md), over Wi-Fi after pairing once by USB, or from your own Spotify keys. Leaving the main screen takes the record off like a pause: the arm lifts and the amber record slides away before the song's own record slides in.
 
 screenshots:
-  - screenshots/1.png
   - screenshots/2.png
+  - screenshots/1.png
   - screenshots/3.png
   - screenshots/4.png
   - screenshots/5.png
