@@ -1,0 +1,21 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/intello21/now-playing.git
+    commit_sha: e32171cf8f56fd0a802ecd1d64cbdfbe8f8e6c7f
+category: music
+short_description: "What your Jellyfin or Navidrome server is playing, on both displays, with a Jellyfin remote."
+description: "@README.md"
+changelog: First release.
+controls:
+  start: "Next track, long press for the previous track (Jellyfin only)."
+  encoder: "Volume up or down (Jellyfin only)."
+  ok: "Play or pause (Jellyfin only). Without a server, starts the demo."
+  back: "Quits the app."
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
