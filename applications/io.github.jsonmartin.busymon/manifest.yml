@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/jsonMartin/busymon.git
-    commit_sha: '6426e375279998f9ec5f80b1ef75cc6fc9dfb379'
+    commit_sha: '80b6c37a13761372e6421689bb3342d35783f6e6'
     subdir: bar
 category: dev-monitoring
 short_description: Watch live Mac CPU, GPU, memory, power, temperatures and more on your BUSY Bar.
@@ -13,9 +13,9 @@ description: |
 
   Choose bytes or bits per second for network speeds and Celsius or Fahrenheit for temperatures. Show units is on by default for network, SSD and temperatures. Full-width network and SSD values use K, M or G as needed, and the graphs scale to the visible rates. The full-width network, SSD and temperature pages anchor their readings at the sides and draw line graphs. The temperature page labels its readings CPU: and GPU:.
 
-  Install the open-source companion on your Apple Silicon Mac with Cargo and connect the Bar by USB. Follow the [setup instructions](https://github.com/jsonMartin/busymon#setup). BusyMon requires no account and sends no data to the internet during use.
+  Install the open-source companion on your Apple Silicon Mac with Cargo and connect the Bar by USB. Follow the [setup instructions](https://github.com/jsonMartin/busymon#install). BusyMon requires no account and sends no data to the internet during use.
 
-  Without the companion, BusyMon starts a demo with simulated readings marked DEMO. The screenshots of readings show DEMO, including the full-width network, SSD and temperature pages.
+  Without the companion, BusyMon starts a demo with simulated readings marked DEMO.
 controls:
   start: While readings are showing, turn automatic page rotation off or on. BusyMon remembers the choice.
   encoder: Turn the dial to switch pages. While ROTATE ON is showing, turn it to adjust the rotation interval.
