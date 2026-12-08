@@ -10,7 +10,7 @@ description: |-
 
   When one breaks, the front turns amber or red with its name, big enough to read from across the room. If several break at once you get one panel for each, worst first. The ones that work aren't shown, because you don't need to know about them.
 
-  A new incident chimes, blinks the LEDs and lights up under Start. Press Start to say you've seen it. The colour stays until the service is back.
+  When a service breaks, or gets worse (say from degraded to a full outage), the bar chimes, blinks the LEDs and lights up under Start. Until you press Start, the LEDs blink again every 30 seconds, so you can't miss it. They stop once you press Start or the service is back. The colour stays until the service is back.
 
   Turn the wheel to check one service. The back screen lists all of them and how long each has been that way.
 
