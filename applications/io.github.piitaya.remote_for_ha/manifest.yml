@@ -2,12 +2,14 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/piitaya/busy-bar-remote-for-ha.git
-    commit_sha: 70052d3f704c5db6c061a01d3423fa6059a1efcd
+    commit_sha: cfbacc0c7f9fbd327f56a61d4349266fd79949cb
 category: smart-home
 short_description: Control the Home Assistant devices you use every day with the wheel of your BUSY Bar.
 description: |-
   ## How it works
   Choose the Home Assistant entities you use every day and they show up on the bar, sorted by room. Scroll to a light, turn it on and set its brightness, color or white temperature without picking up your phone. It also handles shutters, fans, speakers, thermostats, scenes, scripts and sensors. Icons move while a device works, so you can see the fan spinning or the heating on.
+
+  Shutters and valves act right away, with no confirmation: one press of Start opens, closes or stops the one on screen. That includes garage doors, gates, doors and water or gas valves, so if you don't want one of those on the bar, don't give it the label.
 
   ## Setup
   1. In Home Assistant, add a label (for example **BUSY Bar**) to the entities you want on the bar.
