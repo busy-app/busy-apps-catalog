@@ -2,17 +2,17 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/windAGH/busybar-apps.git
-    commit_sha: 2fffd879a635c30affbafebae3ef9967e7636a5d  # v1.0.0
+    commit_sha: 1f3c1e119d7ca4c22373823f501f0687d30e263d  # v1.0.0
     subdir: vinyl
 
 category: music
 
-short_description: What is playing, as a record player with karaoke lyrics. Works with a small Mac app or your own Spotify keys.
+short_description: What is playing, as a turning record with the song's name. Works with a small Mac app or your own Spotify keys.
 
 description: "@CATALOG.md"
 
 changelog: |
-  First release: what you are listening to as a record player. Twenty-three records of many kinds (black, clear, marbled, splatter, gold, a picture disc, a 7-inch single...), one per album, with an arm that comes down when the music starts and lifts when it pauses; synced lyrics from lrclib.net in two rows that take turns, with the lyrics of the last 20 songs kept on the bar; three views (lyrics, song info, a ribbon of light); Start plays and pauses, the knob sets the volume; a film projector for videos. The app opens on its main screen, a turning record with a glowing VINYL: Start enters, pressing the knob (OK) opens the guide. What is playing comes from Vinyl for Mac (in this folder, with SETUP.md), over Wi-Fi after pairing once by USB, or from your own Spotify keys. Leaving the main screen takes the record off like a pause: the arm lifts and the amber record slides away before the song's own record slides in.
+  First release: what you are listening to as a record player. Twenty-three records of many kinds (black, clear, marbled, splatter, gold, a picture disc, a 7-inch single...), one per album, with an arm that comes down when the music starts and lifts when it pauses; two views (song info: title, artist and album; waves: a ribbon of light in the record's colours); Start plays and pauses, the knob sets the volume; a film projector for videos. The app opens on its main screen, a turning record with a glowing VINYL: Start enters, pressing the knob (OK) opens the guide. What is playing comes from Vinyl for Mac (in this folder, with SETUP.md), over Wi-Fi after pairing once by USB, or from your own Spotify keys. Leaving the main screen takes the record off like a pause: the arm lifts and the amber record slides away before the song's own record slides in.
 
 screenshots:
   - screenshots/1.png
