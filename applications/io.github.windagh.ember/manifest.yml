@@ -15,10 +15,10 @@ changelog: |
   The title now sits on the same dusk sky as the game, and the sky lives: stars twinkle and a meteor crosses now and then. A gold +3 rises where a gem breaks, and a new best turns the score gold with a sheen. Fixed: most new bests were not flagged. A dusk sky behind the game, with every piece kept easy to read against it. New screenshots. Points (+3 for a gem, +N for a collapse) now pop up quickly and stand crisp on a whole row before fading. Chain-collapse points no longer rest on a block that has just fallen into their spot.
 
 screenshots:
-  - screenshots/4.png
+  - screenshots/5.png
   - screenshots/2.png
   - screenshots/3.png
-  - screenshots/5.png
+  - screenshots/4.png
   - screenshots/6.png
   - screenshots/7.png
   - screenshots/8.png
