@@ -20,6 +20,8 @@ description: |-
   The status light blinks green once when the bar detects a game launch. This is on by default and can be turned off in settings.
 
   To get started, open the app on your BUSY Bar and enter its code at [playdamnit.com/busybar](https://playdamnit.com/busybar). Sign in through Steam to connect the bar. You can pair it without a Playdamnit account. Make your game details public to see what you're playing. Make your friends list and wishlist public if you want to use Friends and Sales.
+
+  See the [Playdamnit privacy policy for BUSY Bar](https://playdamnit.com/privacy#busy-bar) for what we read from Steam, what we store, and how to remove a pairing.
 changelog: First release. See your Steam status, friends, and wishlist deals on BUSY Bar.
 screenshots:
   - screenshots/catalog/gaming.png
