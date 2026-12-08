@@ -12,13 +12,12 @@ short_description: A glass tank of simulated water. Push it, tilt it, watch the 
 description: "@CATALOG.md"
 
 changelog: |
-  Gentler, nicer water: colour that deepens with depth, a lit surface, foam on steep wave fronts, and a shaded rubber duck with a reflection. On the main screen the SLOSH letters fill with water that sloshes and settles. Bubbles rise now and then when the tank is still. Mercury now looks like metal. Mercury's title letters are readable again, and bubbles wait a few seconds after the water calms. A new card cover and new screenshots.
+  Gentler, nicer water: colour that deepens with depth, a lit surface, foam on steep wave fronts, and a shaded rubber duck with a reflection. On the main screen the SLOSH letters fill with water that sloshes and settles. Bubbles rise now and then when the tank is still. Mercury now looks like metal. Mercury's title letters are readable again, and bubbles wait a few seconds after the water calms. New screenshots.
 
 screenshots:
-  - screenshots/1.png
+  - screenshots/4.png
   - screenshots/2.png
   - screenshots/3.png
-  - screenshots/4.png
   - screenshots/5.png
   - screenshots/6.png
   - screenshots/7.png
