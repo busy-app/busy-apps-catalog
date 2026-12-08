@@ -15,12 +15,12 @@ changelog: |
   Redesigned as a warm-lit dark drum: the list's own words roll past, slow down and spring into place, and the answer stays in its own clean colour with a soft glow and one sweep of light. The guide matches the new look, list changes are faster, and every click of the knob is counted. Fixed: when the drum started to spin, the list's name, GUIDE and the arrows stayed on screen and overlapped the spinning words. The icons are the same as in 1.0.0. New screenshots. Turning the knob on an answer rolls it away, a Start pressed together with a turn is no longer dropped, and the drum hands over to the answer without the word below it changing.
 
 screenshots:
-  - screenshots/10.png
+  - screenshots/4.png
   - screenshots/2.png
   - screenshots/3.png
-  - screenshots/4.png
   - screenshots/5.png
   - screenshots/6.png
   - screenshots/7.png
   - screenshots/8.png
   - screenshots/9.png
+  - screenshots/10.png
