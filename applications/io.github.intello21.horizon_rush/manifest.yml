@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/intello21/horizon-rush.git
-    commit_sha: bac78a44397b693714358f1a879ce3e122311069
+    commit_sha: bd79ae06a64bc4fe5054e1df7b77808a754ff029
 category: games
 short_description: "A night-time perspective racer on the back display: dodge rivals and beat the clock."
 description: "@README.md"
