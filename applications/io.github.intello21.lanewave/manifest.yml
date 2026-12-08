@@ -1,8 +1,8 @@
 sourcecode:
   type: git
   location:
-    origin: https://github.com/intello21/neon-drive.git
-    commit_sha: 764650d06e343590a43f76a9a6722e5528199f20
+    origin: https://github.com/intello21/lanewave.git
+    commit_sha: ecfdaae49490c185ee12222b9d36f44469e769d1
 category: games
 short_description: "A synthwave lane racer: dodge the rivals across three neon lanes."
 description: "@README.md"
