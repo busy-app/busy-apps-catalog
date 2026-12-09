@@ -19,6 +19,7 @@ description: |-
   - **Agents go quiet:** the companion OpenClaw plugin reads the Bar's focus state and holds what agents send. What you told an agent to allow still reaches your phone.
   - **Debrief:** after the block, held messages go out where they were headed. The back screen lists them with agents' questions; the front shows today's focus ledger, counts only.
   - **Next block:** press Start on an agent's suggestion to begin it. Your own BUSY profile is not changed.
+  - **LED:** while the app is open between blocks, the status LED blinks amber once when an agent asks a new question, together with a short chime, at most once a minute (in demo mode, when the scripted third question arrives about 20 seconds after the debrief opens). It never lights during BUSY, CUSTOM or ON CALL, and turning off the "Chime for new questions" setting turns off both. Nothing else in the app uses the LED.
 
   ## Controls
 
