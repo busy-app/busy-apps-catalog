@@ -1,0 +1,22 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/RobSpectre/nebius-spot-price.git
+    commit_sha: 78babc4f65c9ecc52c911c7800507a1fdf3327c8
+category: info-feeds
+short_description: Track regional Nebius GPU spot prices and 24-hour trends with a USB-connected computer.
+description: |
+  See the current USD price per GPU-hour and the last 24 hours of hourly prices on the front display. The back shows the price change and a larger history chart for the same GPU and region.
+
+  Choose B300, B200, H200, H100 or RTX6000 in Setup. Set the history chart and price comparison independently to 1, 7 or 30 days. Prices cycle by region every seven seconds.
+
+  **Live data requires a connected computer.** Download the [source for this version](https://github.com/RobSpectre/nebius-spot-price/archive/78babc4f65c9ecc52c911c7800507a1fdf3327c8.zip), extract it and connect the bar via USB. From the extracted folder run `python3 spot_prices.py` with Python 3.9 or newer. Keep it running to refresh prices every five minutes. The feed reads the public Nebius billing API without an account or API key.
+controls:
+  encoder: Turn the wheel to move between GPU and region prices.
+  back: Press to exit the app.
+changelog: |
+  First catalog release. Includes regional GPU prices, a 24-hour sparkline, independent history and comparison periods, and a USB host feed.
+screenshots:
+  - screenshots/front-1.png
+back_screenshots:
+  - screenshots/back-1.png
