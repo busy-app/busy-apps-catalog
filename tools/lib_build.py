@@ -144,14 +144,55 @@ def run_cli_isolated(app: Path, environment: dict[str, str]) -> None:
     )
 
 
+def read_json_file(path: Path) -> object:
+    """Parse an author's JSON file; one that cannot be read as JSON is a `build_lockfile` failure."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, RecursionError):
+        raise CheckError(
+            "build_lockfile", f"{path.name} is missing or not valid JSON"
+        ) from None
+
+
+def pnpm_cli_versions(path: Path) -> list[str]:
+    """
+    Every `@busy-app/cli` version the root importer pins, over all YAML documents of the lock.
+
+    pnpm 12 may write a service document about pnpm itself before the project's one, so no
+    document is picked by position: each mapping contributes what it pins, others are skipped.
+    """
+    try:
+        documents = list(yaml.safe_load_all(path.read_text(encoding="utf-8")))
+    except (OSError, yaml.YAMLError, UnicodeDecodeError, RecursionError):
+        raise CheckError(
+            "build_lockfile", f"{path.name} cannot be read as YAML"
+        ) from None
+    versions = []
+    for lock in documents:
+        importers = lock.get("importers") if isinstance(lock, dict) else None
+        importer = importers.get(".") if isinstance(importers, dict) else None
+        if not isinstance(importer, dict):
+            continue
+        for section in ("dependencies", "devDependencies"):
+            pinned = importer.get(section)
+            dependency = (
+                pinned.get("@busy-app/cli") if isinstance(pinned, dict) else None
+            )
+            if isinstance(dependency, dict) and isinstance(
+                dependency.get("version"), str
+            ):
+                versions.append(dependency["version"].split("(", 1)[0])
+    return versions
+
+
 def locked_cli_version(app: Path) -> str:
     """
     Read the exact installed BUSY CLI version from npm's lock file.
 
     An absent or ambiguous lock entry is rejected before installation.
     """
-    lock = json.loads((app / "package-lock.json").read_text(encoding="utf-8"))
-    packages = lock.get("packages")
+    lock = read_json_file(app / "package-lock.json")
+    packages = lock.get("packages") if isinstance(lock, dict) else None
     cli = (
         packages.get("node_modules/@busy-app/cli")
         if isinstance(packages, dict)
@@ -169,21 +210,15 @@ def locked_pnpm_versions(app: Path) -> tuple[str, str]:
 
     Reject missing, ambiguous or unpinned versions before running a build.
     """
-    package = json.loads((app / "package.json").read_text(encoding="utf-8"))
-    manager = package.get("packageManager")
+    package = read_json_file(app / "package.json")
+    manager = package.get("packageManager") if isinstance(package, dict) else None
     if (
         not isinstance(manager, str)
         or not manager.startswith("pnpm@")
         or not VERSION.fullmatch(manager[5:])
     ):
         raise CheckError("build_lockfile", "package.json must pin the pnpm version")
-    lock = yaml.safe_load((app / "pnpm-lock.yaml").read_text(encoding="utf-8"))
-    importer = lock.get("importers", {}).get(".", {}) if isinstance(lock, dict) else {}
-    versions = []
-    for section in ("dependencies", "devDependencies"):
-        dependency = importer.get(section, {}).get("@busy-app/cli")
-        if isinstance(dependency, dict) and isinstance(dependency.get("version"), str):
-            versions.append(dependency["version"].split("(", 1)[0])
+    versions = pnpm_cli_versions(app / "pnpm-lock.yaml")
     if len(versions) != 1 or not VERSION.fullmatch(versions[0]):
         raise CheckError(
             "build_lockfile", "pnpm-lock.yaml must pin one @busy-app/cli version"

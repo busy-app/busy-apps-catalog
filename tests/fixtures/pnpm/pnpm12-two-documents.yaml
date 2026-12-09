@@ -1,0 +1,64 @@
+# Trimmed from pnpm-lock.yaml of github.com/ralphm/busybar-timer@44dee5890fa431f99b3fa016408dabaab28fc372
+# (packageManager pnpm@12.26.0): a service document about pnpm itself, then the project's lock.
+# Only a few packages are kept; the structure and the `---` separators are as pnpm 12 wrote them.
+---
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    configDependencies: {}
+    packageManagerDependencies:
+      pnpm:
+        specifier: 12.26.0
+        version: 12.26.0
+
+packages:
+
+  '@pnpm/exe.darwin-arm64@12.26.0':
+    resolution: {integrity: sha512-pk0zRMEYZUf63PSn9sc9IQ8tLixHRpAGem34qyKAYtTKELcbufQ2X271MlS6EJbGiciFC21Wea3h3wWBra1vHQ==}
+    cpu: [arm64]
+    os: [darwin]
+
+  pnpm@12.26.0:
+    resolution: {integrity: sha512-W05eCOcD3LyL/gkedH0c9ws0Sdlto5E3sFDLSQTz6qTOPPnkX7CaMpCmTwPY6LNw+VuQ75qTf9APs5+DNINFqQ==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+snapshots:
+
+  '@pnpm/exe.darwin-arm64@12.26.0':
+    optional: true
+
+  pnpm@12.26.0:
+    optionalDependencies:
+      '@pnpm/exe.darwin-arm64': 12.26.0
+
+---
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      '@busy-app/cli':
+        specifier: ^0.6.0
+        version: 0.6.0
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+
+packages:
+
+  '@busy-app/cli@0.6.0':
+    resolution: {integrity: sha512-foaTh8qSUhsWtfnFHNF09+l36wHBdfn+v2VSuRsJZpwKE/KyoKncAcSKCA4VGxLxcdt/e16kwa1R9Ev5RuRmyw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+snapshots:
+
+  '@busy-app/cli@0.6.0': {}
