@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: "https://github.com/hexandcube/BUSYBAR_CO2-Monitor.git"
-    commit_sha: "c8cf014127f136bfa84d4e395f8509cb1dd05fc5"
+    commit_sha: "210f2683ab82b9f9bcbd8353a444021e98e76541"
 category: smart-home
 short_description: A CO2 level monitoring app that integrates live data from a Home Assistant sensor
 description: "A customizable CO2 level monitoring app that integrates live data from a Home Assistant connected CO2 sensor, with a graph view, and trend indication. \n\nThe app has 2 different modes (toggled with the OK button):\n- **Main**: Displays the PPM value with a trend indicator (if the value's changing)\n- **Graph**: Displays a dynamic bar graph of the 22 most recent readings\n\nYou can set your own PPM thresholds for each level, and enable visual alerts."
@@ -17,5 +17,5 @@ screenshots:
   - screenshots/front-11.png
   - screenshots/front-14.png
 back_screenshots:
-  - screenshots/back-4.png
-  - screenshots/back-8.png
+  - screenshots/back-9.png
+  - screenshots/back-10.png
