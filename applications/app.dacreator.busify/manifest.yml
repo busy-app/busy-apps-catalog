@@ -2,11 +2,11 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/x7443/busify.git
-    commit_sha: 663568b3759b181e7071ca767466e9fab68c51da
+    commit_sha: 4ef26349584d6e992650b78e4a488af04afae3a0
 
 category: music
 
-short_description: "Spotify now playing with a live equalizer, timed lyrics, wheel skip and volume."
+short_description: "Spotify now playing with a live equalizer, wheel skip and volume."
 
 description: |
   Busify shows what is playing on Spotify right now and lets you control it from the BUSY Bar.
@@ -22,7 +22,6 @@ description: |
   - Turn the wheel to skip to the next or previous song. One scroll is one skip.
   - Press the wheel to switch between skip mode and volume mode.
   - Press Start to pause or play.
-  - Hold Start to turn lyrics mode on or off. This is experimental, see below.
 
   Setup:
   1. Create an app at developer.spotify.com and copy its client ID.
@@ -33,18 +32,14 @@ description: |
 
   Settings:
   - Visualizer delay moves the equalizer earlier or later.
-  - Lyrics timing moves the lyric lines earlier or later.
   - LED fade turns the edge LED glow on or off.
   - Auto off address is optional. If you enter an address, Busify calls it after 10 minutes without music. Leave it empty to turn this off.
 
-  Lyrics mode, experimental:
-  Hold Start for a launch animation and synced lyrics from LRCLIB. It can be slow to load, and on a song change the app may stop responding. If that happens, restart the bar. Lyrics are off every time the app starts.
-
   Privacy:
-  Busify talks to Spotify, to ReccoBeats for the tempo of the song and, only while lyrics mode is on, to LRCLIB, which receives the song title, the first artist and the length. Nothing else leaves the bar. Busify does not collect or store anything about you.
+  Busify talks to Spotify, and to ReccoBeats for the tempo of the song. Nothing else leaves the bar. Busify does not collect or store anything about you.
 
 controls:
-  start: "Press to pause or resume the music. Hold to turn lyrics mode on or off."
+  start: "Press to pause or resume the music."
   encoder: "Turn to skip song, or to change the volume in volume mode. Press to switch between skip and volume mode."
 
 changelog: |
@@ -56,17 +51,13 @@ changelog: |
   - Wheel skips to the next or previous song, wheel press switches between skip and volume mode
   - Start pauses and plays
   - A slow green glow on the edge LED while a song plays
-  - Synced lyrics mode with a launch animation, hold Start to turn it on or off. This is experimental and may be slow or stop the app on a song change, restart the bar if that happens.
-  - Settings for visualizer delay, lyrics timing, LED glow and an optional auto off address
+  - Settings for visualizer delay, LED glow and an optional auto off address
 
   Skipping, pausing and volume need Spotify Premium.
 
 screenshots:
   - screenshots/front-4.png
   - screenshots/front-5.png
-  - screenshots/front-8.png
-  - screenshots/front-9.png
-  - screenshots/front-10.png
 
 back_screenshots:
   - screenshots/back-1.png
