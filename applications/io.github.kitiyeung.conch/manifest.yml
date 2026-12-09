@@ -25,7 +25,9 @@ description: |-
 
   ## Connect your agents
 
-  Install the Conch plugin for OpenClaw in one line from ClawHub, **@kitiyeung/openclaw-conch** (setup in the [source repository](https://github.com/kitiyeung/conch)). Ask your agent for clawpad_status and paste the listener address and token it gives you into this app's settings. The presets work right away: Brief me, What's next?, Triage inbox, Summarise today and Standup notes. Ask your agent to change them any time, for example "add a House check pad that asks home about the doors and heating". Gateway and Bar can run anywhere, as long as the Bar can reach the plugin's listener on its network.
+  Install the Conch plugin for OpenClaw in one line from ClawHub, **@kitiyeung/openclaw-conch** (setup in the [source repository](https://github.com/kitiyeung/conch)). Ask your agent for clawpad_status and paste the listener address and token it gives you into this app's settings. The presets work right away: Brief me, What's next?, Triage inbox, Summarise today and Standup notes. Ask your agent to change them any time, for example "add a House check pad that asks home about the doors and heating".
+
+  **A pad can make your agent act.** Pressing Start runs the pad's prompt as a normal agent turn, with all of that agent's tools. The presets only ask and read, but a pad you set up to send, switch or buy something acts on a single press, so write those prompts with care. Gateway and Bar can run anywhere, as long as the Bar can reach the plugin's listener on its network.
 
   ## Privacy
 
