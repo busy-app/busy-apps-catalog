@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/vvzvlad/busybar-clock-faces.git
-    commit_sha: cdd74b9e17bfde9593664b132729c751e49820b3
+    commit_sha: 55e1b80935eaa0f5af7ac770e578808135b2f989
 category: clocks
 short_description: "Three clock faces on the wheel: Nixie tubes that roll through their digits every hour, a word clock and a binary clock."
 description: |-
