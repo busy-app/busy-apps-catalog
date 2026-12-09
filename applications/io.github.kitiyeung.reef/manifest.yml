@@ -31,7 +31,9 @@ description: |-
 
   ## Connect your agents
 
-  You need OpenClaw 2026.11.4 or later (Node 24) with Workboard turned on. Install the Reef plugin in one line from ClawHub, **@kitiyeung/openclaw-reef**, as the [setup guide](https://github.com/kitiyeung/reef/tree/main#set-it-up) shows, then ask your agent for clawboard_status. Paste the listener address it lists, and the token from the file it names, into this app's settings. The gateway can run anywhere the Bar can reach. To start workers from the Bar, sandbox the agent or turn on the plugin's fullHostWorkers setting.
+  You need OpenClaw 2026.11.4 or later (Node 24) with Workboard turned on. Install the Reef plugin in one line from ClawHub, **@kitiyeung/openclaw-reef**, as the [setup guide](https://github.com/kitiyeung/reef/tree/main#set-it-up) shows, then ask your agent for clawboard_status. Paste the listener address it lists, and the token from the file it names, into this app's settings. The gateway can run anywhere the Bar can reach. Starting workers from the Bar (Run now, or a dispatch pass) needs the agent in a Docker sandbox, or the plugin's fullHostWorkers setting.
+
+  **What fullHostWorkers allows:** it is off by default. Turned on, workers started from the Bar run unsandboxed, with full access to the host workspace, and one dispatch pass can start up to 3 of them at once (the plugin's maxStarts setting, default 3). Leave it off unless you trust those agents on that machine.
 
   ## Privacy
 
