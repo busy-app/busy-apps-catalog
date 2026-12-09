@@ -14,7 +14,7 @@ sourcecode:
 category: info-feeds
 
 # One line of plain text for the app card (required)
-short_description: Displays real-time countdowns, telemetry, and trajectory graphics for the next pass of the International Space Station (ISS) over a user-configured location using data directly from NASA.
+short_description: Shows real-time countdowns, telemetry, and trajectory graphics for the next ISS pass over your location using NASA data.
 
 # Text for the app page. Markdown is supported (required)
 description: |
