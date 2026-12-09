@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/n-gineer/hangman.git
-    commit_sha: 187d3ebbd63d18ed9eb5c06534a75a09a3ad7e5e
+    commit_sha: b823329bffc369548c91c08309daae6c85ec2b19
 
 category: games
 
