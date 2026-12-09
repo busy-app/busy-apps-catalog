@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/x7443/busify.git
-    commit_sha: 4ef26349584d6e992650b78e4a488af04afae3a0
+    commit_sha: 7e77e2aa94dd89a66018d4048a0b85566a54667a
 
 category: music
 
