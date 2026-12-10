@@ -5,7 +5,7 @@ sourcecode:
     origin: https://github.com/n-gineer/iss-pass.git
 
     # Full 40-character commit SHA, not a tag or branch (required)
-    commit_sha: c74c307be9f4e0b113c1ab1ba3528e49d12feb6c  # v1.0.0
+    commit_sha: 860e4d1bc2c846a57661452612701bcead896ba0  # v1.0.0
 
     # App folder, if the app isn't in the repository root (optional)
     # subdir: <folder>
