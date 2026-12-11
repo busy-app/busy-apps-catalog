@@ -1,0 +1,32 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/technicallychallenged-dev/busy-bar-family-word-game.git
+    commit_sha: 824c0fb91cb5dfd661b8faeae02e52bc2b05437a
+category: games
+short_description: Offline two-team word guessing with a private clue screen and timed turns.
+description: |
+  Family Word Game is an offline two-team word guessing game with 3,515 unique words
+  in 14 lists, including 391 words for young readers. One teammate sees the secret
+  word; guessers see the timer and scores. On launch, the app opens to setup. Turn the
+  wheel to change the selected option, press OK to move to the next option, and press
+  Start to begin. Defaults: all words, 30-second turns, five rounds per team, a
+  one-point skip penalty, sound on, red versus blue teams, and the secret word on the
+  back display. Setup lets you change the duration (30, 45, 60 or
+  90 seconds), word list, skip rule (one point or free), word display, rounds per team
+  (1, 2, 3, 5, 7 or 10), team colors and sound. Each turn starts with an audible
+  3-2-1. During play, short beeps start at 10 seconds and repeat every second for the
+  final five seconds; a distinct tone plays at time-up. Start or OK marks a correct
+  word for one point; Back skips a word and deducts one point by default, never below
+  zero. Teams alternate turns, and the screens can swap roles. The game does not use
+  the status light, make external network requests, or collect personal data.
+controls:
+  start: Start a match or turn; during play, mark the word correct.
+  encoder: Rotate to change the selected setup option.
+  ok: Select the next setup option or mark the word correct.
+  back: Skip a word or open/cancel reset; hold Back to quit.
+changelog: First release.
+screenshots:
+  - screenshots/play-front.png
+back_screenshots:
+  - screenshots/play-back.png
