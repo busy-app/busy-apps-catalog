@@ -2,18 +2,18 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/jsonMartin/busymon.git
-    commit_sha: '80b6c37a13761372e6421689bb3342d35783f6e6'
+    commit_sha: '5f5fef0d43908a366921801b9e437b99e2cabb80'
     subdir: bar
 category: dev-monitoring
 short_description: Watch live Mac CPU, GPU, memory, power, temperatures and more on your BUSY Bar.
 description: |
-  BusyMon shows readings from an Apple Silicon Mac on the BUSY Bar. Eleven widgets cover CPU, per-core CPU, GPU, RAM, memory pressure, power, power split across CPU, GPU, Neural Engine and DRAM, fan speeds, temperatures, SSD and network throughput. CPU, GPU and RAM shade from green through amber to red as load rises. Set each widget to a fixed color or choose its own colors and thresholds.
+  BusyMon shows readings from an Apple Silicon Mac on the BUSY Bar. Eleven widgets cover CPU, per-core CPU, GPU, RAM, memory pressure, power, power split across CPU, GPU, Neural Engine and total system power, fan speeds, temperatures, SSD and network throughput. CPU, GPU and RAM shade from green through amber to red as load rises. Set each widget to a fixed color or choose its own colors and thresholds.
 
   Nine configurable pages rotate every five seconds by default. You can regroup widgets in pairs or one at a time, and choose each page's layout in BusyMon settings. Turning the dial to a page gives it a full rotation interval. Press Start to turn rotation off or on. While ROTATE ON is showing, turn the dial clockwise for a longer interval or counterclockwise for a shorter one. BusyMon reopens on the page you last selected with the dial or left with Back.
 
   Choose bytes or bits per second for network speeds and Celsius or Fahrenheit for temperatures. Show units is on by default for network, SSD and temperatures. Full-width network and SSD values use K, M or G as needed, and the graphs scale to the visible rates. The full-width network, SSD and temperature pages anchor their readings at the sides and draw line graphs. The temperature page labels its readings CPU: and GPU:.
 
-  Install the open-source companion on your Apple Silicon Mac with Cargo and connect the Bar by USB. Follow the [setup instructions](https://github.com/jsonMartin/busymon#install). BusyMon requires no account and sends no data to the internet during use.
+  Install the open-source companion on your Apple Silicon Mac with one command and connect the Bar by USB. Follow the [setup instructions](https://github.com/jsonMartin/busymon#install). BusyMon requires no account and sends no data to the internet during use.
 
   Without the companion, BusyMon starts a demo with simulated readings marked DEMO.
 controls:
@@ -22,7 +22,7 @@ controls:
   ok: Press OK to leave the demo for the NO MAC screen. Press again to return to the demo.
   back: Press Back to exit BusyMon. It reopens on the same page.
 changelog: |
-  The first release has eleven widgets, nine configurable pages with automatic rotation, adjustable colors and thresholds, and a labeled demo. The app icon depicts a monitor with a graph.
+  Three-column pages show full CPU, GPU and RAM labels with plain numbers. A new Show percent setting restores the compact layout, and your settings carry over. The power split shows total system power (P) in place of DRAM, against a fixed ceiling chosen for your Mac. DEMO mode reports corrected power readings, and repeated companion errors no longer flood the log. The Mac setup now helps install missing developer tools and Rust.
 screenshots:
   - screenshots/1.png
   - screenshots/2.png
