@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/Jacks0N23/busybar-sandbox.git
-    commit_sha: 2513e156e7681569cf64539f09ce1969e0a24ffb
+    commit_sha: 187099915c44a07edae9bd81633d6e5db605c49e
 category: art
 controls:
   start: "Hold to pour; in the hourglass: start, pause or flip the glass"
@@ -11,12 +11,13 @@ controls:
   back: "Quits the app"
 short_description: "Falling sand on your desk: pour sand, water, seeds, fire and lava, watch it paint by itself, or run it as an hourglass."
 description: "@CATALOG.md"
-changelog: "First release: a falling-sand world with eight materials, an attract mode that paints landscapes by itself, and a real-time hourglass."
+changelog: Day, sunset and night skies that follow the bar's local time, or the one you choose on the web page. Sand and water with depth, faster falling, material labels with a swatch that fade in and out, and a back screen picture at twice the size.
 screenshots:
   - screenshots/front-1.png
   - screenshots/front-2.png
   - screenshots/front-3.png
   - screenshots/front-4.png
+  - screenshots/front-5.png
 back_screenshots:
   - screenshots/back-1.png
   - screenshots/back-2.png
