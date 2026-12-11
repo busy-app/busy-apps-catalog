@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/ruffledgoose/busybar-transit-rostock.git
-    commit_sha: eba6c393e9e86050267496d81003c908c1dc6424
+    commit_sha: 94e394c646531e81d85d30a8ff5fa177f4871f95
 category: info-feeds
 short_description: "Live departure board for Rostock on the BUSY Bar: two stops, colour-coded lines, dial to scroll."
 description: |
