@@ -2,15 +2,21 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/lades/Barroque.git
-    commit_sha: d09a6308050f93bfe0a7d8e9c035a63668b58f88  # v1.0.0 + README
+    commit_sha: 077bb131e4300cf0a26800c046b3a3dd3565527c  # v1.2.0
 
 category: art
 
-short_description: "The museum of modest art: 85 masterpieces in 72x16 pixels, between notices about bins, weather and birthdays."
+short_description: "The museum of modest art: 89 masterpieces in 72x16 pixels, between notices about bins, weather and birthdays."
 
 description: "@CATALOG.md"
 
-changelog: "First release: 85 works in six rooms, museum labels with remarks, quiz mode and transitions; reminders, weather, birthdays and Home Assistant between two works; the full label and messages on the back display; a guided tour on START held; screens in English, French, German or Spanish."
+controls:
+  start: "Press: weather, fun fact, joke, dates, to-do list, the draw and what is coming up, in turn. Hold: the guided tour."
+  encoder: "Turn: the next or previous work; in a message, its screens. Can be set to change the volume instead."
+  ok: "Press: done, during a reminder; otherwise next. Hold: what is coming up, and how weather and Home Assistant are doing."
+  back: "Press: skip the current message. On the gallery, press twice to leave the app."
+
+changelog: "Room 7, the night shift: Devil Eyes, Eyes in the Woods and Lights Out, three animated works that hang only between sunset and sunrise, when one work in three is theirs. A second Mona Lisa, up close: the smile comes and goes. Texts in English, French, German and Spanish."
 
 screenshots:
   - screenshots/front-1.png
