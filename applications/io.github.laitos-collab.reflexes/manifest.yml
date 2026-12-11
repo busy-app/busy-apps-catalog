@@ -1,0 +1,26 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/laitos-collab/reflexes.git
+    commit_sha: d9175469c86c5f668ae25991a006151681879a2a
+category: games
+short_description: "A western duel: wait for FEU !, then shoot first. Beware of the bluffs. Solo against the bot or two players."
+description: |-
+  Duel de reflexes is a quick-draw duel between two pixel cowboys. Wait... and shoot the moment FEU ! (fire!) appears. Shoot too early and you lose the round. Bluffs flash in orange now and then (FEUX ?, FOIN !, FEVE !) to trap itchy fingers: shooting at one is a foul.
+
+  - **Solo**: beat the gunslinger, who gets faster as your streak grows.
+  - **Two players**: one on Start, one on the wheel button, on the same BUSY Bar.
+  - **Turn the wheel** on the title screen to switch between solo and two players.
+
+  Shots count on key down, so the times are fair. The back display shows your reaction time in milliseconds, your best time and streak, and your last five results.
+changelog: "First release: a reaction duel, solo against the bot or two players, with bluffs, reaction times and the last five results."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-6.png
+  - screenshots/front-7.png
+back_screenshots:
+  - screenshots/back-3.png
+  - screenshots/back-4.png
