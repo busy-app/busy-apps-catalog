@@ -1,0 +1,34 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/JT-Apps/corner-hit.git
+    commit_sha: 8b177fb0a1d07e6cde0a8957ffd1b228423be3d8
+
+category: art
+short_description: It does hit the corner. You just never know when.
+description: |
+  A little logo bounces across your BUSY Bar. You can almost see the corner hit coming.
+  When it finally lands, three LEDs mark the exact corner for a beat.
+
+  Start with BUSY in the style of a DVD screensaver, or turn the wheel to see the regular
+  BUSY badge. Watch in white or rainbow. Tap Start for the clock and last hit.
+  Hold Start for a silent five-minute timer on the back screen.
+controls:
+  encoder: Turn clockwise for the regular BUSY badge or counterclockwise for the DVD-style BUSY wordmark.
+  ok: Press the wheel to switch between white and rainbow.
+  start: Tap for the clock and last hit. Hold to start or cancel the five-minute rear timer, or dismiss Done.
+  back: Exit Corner Hit.
+changelog: |
+  Adds a silent five-minute rear timer that resumes after closing and reopening the app.
+  Saves timer changes immediately and restores the displays after an interruption.
+screenshots:
+  - screenshots/corner.png
+  - screenshots/rainbow.png
+  - screenshots/white.png
+  - screenshots/badge-white.png
+  - screenshots/badge-rainbow.png
+  - screenshots/clock.png
+back_screenshots:
+  - screenshots/rear-hit.png
+  - screenshots/rear-timer.png
+  - screenshots/rear-done.png
