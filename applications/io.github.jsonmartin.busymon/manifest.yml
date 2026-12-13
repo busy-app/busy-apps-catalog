@@ -2,12 +2,14 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/jsonMartin/busymon.git
-    commit_sha: '5f5fef0d43908a366921801b9e437b99e2cabb80'
+    commit_sha: '39925578716435b618c5f0ab8469dd3784eaf827'
     subdir: bar
 category: dev-monitoring
 short_description: Watch live Mac CPU, GPU, memory, power, temperatures and more on your BUSY Bar.
 description: |
-  BusyMon shows readings from an Apple Silicon Mac on the BUSY Bar. Eleven widgets cover CPU, per-core CPU, GPU, RAM, memory pressure, power, power split across CPU, GPU, Neural Engine and total system power, fan speeds, temperatures, SSD and network throughput. CPU, GPU and RAM shade from green through amber to red as load rises. Set each widget to a fixed color or choose its own colors and thresholds.
+  BusyMon shows readings from an Apple Silicon Mac on the BUSY Bar. Widgets cover CPU, per-core CPU, GPU, RAM, memory pressure, RAM pressure history, power, power split across CPU, GPU, Neural Engine and total system power, fan speeds, temperatures, SSD and network throughput. CPU, GPU and RAM shade from green through amber to red as load rises. Set each widget to a fixed color or choose its own colors and thresholds.
+
+  RAM pressure history shows memory use in gray and pressure in color. Optional alerts blink the front LEDs when CPU use stays above your limit or memory pressure stays critical for the duration you choose. Alerts are off by default. A short chime plays only if you enable it.
 
   Nine configurable pages rotate every five seconds by default. You can regroup widgets in pairs or one at a time, and choose each page's layout in BusyMon settings. Turning the dial to a page gives it a full rotation interval. Press Start to turn rotation off or on. While ROTATE ON is showing, turn the dial clockwise for a longer interval or counterclockwise for a shorter one. BusyMon reopens on the page you last selected with the dial or left with Back.
 
@@ -22,9 +24,10 @@ controls:
   ok: Press OK to leave the demo for the NO MAC screen. Press again to return to the demo.
   back: Press Back to exit BusyMon. It reopens on the same page.
 changelog: |
-  Three-column pages show full CPU, GPU and RAM labels with plain numbers. A new Show percent setting restores the compact layout, and your settings carry over. The power split shows total system power (P) in place of DRAM, against a fixed ceiling chosen for your Mac. DEMO mode reports corrected power readings, and repeated companion errors no longer flood the log. The Mac setup now helps install missing developer tools and Rust.
+  Set an optional alert for sustained high CPU use or critical memory pressure, even when the metric is off screen. Choose an LED cue alone or add a short chime. RAM pressure history shows how memory use and pressure change together. Three- and four-column pages now center the tiles. The Mac companion adds a setup check for troubleshooting USB connections.
 screenshots:
   - screenshots/1.png
+  - screenshots/11.png
   - screenshots/2.png
   - screenshots/3.png
   - screenshots/4.png
@@ -33,6 +36,5 @@ screenshots:
   - screenshots/7.png
   - screenshots/8.png
   - screenshots/9.png
-  - screenshots/10.png
 back_screenshots:
   - screenshots/back-1.png
