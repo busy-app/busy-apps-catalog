@@ -2,35 +2,36 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/mjsnui/click-busy-bar.git
-    commit_sha: 12464ddb5b2a229aac04e5131461caa724264e51
+    commit_sha: 66e4efa30f8801567eeae25ff565100ea6f1cf9b
 
 category: music
-short_description: A metronome with tap tempo and adjustable beat patterns for BUSY Bar.
+short_description: A metronome with tap tempo, adjustable beat patterns and 11 click sounds.
 description: |
-  Click is a metronome for music practice on BUSY Bar. Set the tempo,
-  beat count, and subdivisions with the wheel, or use tap tempo to
-  find your pace. Setup includes time signature presets and three
-  front-display colour schemes.
+  Tap along to a song to find its tempo, or turn the wheel to set 30–252 BPM.
+  Press the wheel to cycle through BPM, Beats and Rhythm. Choose up to 10
+  beats per bar and one, two or three clicks per beat. Click accents the
+  first beat and shows the pulse on both displays.
 
-  By default, Click uses the BUSY Bar's current speaker volume. Choose a
-  percentage under Volume in Setup to set the Bar's system speaker volume
-  each time Click opens. That level stays in effect after you exit Click.
+  Click opens paused and remembers your tempo, beat count, rhythm and mute
+  state. In Setup, choose a time signature, click sound and a colour scheme.
+
+  Volume follows the Bar’s current speaker level by default.
 
 controls:
   start: Press to start or stop playback. Hold to mute or unmute the click.
-  encoder: Turn to adjust the selected value. Press to cycle fields. Hold for tap tempo.
+  encoder: Press to cycle through BPM, Beats and Rhythm. Turn to adjust. Hold for tap tempo.
   back: Press to close tap tempo or exit the app.
 
 changelog: |
-  First catalog release. Includes tap tempo, time signature presets,
-  three front-display colour schemes, and up to ten beats per cycle.
-  Click inherits the Bar's speaker volume by default.
-  Faster audio and display updates improve timing at higher tempos.
+  - Click now remembers tempo, beat count, rhythm and mute state between sessions.
+  - Choose from 11 new percussion sounds in Setup.
+  - Set beats and rhythm independently of the time signature in Setup.
+  - Reduced display updates and audio processing during playback. Shorter percussion sounds leave room between fast triplets.
 
 screenshots:
-  - screenshots/front-lcd.png
-  - screenshots/front-neutral.png
-  - screenshots/front-earthy.png
-  - screenshots/front-neutral-140-beat-2.png
+  - screenshots/01-earthy-142.png
+  - screenshots/02-neutral-120.png
+  - screenshots/03-lcd-210.png
+  - screenshots/04-neutral-80.png
 back_screenshots:
   - screenshots/back.png
