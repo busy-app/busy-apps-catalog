@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/mjsnui/click-busy-bar.git
-    commit_sha: 66e4efa30f8801567eeae25ff565100ea6f1cf9b
+    commit_sha: 13c63ba1f9b2843fe7969cf4b45a3f8acf1118ca
 
 category: music
 short_description: A metronome with tap tempo, adjustable beat patterns and 11 click sounds.
