@@ -1,0 +1,16 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/fucx/busybar-printer.git
+    commit_sha: d41d2c43a45ece82252a258cdb19be7b2ae00205
+category: smart-home
+short_description: Shows Bambu Lab print progress, time left and filament colour from Home Assistant.
+description: '@CATALOG.md'
+controls:
+  back: Quit the app.
+changelog: |
+  First BUSY Apps Catalog release.
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
