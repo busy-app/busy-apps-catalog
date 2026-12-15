@@ -22,6 +22,11 @@ description: |-
   ## Settings
   - **Theme:** Classic, or BUSY style with bold glossy bars.
   - **Focus minutes**, **Sessions**, **Auto breaks**, **Break minutes** and **Sounds**.
+controls:
+  start: Start a Pomodoro, or skip a break. Hold to cancel the Pomodoro.
+  encoder: Switch between Available, Busy and In a Meeting.
+  ok: Pause or resume the Pomodoro.
+  back: Leave the app. A running Pomodoro keeps counting.
 changelog: First release.
 screenshots:
   - screenshots/front-1.png
