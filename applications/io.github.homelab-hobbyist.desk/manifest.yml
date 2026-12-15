@@ -1,0 +1,32 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/homelab-hobbyist/Desk-Status-Pomodoro.git
+    commit_sha: 6361aa55c866a062340d1890a0bf392bf008bfda
+category: productivity
+short_description: Show whether you're available, busy or in a meeting, and run Pomodoro focus sessions.
+description: |-
+  # Desk Status & Pomodoro
+
+  Let the people around you know whether you can be interrupted, and keep your focus with a built-in Pomodoro timer.
+
+  ## Status
+  Turn the scroll wheel to switch between **Available**, **Busy** and **In a Meeting**.
+
+  ## Pomodoro
+  - Press START to begin a focus session, and OK to pause or resume.
+  - Run a single session or up to 8 in a row, with optional breaks between them.
+  - A chime plays when a session or break ends.
+  - A running Pomodoro keeps counting when you leave the app, and shows again when you come back.
+
+  ## Settings
+  - **Theme:** Classic, or BUSY style with bold glossy bars.
+  - **Focus minutes**, **Sessions**, **Auto breaks**, **Break minutes** and **Sounds**.
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
