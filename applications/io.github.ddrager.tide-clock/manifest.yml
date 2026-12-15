@@ -2,9 +2,9 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/ddrager/busy-bar-tide-clock.git
-    commit_sha: 87b7815c706dcf40887869fc82147bd8b97042e5
+    commit_sha: 9cd39e3efee1b03ac8a45312543891549ecc628e
 category: info-feeds
-short_description: Next high and low tides, written above and below a rolling sea. NOAA in the US, Open-Meteo elsewhere.
+short_description: Next high and low tides for where you are, written above and below a rolling sea. No setup needed.
 description: |
   Tide Clock shows the next high and low tides for a tide station or a place on the coast.
 
@@ -13,14 +13,15 @@ description: |
   - **Countdowns**: turn the wheel or press OK to see how long until each.
   - **Works offline**: the last predictions are kept on the device.
 
-  Tides come from NOAA station predictions for the United States and its territories. Anywhere else, clear the station ID and pick a backup location: the app then shows approximate tides from the Open-Meteo marine model, marked with "~". Those times can be most of an hour out, and sheltered waters may have no data.
+  No setup needed: the app finds the BUSY Bar's rough location, as the Weather app's "Auto" does, and picks the nearest NOAA tide station. Where there is none within 80 km, which is everywhere outside the United States and its territories, it shows approximate tides from the Open-Meteo marine model, marked with "~". Those times can be most of an hour out, and sheltered waters may have no data.
 
-  Settings: NOAA station ID, backup location, feet or meters, and a 12- or 24-hour clock. The app sends only the station ID to NOAA and the backup location's coordinates to Open-Meteo. Not for navigation.
+  Settings: location (Auto, or a place you pick), an optional NOAA station ID, feet or meters, and a 12- or 24-hour clock. The app sends a signed request to the BUSY apps backend to find its location (the backend sees the device's internet address, as with any request), the station ID to NOAA, and the place's coordinates to Open-Meteo. Not for navigation.
 controls:
   encoder: Turn to switch between tide times with heights, and countdowns to each tide.
   ok: Press to switch between tide times with heights, and countdowns to each tide.
   back: Press to quit.
-changelog: First release.
+changelog: |
+  Finds where the BUSY Bar is on its own (like the Weather app's Auto location) and picks the nearest NOAA station, or Open-Meteo where there is none, so no setup is needed. The station ID is now optional. The app now waits out a call or another app holding the screen and comes back on its own.
 screenshots:
   - screenshots/front-1.png
   - screenshots/front-2.png
