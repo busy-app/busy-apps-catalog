@@ -1,0 +1,26 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/ddrager/busy-bar-tide-clock.git
+    commit_sha: 87b7815c706dcf40887869fc82147bd8b97042e5
+category: info-feeds
+short_description: Next high and low tides, written above and below a rolling sea. NOAA in the US, Open-Meteo elsewhere.
+description: |
+  Tide Clock shows the next high and low tides for a tide station or a place on the coast.
+
+  - **The sea**: a swell rolls across the whole screen, riding higher or lower with the real tide.
+  - **High above, low below**: the next high tide is written over the water and the next low tide under it, each with its time and height.
+  - **Countdowns**: turn the wheel or press OK to see how long until each.
+  - **Works offline**: the last predictions are kept on the device.
+
+  Tides come from NOAA station predictions for the United States and its territories. Anywhere else, clear the station ID and pick a backup location: the app then shows approximate tides from the Open-Meteo marine model, marked with "~". Those times can be most of an hour out, and sheltered waters may have no data.
+
+  Settings: NOAA station ID, backup location, feet or meters, and a 12- or 24-hour clock. The app sends only the station ID to NOAA and the backup location's coordinates to Open-Meteo. Not for navigation.
+controls:
+  encoder: Turn to switch between tide times with heights, and countdowns to each tide.
+  ok: Press to switch between tide times with heights, and countdowns to each tide.
+  back: Press to quit.
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
