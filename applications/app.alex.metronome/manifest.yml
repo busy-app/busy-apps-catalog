@@ -15,7 +15,9 @@ description: |
   Click opens paused and remembers your tempo, beat count, rhythm and mute
   state. In Setup, choose a time signature, click sound and a colour scheme.
 
-  Volume follows the Bar’s current speaker level by default.
+  Volume follows the Bar’s current speaker level by default. Choose a
+  percentage under Volume in Setup to set the Bar’s system speaker volume
+  each time Click opens. That level stays in effect after you exit Click.
 
 controls:
   start: Press to start or stop playback. Hold to mute or unmute the click.
@@ -24,7 +26,7 @@ controls:
 
 changelog: |
   - Click now remembers tempo, beat count, rhythm and mute state between sessions.
-  - Choose from 11 new percussion sounds in Setup.
+  - In Setup, choose Classic or one of 10 new percussion sounds.
   - Set beats and rhythm independently of the time signature in Setup.
   - Reduced display updates and audio processing during playback. Shorter percussion sounds leave room between fast triplets.
 
