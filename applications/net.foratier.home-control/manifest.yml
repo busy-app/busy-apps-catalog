@@ -44,7 +44,7 @@ controls:
   ok: "Go in; on a device, open its setting; in a setting, send the value. A press also dismisses an alert or notification."
   back: "Cancel a question, leave a setting or go up a level. At the top, leave the app."
 changelog: |
-  - Your sensors at a glance: label up to 4 sensors `BUSY Bar` in Home Assistant (CO2, power, a battery, humidity, a washer's time left, anything) and each joins Home's facts with its own icon and value; the background turns amber, then red, when CO2, a battery or humidity goes past a safe level.
+  - Your sensors at a glance: label up to 4 sensors **BUSY Bar** in Home Assistant (CO2, power, a battery, humidity, a washer's time left, anything) and each joins Home's facts with its own icon and value; the background turns amber, then red, when CO2, a battery or humidity goes past a safe level.
   - The light under Start/Pause now tells you when something needs you: red for an urgent alert (and again every 5 s until a press), amber for a warning, violet for the doorbell, blue for an automation you follow.
   - Refined pixel art: one battery across the app, a leak pipe with its joints, a plug whose LED glows, and new icons for CO2, power, humidity and time left that move only when a value needs a look.
   - The "How to use" card on the catalog page tells what each button does.
