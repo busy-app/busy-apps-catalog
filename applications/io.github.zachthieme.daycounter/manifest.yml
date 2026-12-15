@@ -1,0 +1,18 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/zachthieme/day-counter.git
+    commit_sha: 50145e80f855cecff2b5e7dfd56ebd0f8ed417ea  # v1.0.0
+category: productivity
+short_description: "Cards for days since, days until (working days too) and counts toward a target, taking turns."
+description: "@README.md"
+controls:
+  encoder: "Turn to go to the next or previous card"
+  ok: "Change the card showing: the wheel turns its number up or down, OK keeps it, Back puts it back"
+  back: "Leave the app"
+changelog: "First release: up to six cards counting days since, days until (working days and holidays too) or toward a target, colored by how near they are, with OK and the wheel to change a card's number."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
