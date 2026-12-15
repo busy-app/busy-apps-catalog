@@ -1,0 +1,19 @@
+# The catalog entry: goes in busy-app/busy-apps-catalog as
+# applications/io.github.zachthieme.socialbatt/manifest.yml.
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/zachthieme/social-battery.git
+    commit_sha: 5576948b7dabe484335086c19781f161f4bf8fae  # v1.0.0
+category: social
+short_description: "A video game health meter for your social energy: set it with the wheel, recharge it with OK."
+description: "@README.md"
+controls:
+  encoder: "Turn to raise or lower your social battery"
+  ok: "Recharge to full"
+  back: "Leave the app"
+changelog: "First release: an eight-segment health meter that drains to your level, set with the wheel, recharged with OK, blinking at the last segment and kept between runs."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
