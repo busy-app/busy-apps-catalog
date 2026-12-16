@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/zachthieme/day-counter.git
-    commit_sha: 50145e80f855cecff2b5e7dfd56ebd0f8ed417ea  # v1.0.0
+    commit_sha: a494bb8297be4504f079efaf83da6f16852e69a2  # v1.0.0
 category: productivity
 short_description: "Cards for days since, days until (working days too) and counts toward a target, taking turns."
 description: "@README.md"
