@@ -2,32 +2,37 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/subjektz3ro/skystrip.git
-    commit_sha: 129e7bdd64196e0b194c726c50d17a2e497a3275
+    commit_sha: baa7a6cac6472140a5c60c06d8cb24e0091aa7bc  # v1.2.0
 category: info-feeds
 short_description: "The weather outside in pixel art, lit by the real sun and moon: rain, snow, fog, wind. The wheel plays 24 hours ahead."
 description: "@DESCRIPTION.md"
-changelog: >-
-  First release: five animated landscapes (House, Forest, Skyline, Grove, Lakefront) that follow
-  live local weather anywhere in the world, lit by the sun, sky and moon from their real position
-  and by their own campfire, windows and lamps, assembled from more than 23,000 pre-rendered
-  animation layers. A 24-hour forecast on the wheel, a written report, US severe weather warnings, trees that
-  change with the local temperature history, holiday details, heat shimmer and lake ice, a scene
-  demo with fifteen presets, and a guided tutorial.
+changelog: |
+  SkyStrip is now WeatherStrip, with a new logo.
+
+  - **Snow stays while it freezes.** The forecast can stop reporting snow that is still on the ground. In frost the scene keeps it, and above freezing it melts no faster than a thaw could melt it.
+  - **Settled snow** is redrawn in every scene: on the ground, on roofs, boughs and the tent, as deep as the reported depth.
+  - **More light:** lightning lights the scene, a low sun in fog throws shafts between the trees, lamps light the rain and snow near them, cars light the road, and fireworks colour the scene.
+  - **The Lakefront:** a deeper swell rolls in to the shore, and the lights' reflections move with the water and follow the wheel as it turns.
+  - **Christmas lights** outline the House, and the campfire burns on in snow and light rain.
+  - **Connection problems are named** on both displays: NO WI-FI, NO INTERNET or JOINING WI-FI, apart from a weather service that is down.
+  - **The rear's weather words** come from the same readings as the scene.
+  - **Fixes:** the day moon no longer crosses the sun, a moonlit sky has no dark patch, and the House's snowman needs 8 cm of snow.
+  - **Scene demo:** sixteen presets, with a new nightfall under a rising full moon.
 controls:
   encoder: "Turn: preview the next 24 hours, or move through menus.\nPress: open Settings, or choose."
   start: "Next scene. Double press: written weather report. In Settings: save changes."
   back: "Leave a menu, report or forecast preview. On the live scene: quit."
 screenshots:
-  - screenshots/lakefront.png
-  - screenshots/fog.png
-  - screenshots/rain.png
-  - screenshots/grove.png
-  - screenshots/snow.png
-  - screenshots/skyline.png
-  - screenshots/house.png
-  - screenshots/forest.png
-  - screenshots/rainbow.png
-  - screenshots/sunset.png
+  - screenshots/forest-nightfall.png
+  - screenshots/lakefront-nightfall.png
+  - screenshots/house-sunset.png
+  - screenshots/skyline-storm.png
+  - screenshots/grove-rainbow.png
+  - screenshots/skyline-night.png
+  - screenshots/grove-autumn.png
+  - screenshots/house-summer.png
+  - screenshots/lakefront-fireworks.png
+  - screenshots/forest-winter-night.png
 back_screenshots:
   - screenshots/back-forecast.png
   - screenshots/back-report.png
