@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/jsonMartin/busymon.git
-    commit_sha: '39925578716435b618c5f0ab8469dd3784eaf827'
+    commit_sha: 'f897cdfe23a0f07ad5c2c706e32c48ef124237fc'
     subdir: bar
 category: dev-monitoring
 short_description: Watch live Mac CPU, GPU, memory, power, temperatures and more on your BUSY Bar.
@@ -24,7 +24,7 @@ controls:
   ok: Press OK to leave the demo for the NO MAC screen. Press again to return to the demo.
   back: Press Back to exit BusyMon. It reopens on the same page.
 changelog: |
-  Set an optional alert for sustained high CPU use or critical memory pressure, even when the metric is off screen. Choose an LED cue alone or add a short chime. RAM pressure history shows how memory use and pressure change together. Three- and four-column pages now center the tiles. The Mac companion adds a setup check for troubleshooting USB connections.
+  Hide idle CPU, GPU, RAM, Network or SSD widgets to give active readings more space. Choose a preset or set your own thresholds. All widgets stay visible by default. Readings stay on screen as columns resize, and polling continues after an alert times out.
 screenshots:
   - screenshots/1.png
   - screenshots/11.png
