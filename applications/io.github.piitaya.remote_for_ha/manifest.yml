@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/piitaya/busy-bar-remote-for-ha.git
-    commit_sha: cfbacc0c7f9fbd327f56a61d4349266fd79949cb
+    commit_sha: 5e4b6a3bb9e8f46f4d4e185e6ff996e886a8f0fc
 category: smart-home
 short_description: Control the Home Assistant devices you use every day with the wheel of your BUSY Bar.
 description: |-
@@ -21,7 +21,10 @@ description: |-
   The app needs firmware 1.4.1 or later and only talks to your Home Assistant on your local network. It's in English and French.
 
   Remote for HA is an independent app, not affiliated with or endorsed by Home Assistant or the Open Home Foundation. Open source (MIT).
-changelog: First release.
+changelog: |-
+  - The app no longer stays stuck on the Loading screen after a notification.
+  - A value you set no longer jumps back while the device takes a moment to report it to Home Assistant.
+  - While browsing, the bar at the bottom shows where you are in the list. The level is still written at the top right, and the level bar is still there when adjusting.
 screenshots:
   - screenshots/front-1.png
   - screenshots/front-2.png
