@@ -2,9 +2,9 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/subjektz3ro/skystrip.git
-    commit_sha: 93d65f395aba4b92150113816db5e9491bcf4f33 # v1.2.1, listing updated
+    commit_sha: 2eeea951f5f234a949af2d32ba6de58c49e3130c # v1.2.1, listing updated
 category: info-feeds
-short_description: "A window onto your weather: one pixel-art scene that changes with the hour, the season and the sky outside."
+short_description: "The weather as a living picture: read the rain, wind, cloud, snow and light straight from the scene."
 description: "@DESCRIPTION.md"
 changelog: |
   SkyStrip is now WeatherStrip, with a new logo.
