@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/lades/Barroque.git
-    commit_sha: 1861002214e3ccb73bb7b936f3122e1ff491022f  # v1.3.1
+    commit_sha: 83a0dc315ba380082b20950cc3809f9e7529a917  # v1.3.1, screenshots of 1.3.1
 
 category: art
 
