@@ -2,13 +2,14 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/pmcevasco/busybar-glucose.git
-    commit_sha: e66796ce28f4d4179ca7ef42c659f2d6761ff7c1  # v1.0.0
+    commit_sha: 1c97160192e1cc588fa99c2b365c5aed7d1db719  # v1.1.0
 category: utilities
 short_description: FreeStyle Libre glucose readings with trend and graph. Unofficial, not a medical device.
 description: |
   Shows your FreeStyle Libre glucose on BUSY Bar, using your LibreLinkUp account: current value, trend arrow and a graph of the last 1, 3, 6 or 12 hours.
 
-  - Green in range, red low, amber high, with your own limits
+  - Green in range, red low, amber high, with your own limits marked on the graph
+  - OK / LOW / HIGH label and the days left on your sensor
   - Old readings turn grey after 7 minutes and become --- after 15
   - mg/dL or mmol/L, English or Spanish
 
@@ -21,7 +22,7 @@ controls:
   encoder: "Turn: change the graph hours"
   ok: Refresh now
   back: Quit the app
-changelog: First release.
+changelog: "Range label (OK / LOW / HIGH), range limits on the graph, days left on the sensor, and a sensor length setting."
 screenshots:
   - screenshots/front-1.png
 back_screenshots:
