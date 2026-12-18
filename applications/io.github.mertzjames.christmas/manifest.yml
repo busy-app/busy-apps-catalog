@@ -1,0 +1,20 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/mertzjames/busybartools.git
+    commit_sha: 2241bea8b4ef6545637d64877a25cb36460e3ec1  # 1.1.0
+    subdir: apps/christmas-day/app
+category: clocks
+short_description: "Christmas scenes with a festive clock and date between them"
+description: "@CATALOG.md"
+changelog: |
+  First version in the BUSY Apps Catalog, under the new app ID io.github.mertzjames.christmas.
+
+  - A Clock setting (Apps → Christmas Day → Setup) shows the time in 24-hour form (the default) or 12-hour form.
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
+  - screenshots/4.png
+  - screenshots/5.png
+  - screenshots/6.png
