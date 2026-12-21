@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/Anosys-AI/anosys-apps.git
-    commit_sha: c16d823e866990b2c1a3c905a64f3beb5b711edf  # busy-bar-visitors-v0.3.3
+    commit_sha: 663bc5756d6efc52a08f7fa9da2452aaaa7dae99  # busy-bar-visitors-v0.4.0
     subdir: busy-bar/visitors
 
 category: dev-monitoring
@@ -21,10 +21,12 @@ description: |
 
   ## What you see
   - **Humans and bots today**, counted since midnight, with the total in big digits
-  - **Each new visitor**: their city and the page they opened, with a short beep
+  - **Each new visitor**: their country's flag, city and the page they opened, with a short beep
+  - **Today by hour** as a bar chart, with an arrow showing if you're ahead of yesterday
+  - **A small celebration** at 100, 500, 1k visits and on your best day
   - **The last 100 visits**, one turn of the wheel away
-  - **Per-domain breakdown** with the share of humans vs bots, on the Start button
-  - Six colour skins, and a big-clock layout for quieter sites
+  - **Per-domain breakdown** with the share of humans vs bots, after the chart
+  - Thirteen colour skins, or Auto to change them with the time of day, and a big-clock layout for quieter sites
 
   ## Set up in five minutes
   1. Create a free account at [console.anosys.ai](https://console.anosys.ai) and an MCP key under *My Profile > MCP Keys*.
@@ -38,27 +40,30 @@ description: |
   Questions: support@anosys.ai. Privacy: https://anosys.ai/legal.html
 
 controls:
-  start: "Today per domain: its name, then humans and bots with their shares. Press again to go back."
+  start: "Today by hour as a chart, then per domain: its name, then humans and bots with their shares. Press again to go back."
   encoder: "Turn left to step back through today's last 100 visits, right to come forward."
   ok: "While browsing visits: show that visit in full (pages, place, network)."
   back: "One step out. From the live view it closes the app."
 
 changelog: |
-  Works with BUSY Bar firmware 1.6.2: the loading screen shows again. Firmware 1.6.2 rejects a screen update when two
-  of its parts share a name, and the loading screen used the same name for the logo on both displays.
+  New: today by hour as a bar chart, and an arrow comparing today with yesterday at this time. A short celebration at
+  100, 500, 1k visits and on your best day. Country flags on visitor cards. Every skin has a new gradient look, with
+  seven more skins and Auto, which follows the time of day. Forest is the new default; the skin you chose stays.
+  Fixed: no more Loading message between screens, and no overlapping text when the app starts.
 
 screenshots:
   - catalog/screenshots/live-total.png
+  - catalog/screenshots/chart.png
   - catalog/screenshots/live-clock.png
   - catalog/screenshots/card.png
   - catalog/screenshots/browse.png
   - catalog/screenshots/summary-numbers.png
-  - catalog/screenshots/skin-aurora.png
+  - catalog/screenshots/skin-galaxy.png
+  - catalog/screenshots/skin-neon.png
   - catalog/screenshots/skin-sunset.png
-  - catalog/screenshots/skin-ocean.png
-  - catalog/screenshots/skin-amber.png
-  - catalog/screenshots/skin-mono.png
+  - catalog/screenshots/skin-classic.png
 
 back_screenshots:
+  - catalog/screenshots/back-chart.png
   - catalog/screenshots/back-visit.png
   - catalog/screenshots/back-summary.png
