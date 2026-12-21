@@ -21,6 +21,12 @@ description: |
   Test your reflexes and timing skills with this simple timer stop game. Try to stop the timer as close to 10 seconds as possible!
   You can also customize the timer duration. Challenge your friends and see who can get the closest to 10 seconds!
 
+# Controls
+controls:
+  start: Start, stop, or replay the timer.
+  ok: Start, stop, or replay the timer.
+  back: Exit the app.
+
 # What's new in this version. Markdown is supported (required)
 changelog: |
   Initial Release
