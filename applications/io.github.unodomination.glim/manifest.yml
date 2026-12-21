@@ -2,12 +2,12 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/UnoDomination/glim.git
-    commit_sha: 40c5ce80b20aac7d66c445fcd73d0338bce807e8  # v1.0.0
+    commit_sha: 250ebf27aa15294329a44413637209ffce96c016  # v1.0.0
     subdir: app
 
 category: games
 
-short_description: An AI desk pet that runs on the bar, offline. Talk, play 20 questions, focus, track habits. 26 things to do.
+short_description: A desk pet with a local LLM running on the bar itself. No cloud, works offline. Chat, games, focus and habits.
 
 description: "@CATALOG.md"
 
@@ -18,7 +18,7 @@ controls:
   back: "Say no: it will do that less. In games: no. Hold to leave."
 
 changelog: |
-  First version: an offline AI pet with 48 topics, seven games, focus and habit tools, 16 backgrounds and three colors.
+  First version: a pet with a local LLM that runs on the bar itself, offline. It talks about 48 topics and has seven games, focus and habit tools, 16 backgrounds and three colors.
 
 screenshots:
   - screenshots/1-20-questions.png
