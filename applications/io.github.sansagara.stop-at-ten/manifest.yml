@@ -1,0 +1,35 @@
+sourcecode:
+  type: git
+  location:
+    # Your app's public GitHub repository (required)
+    origin: https://github.com/sansagara/busy-stop-at-ten.git
+
+    # Full 40-character commit SHA, not a tag or branch (required)
+    commit_sha: f37bec8f9e671bf7a06666fd4a84edc316b80812  # v1.0.0
+
+    # App folder, if the app isn't in the repository root (optional)
+    # subdir: <folder>
+
+# One ID from the category list (required)
+category: games
+
+# One line of plain text for the app card (required)
+short_description: A simple timer stop game.
+
+# Text for the app page. Markdown is supported (required)
+description: |
+  Test your reflexes and timing skills with this simple timer stop game. Try to stop the timer as close to 10 seconds as possible!
+  You can also customize the timer duration. Challenge your friends and see who can get the closest to 10 seconds!
+
+# What's new in this version. Markdown is supported (required)
+changelog: |
+  Initial Release
+
+# Front screen screenshots. The first one is the app card cover (required)
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+
+# Back screen screenshots (optional)
+# back_screenshots:
