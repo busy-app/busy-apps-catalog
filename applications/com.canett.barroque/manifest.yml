@@ -2,11 +2,11 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/lades/Barroque.git
-    commit_sha: 077bb131e4300cf0a26800c046b3a3dd3565527c  # v1.2.0
+    commit_sha: 83a0dc315ba380082b20950cc3809f9e7529a917  # v1.3.1, screenshots of 1.3.1
 
 category: art
 
-short_description: "The museum of modest art: 89 masterpieces in 72x16 pixels, between notices about bins, weather and birthdays."
+short_description: "The museum of modest art: 88 masterpieces toured on 72x16 pixels, between notices about bins, weather and birthdays."
 
 description: "@CATALOG.md"
 
@@ -16,7 +16,7 @@ controls:
   ok: "Press: done, during a reminder; otherwise next. Hold: what is coming up, and how weather and Home Assistant are doing."
   back: "Press: skip the current message. On the gallery, press twice to leave the app."
 
-changelog: "Room 7, the night shift: Devil Eyes, Eyes in the Woods and Lights Out, three animated works that hang only between sunset and sunrise, when one work in three is theirs. A second Mona Lisa, up close: the smile comes and goes. Texts in English, French, German and Spanish."
+changelog: "Guided tours: most works are now shown from a free reproduction of the original, the whole first, then detail after detail (the Mona Lisa from her eyes to her hands), the camera easing from one to the next and the tones kept close to the contrast of the original. Muybridge's horse gallops across his plate again, photograph after photograph. The hand-drawn close-up of the Mona Lisa is retired: 88 works. And a new app icon: the Mona Lisa in a gilded frame."
 
 screenshots:
   - screenshots/front-1.png
