@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/UnoDomination/glim.git
-    commit_sha: 250ebf27aa15294329a44413637209ffce96c016  # v1.0.0
+    commit_sha: 54caba0007e9ce947ab27b10cbad3f2cca28769e  # v1.0.0
     subdir: app
 
 category: games
@@ -18,21 +18,22 @@ controls:
   back: "Say no: it will do that less. In games: no. Hold to leave."
 
 changelog: |
-  First version: a pet with a local LLM that runs on the bar itself, offline. It talks about 48 topics and has seven games, focus and habit tools, 16 backgrounds and three colors.
+  First version: a pet with a local LLM that runs on the bar itself, offline. It talks about 48 topics, speaks up by itself about the weather and the hour, and writes excuses, fortunes and commit messages. Seven games, focus and habit tools, seven full-size signs, 14 outfits, 16 backgrounds and three colors.
 
 screenshots:
-  - screenshots/1-20-questions.png
+  - screenshots/10-hot-day.png
   - screenshots/2-talk.png
+  - screenshots/11-sign.png
+  - screenshots/12-late.png
+  - screenshots/13-rain.png
+  - screenshots/14-commit-message.png
+  - screenshots/1-20-questions.png
   - screenshots/3-mind-reader.png
   - screenshots/4-focus.png
-  - screenshots/5-decide.png
-  - screenshots/6-meeting-cost.png
-  - screenshots/7-forest.png
   - screenshots/8-sakura.png
-  - screenshots/9-hatch.png
 
 back_screenshots:
-  - screenshots/back-2-voice.png
+  - screenshots/back-5-late.png
+  - screenshots/back-6-write-me.png
   - screenshots/back-4-20-questions.png
-  - screenshots/back-3-menu.png
   - screenshots/back-1-brain.png
