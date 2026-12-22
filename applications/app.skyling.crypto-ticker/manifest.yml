@@ -1,0 +1,56 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Skyling-ux/crypto-ticker.git
+    commit_sha: 7d977f69b1a45c28e8e74fd5bd1df50f4bcd9399
+
+category: info-feeds
+
+short_description: Live Bitcoin price in big digits with a day colour, level effects, fireworks at 100,000, all-time-high and spike alerts.
+
+description: |-
+  ## What you see
+
+  - The Bitcoin price in big digits, in US dollars or euros, beside a small coin and a currency mark. Six-digit prices keep every digit.
+  - A day colour behind the price: green on a rising day, red on a falling one. Every move sends a short pulse out of the coin and colours the digits that changed.
+  - Three looks: **Big price**, **Big price and candles** with a candle strip and the 24 h change as a signed percentage, and **Classic**, the screen of the first release.
+  - Instead of the price the app can show sats per dollar or Moscow time.
+
+  ## Effects
+
+  - A full-screen effect when the price crosses a round level, up or down, with a sound at every 10,000.
+  - Fireworks at 100,000.
+  - A new all-time high and a new bear-market low each have their own film and sound. The app works out both values itself from the exchange's candles.
+  - A spike alert when the price moves fast within five minutes, with a small bolt that stays for half an hour.
+  - A price alert at a price of your choice.
+  - The status light can blink with an effect.
+
+  ## Settings
+
+  - Look, unit, currency and number format: 45.000, 45,000 or 45000.
+  - Day colour off, subtle or strong; pulse and tick animation.
+  - Which levels start an effect, the spike threshold, sounds off, rare or at every level, and quiet hours without sound, light or effects.
+  - Price source, how often the price is fetched, and the span of a candle.
+  - A demo mode that plays every effect with made-up prices, marked DEMO on the screen.
+  - Changes apply within a few seconds, without restarting the app.
+
+  ## Data
+
+  Public market data from Binance, no account or key needed. Where Binance cannot be reached, the app switches to Bitstamp automatically. The US dollar price on Binance is the price in USDT. The app is not affiliated with either exchange, and what it shows is not investment advice.
+
+  This is the successor of BTC Ticker under a new name. Bitcoin leads; more coins are planned for a later version. For a price every second there is a small optional companion script for your computer in the repository.
+
+controls:
+  ok: Fetch the price now and show the details for 8 seconds
+  back: Quit the app
+
+changelog: |-
+  First release as Crypto Ticker (it was BTC Ticker 1.0.0): two new looks with big digits, day colour and pulse, level effects with sound, fireworks at 100,000, all-time-high, bear-market-low and spike alerts, a price alert, sats and Moscow time, quiet hours and a demo mode.
+
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
