@@ -2,11 +2,11 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/HAIRFORCEONEE/busybar-nowblock.git
-    commit_sha: 64ecb534e2475054e9875ba11dcbb05d5147892e
+    commit_sha: 43aaf5cb7a0886f962fea729b573e46964b6383c
 category: productivity
 short_description: "A focus timer for your Notion to-do list: work through your day one task at a time, and see how long things really take."
 description: "@CATALOG.md"
-changelog: "1.0.1: a clearer description and a How to use guide for each button. No changes to the app itself."
+changelog: "1.1.0: two timers. On the left, your task's estimate counts down, then counts up the time over it in red. Bottom right, a small pomodoro timer with a bar; hold OK to switch it between 25/5, 50/10 and off. Opening the app never starts or resumes a task. New step-by-step setup and how-to-use guide. Now Block is now called HyperFocus for Notion."
 screenshots:
   - screenshots/front-1.png
   - screenshots/front-2.png
@@ -18,5 +18,5 @@ back_screenshots:
 controls:
   start: "Start the next task. While working, pause and carry on; hold to refresh from Notion."
   encoder: "Look through today's tasks. One step past the last shows your day: real time against your estimates."
-  ok: "Mark the task done in Notion. Press again right away to undo."
+  ok: "Mark the task done in Notion. Press again right away to undo. Hold to switch pomodoro rounds: 25/5, 50/10 or off."
   back: "Leave browsing, or close the app."
