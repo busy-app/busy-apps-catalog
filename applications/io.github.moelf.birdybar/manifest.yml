@@ -1,0 +1,25 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Moelf/BirdyBar.git
+    commit_sha: 3b2aba5340dbcfb565b643eb6f70e15a0524198c
+category: info-feeds
+short_description: See nearby notable birds and eBird sightings that match your keyword.
+description: |
+  BirdyBar displays recent eBird sightings for a radius around your chosen location.
+  It shows notable reports and species whose common names match a keyword such as Owl.
+
+  Enter your eBird API key in the app settings. BirdyBar can estimate the search
+  area from the bar's internet connection. You can also select a city or enter
+  coordinates directly, then adjust the radius and lookback period.
+
+  [Privacy policy](https://github.com/Moelf/BirdyBar/blob/main/PRIVACY.md)
+controls:
+  encoder: Turn the wheel to browse sightings.
+  ok: Refresh alerts and apply saved settings.
+  back: Exit BirdyBar.
+changelog: |
+  Adds automatic location, a city picker, and pixel bird icons for both displays.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
