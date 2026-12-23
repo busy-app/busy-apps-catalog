@@ -1,0 +1,38 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Thymotep/busybar-paris-next-transit.git
+    commit_sha: "a4018bbac86ca6b76ac97a7050594e2d23681a67"  # v1.0.0
+category: info-feeds
+short_description: "The next Paris bus, metro or RER you can actually catch, given your walking time to the stop."
+description: |
+  **Next Transit** shows the next departures you can still catch in Paris and Île-de-France, and tells you when to leave. Times are real-time, from Île-de-France Mobilités (PRIM).
+
+  It needs Wi-Fi and a free PRIM API key from [prim.iledefrance-mobilites.fr](https://prim.iledefrance-mobilites.fr). The key is stored on your BUSY Bar and sent only to PRIM.
+
+  ## Features
+
+  - **Only what you can catch:** departures you cannot reach in time are hidden, using your own walking time.
+  - **Up to 8 lines:** bus, metro, RER and more, each with its stop, destinations and color.
+  - **One or two lines per screen**, with automatic rotation.
+  - **Honest times:** scheduled times are marked with "~", and old data is never shown as live.
+  - **Quota-friendly:** active hours, with a black screen outside them, and a daily request limit.
+  - **French or English.**
+
+  ## Setup
+
+  Enter your PRIM key and your lines in the app settings. The setup helper in the source repository finds line and stop IDs by name and fills them in over USB.
+
+  This is an independent app, not affiliated with Île-de-France Mobilités or RATP.
+controls:
+  start: "Refresh now, at most every 15 seconds"
+  encoder: "Turn: previous or next line. Pauses the rotation for 20 seconds"
+  ok: "Switch between the next and the following departure"
+  back: "Quit the app"
+changelog: |
+  First release: real-time departures you can catch, up to 8 lines, in French or English.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
