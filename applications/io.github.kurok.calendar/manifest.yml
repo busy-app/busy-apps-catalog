@@ -1,0 +1,24 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/kurok/busybar-calendar.git
+    commit_sha: "b815ba6ab75df9f90ae1e737c2dafd4a94bafafd"
+    subdir: app
+category: productivity
+short_description: See CalDAV and ICS meeting reminders on BUSY Bar from a Python companion on your computer.
+description: |
+  See a countdown before your next meeting and a BUSY indicator while it runs.
+  The Python companion runs on your computer, reads CalDAV calendars or ICS
+  feeds (including iCloud, Fastmail, Nextcloud and Outlook calendar links),
+  and sends the display to your BUSY Bar over your trusted local network.
+
+  With both app settings blank, it shows a sample schedule. It does not
+  connect to or read a calendar until you configure one.
+
+  [Setup](https://github.com/kurok/busybar-calendar#native-busy-bar-app) · [Privacy](https://github.com/kurok/busybar-calendar/blob/main/PRIVACY.md)
+changelog: First catalog release with meeting reminders and live countdowns.
+controls:
+  back: Exit the app.
+screenshots:
+  - "screenshots/front-1.png"
+  - screenshots/front-2.png
