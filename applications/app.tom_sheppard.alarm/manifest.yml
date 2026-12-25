@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/tjsheppard/alarm.git
-    commit_sha: 491c9f387bde9591eb3b0596dca86dd387fbd741
+    commit_sha: 23e30ef573ffcb774d97cf85d3cb2f1211ab01ff
 category: clocks
 short_description: A calm bedside alarm clock with live weather, sunrise and sunset, and 18 sounds.
 description: |-
