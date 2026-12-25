@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/tjsheppard/alarm.git
-    commit_sha: 4977e1fbeea9ecb9c347a7ee00224592b88a621f
+    commit_sha: 491c9f387bde9591eb3b0596dca86dd387fbd741
 category: clocks
 short_description: A calm bedside alarm clock with live weather, sunrise and sunset, and 18 sounds.
 description: |-
@@ -52,7 +52,7 @@ description: |-
   - **Keep the app open overnight.** The alarm only rings while Alarm is running. If the bar restarts or loses power, open the app and turn the alarm on again.
   - **Check your volume.** The alarm plays at the volume your bar is set to.
   - **It stops by itself** after 10 minutes if nobody answers.
-  - **The weather needs the internet,** and so does finding your city the first time. Both come from [Open-Meteo](https://open-meteo.com), which receives your approximate location. Your alarm rings with or without it.
+  - **The weather needs Wi-Fi.** Connect your bar to it; a phone on Bluetooth isn't enough. It comes from [Open-Meteo](https://open-meteo.com), which receives your approximate location. Your alarm, sunrise and sunset work without it.
 
   The alarm sounds are from the Android Open Source Project, under the Apache License 2.0.
 changelog: First release.
