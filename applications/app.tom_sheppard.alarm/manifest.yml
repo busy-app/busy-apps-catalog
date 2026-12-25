@@ -1,0 +1,80 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/tjsheppard/alarm.git
+    commit_sha: 4977e1fbeea9ecb9c347a7ee00224592b88a621f
+category: clocks
+short_description: A calm bedside alarm clock with live weather, sunrise and sunset, and 18 sounds.
+description: |-
+  # A calm alarm clock for your bedside
+
+  Alarm turns your BUSY Bar into a clock you'll want next to your bed. Set your alarm with the wheel, and the screen settles down to just the time, in a warm amber that's easy on the eyes in the dark.
+
+  Want more than the time? Put the weather outside your window behind the clock, or watch the sun come up on screen as it rises for real.
+
+  ## What you get
+
+  - **Quick to set:** turn the wheel to pick a time. Spin faster for bigger steps.
+  - **18 alarm sounds:** listen to each one on the bar before you choose.
+  - **Easy snooze:** 9 minutes, or anything from 1 to 30.
+  - **Live weather:** 13 animated scenes, from clear skies to thunderstorms, as bold or as faint as you like.
+  - **Sunrise and sunset:** see the next one before your alarm, moving in real time.
+  - **Made for sleeping:** scenes move for a few seconds, then stay still.
+  - **Your brightness:** turn the screen up or down from the wheel. It goes back to normal when the alarm is off.
+  - **24-hour or AM/PM, Celsius or Fahrenheit:** your choice.
+
+  ## How to use it
+
+  1. Turn the wheel to set the time.
+  2. Press **OK** or **Start** to turn the alarm on.
+  3. When it rings, press **OK** to snooze, or **Start** or **Back** to stop it.
+
+  To cancel an alarm before it rings, press **Back**.
+
+  ## Choose what you see
+
+  With the alarm on, turn the wheel to show the time on its own, or next to your alarm, the temperature, or the next sunrise or sunset. Alarm remembers the one you leave it on.
+
+  Press **OK** and the wheel fades the background in and out. Press **OK** again and it changes the brightness, and turning past 100% sets it to Auto. You see each change on the clock itself, and the wheel goes back to normal after 5 seconds.
+
+  ## Change your sound
+
+  Hold **OK** on the screen where you set the time, then turn the wheel to listen. You can also pick one sound for good in the app's **Setup**.
+
+  ## Settings
+
+  Open **Setup** in the app's menu to change the clock style, weather, snooze, alarm sound, and the thin line that fills up as your alarm gets closer.
+
+  Alarm uses the main city of your bar's time zone for the weather and the sun. To choose your own city, open your bar's web page.
+
+  ## Good to know
+
+  - **Keep the app open overnight.** The alarm only rings while Alarm is running. If the bar restarts or loses power, open the app and turn the alarm on again.
+  - **Check your volume.** The alarm plays at the volume your bar is set to.
+  - **It stops by itself** after 10 minutes if nobody answers.
+  - **The weather needs the internet,** and so does finding your city the first time. Both come from [Open-Meteo](https://open-meteo.com), which receives your approximate location. Your alarm rings with or without it.
+
+  The alarm sounds are from the Android Open Source Project, under the Apache License 2.0.
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+  - screenshots/front-7.png
+  - screenshots/front-8.png
+  - screenshots/front-9.png
+  - screenshots/front-10.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
+  - screenshots/back-5.png
+  - screenshots/back-6.png
+  - screenshots/back-7.png
+  - screenshots/back-8.png
+  - screenshots/back-9.png
+  - screenshots/back-10.png
