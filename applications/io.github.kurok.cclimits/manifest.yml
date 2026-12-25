@@ -1,0 +1,24 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/kurok/busybar-cclimits.git
+    commit_sha: "2aace969262c55b148e93f6a9db49cc8b6a42e24"
+    subdir: app
+category: dev-monitoring
+short_description: See Claude Code usage and reset times on BUSY Bar from a Python companion.
+description: |
+  See your five-hour and weekly usage in two rows with the time until the next reset.
+  The Python companion runs on your computer and receives usage data only from
+  Claude Code's status line, then sends the display to your BUSY Bar over your
+  trusted local network. It does not call Anthropic's usage API.
+
+  Leave both app settings blank to preview sample limits. Once configured, the app shows No usage until the first status line update.
+
+  [Setup](https://github.com/kurok/busybar-cclimits#native-busy-bar-app) · [Privacy](https://github.com/kurok/busybar-cclimits/blob/main/PRIVACY.md)
+
+  This independent project is unaffiliated with Anthropic.
+changelog: First catalog release with usage bars and a reset countdown.
+controls:
+  back: Exit the app.
+screenshots:
+  - "screenshots/front-1.png"
