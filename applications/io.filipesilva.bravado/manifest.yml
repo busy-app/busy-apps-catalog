@@ -1,0 +1,50 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/filipesilva/busybar-bravado.git
+    commit_sha: e40a9d643631ab0e4782df51f09b53dd3d7cb47b  # 1.0.0
+category: games
+short_description: Animations and sounds for your Netrunner runs. Break ice, breach servers and steal agendas with the buttons.
+description: |-
+  Put the BUSY Bar next to the table and follow your game of Netrunner with its buttons: run, meet the ice, break its subroutines or let them fire, breach the server, and steal the agenda. The whole pub knows how it went.
+
+  The animations and sounds are based on the cards: Sure Gamble, Hedge Fund, Bravado, Archer, Revolver, Brân 1.0, Propeller, Attini, Buzzsaw and more.
+
+  ## A run
+
+  1. Press **Start** to run.
+  2. Turn the wheel to a barrier, sentry or code gate.
+  3. Press **Start** for each subroutine that you break, and **OK** for each one that fires.
+  4. Turn back to the run. Press **Start** to breach, or **OK** to jack out.
+  5. In the breach, press **OK** to steal an agenda, or **Start** to end the run.
+
+  ## Moments
+
+  While no run is on, turn the wheel to Deep Dive, Myōshu or Byte!, and press **Start** at the right time.
+
+  ## Settings
+
+  - **Sound** and **music:** on or off.
+  - **Idle runner:** Sure Gamble, Loup or random.
+  - **Idle corp:** Hedge Fund, AU Co. or random.
+
+  Change them on the bar or in the web interface. Bravado runs offline.
+
+  This is a fan project. It is not made or endorsed by Null Signal Games or Fantasy Flight Games. Credits, source code and animated previews: [github.com/filipesilva/busybar-bravado](https://github.com/filipesilva/busybar-bravado)
+controls:
+  start: "The good case. At rest: run. In a run: breach. On ice: break a subroutine, one for each press."
+  encoder: "At rest: runner, corp or a moment. In a run: barrier, sentry, code gate."
+  ok: "The bad case. In a run: jack out. On ice: a subroutine fires. At rest or in a breach: steal or score an agenda."
+  back: Quit the app.
+changelog: First release, with runs, breaches, three types of ice and their breakers, agendas, three moments, sounds and music for the run.
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
+  - screenshots/4.png
+  - screenshots/5.png
+  - screenshots/6.png
+  - screenshots/7.png
+  - screenshots/8.png
+  - screenshots/9.png
+  - screenshots/10.png
