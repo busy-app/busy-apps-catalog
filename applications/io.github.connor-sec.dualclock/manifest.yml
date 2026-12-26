@@ -2,18 +2,19 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/connor-sec/BusyBar-Dual-Clock.git
-    commit_sha: 6e3b63f40a4e3dc67cf44296d9fce5cced577e8e  # 1.0.0
+    commit_sha: 73a0a464158b0937de036cb8782c1a063ee1192b  # 1.1.0
 
 category: clocks
 
-short_description: Local time and UTC together, one line each, updated every second.
+short_description: Local time and UTC together, each with its date, updated every second.
 
 description: |
-  Your local time and UTC on the front display, one line each.
+  Your local time and UTC on the front display, one line each with the date.
 
-  - **LOC** is your local time, in white. It follows the time zone set on your BUSY Bar.
-  - **UTC** is Coordinated Universal Time, in green.
-  - Both show hours, minutes and seconds in 24-hour format.
+  - **Local time** is in white, labeled with your time zone, such as EST or JST. It follows the time zone set on your BUSY Bar, daylight saving time included.
+  - **UTC** is in green.
+  - Each line has its own date, since UTC is often a day ahead or behind.
+  - Hours, minutes and seconds in 24-hour format.
   - Works without Wi-Fi.
 
   There are no settings. Press **Back** to quit.
@@ -22,7 +23,7 @@ controls:
   back: Press to quit the app.
 
 changelog: |
-  First release.
+  First release in the catalog.
 
 screenshots:
   - screenshots/front-1.png
