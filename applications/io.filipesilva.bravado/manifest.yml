@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/filipesilva/busybar-bravado.git
-    commit_sha: e40a9d643631ab0e4782df51f09b53dd3d7cb47b  # 1.0.0
+    commit_sha: 0e4f52028d43e6b6d27599c155a7e6ea34c0a2f4  # 1.0.1
 category: games
 short_description: Animations and sounds for your Netrunner runs. Break ice, breach servers and steal agendas with the buttons.
 description: |-
