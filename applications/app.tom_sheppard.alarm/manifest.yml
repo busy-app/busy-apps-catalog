@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/tjsheppard/alarm.git
-    commit_sha: 23e30ef573ffcb774d97cf85d3cb2f1211ab01ff
+    commit_sha: af1cc1655b93b886bbc33fd7b66060ff4e94bad9
 category: clocks
 short_description: A calm bedside alarm clock with live weather, sunrise and sunset, and 18 sounds.
 description: |-
@@ -10,7 +10,7 @@ description: |-
 
   Alarm turns your BUSY Bar into a clock you'll want next to your bed. Set your alarm with the wheel, and the screen settles down to just the time, in a warm amber that's easy on the eyes in the dark.
 
-  Want more than the time? Put the weather outside your window behind the clock, or watch the sun come up on screen as it rises for real.
+  Want more than the time? Put the weather outside your window behind the clock, and when the sun really comes up, watch it rise on screen too.
 
   ## What you get
 
@@ -18,9 +18,10 @@ description: |-
   - **18 alarm sounds:** listen to each one on the bar before you choose.
   - **Easy snooze:** 9 minutes, or anything from 1 to 30.
   - **Live weather:** 13 animated scenes, from clear skies to thunderstorms, as bold or as faint as you like.
-  - **Sunrise and sunset:** see the next one before your alarm, moving in real time.
+  - **Sunrise and sunset:** see when the next one is before your alarm. While it happens, the sky behind the clock glows and the sun moves with it.
   - **Made for sleeping:** scenes move for a few seconds, then stay still.
-  - **Your brightness:** turn the screen up or down from the wheel. It goes back to normal when the alarm is off.
+  - **Your brightness:** turn the screen up or down from the wheel, or leave it on Auto. Alarm remembers it for next time, and your bar goes back to normal when the alarm is off.
+  - **Its own volume:** make the alarm as loud as you need. The rest of your bar stays as it was.
   - **24-hour or AM/PM, Celsius or Fahrenheit:** your choice.
 
   ## How to use it
@@ -35,22 +36,29 @@ description: |-
 
   With the alarm on, turn the wheel to show the time on its own, or next to your alarm, the temperature, or the next sunrise or sunset. Alarm remembers the one you leave it on.
 
-  Press **OK** and the wheel fades the background in and out. Press **OK** again and it changes the brightness, and turning past 100% sets it to Auto. You see each change on the clock itself, and the wheel goes back to normal after 5 seconds.
+  ## Quick settings
 
-  ## Change your sound
+  With the alarm on, press **OK** and turn the wheel to go through them. Press **OK** again to change the one you see.
 
-  Hold **OK** on the screen where you set the time, then turn the wheel to listen. You can also pick one sound for good in the app's **Setup**.
+  - **Brightness:** up to 100%, and then **Auto**.
+  - **Volume:** how loud your alarm is. Stop turning and you hear it.
+  - **Sound:** turn to the next one, and it plays.
+  - **Background:** fades from nothing to full color. The weather and the sky of a sunrise or sunset only show with it turned up.
+
+  Press **Back** when you're done, or just wait a few seconds. Alarm remembers all four.
 
   ## Settings
 
-  Open **Setup** in the app's menu to change the clock style, weather, snooze, alarm sound, and the thin line that fills up as your alarm gets closer.
+  Open **Setup** in the app's menu to switch to AM/PM, or change the weather, the snooze and the thin line that fills up as your alarm gets closer.
+
+  To change the sound before you turn the alarm on, hold **OK** on the screen where you set the time.
 
   Alarm uses the main city of your bar's time zone for the weather and the sun. To choose your own city, open your bar's web page.
 
   ## Good to know
 
   - **Keep the app open overnight.** The alarm only rings while Alarm is running. If the bar restarts or loses power, open the app and turn the alarm on again.
-  - **Check your volume.** The alarm plays at the volume your bar is set to.
+  - **Check your volume.** Until you set one for the alarm, it plays at the volume your bar is set to.
   - **It stops by itself** after 10 minutes if nobody answers.
   - **The weather needs Wi-Fi.** Connect your bar to it; a phone on Bluetooth isn't enough. It comes from [Open-Meteo](https://open-meteo.com), which receives your approximate location. Your alarm, sunrise and sunset work without it.
 
