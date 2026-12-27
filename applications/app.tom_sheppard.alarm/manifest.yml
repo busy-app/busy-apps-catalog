@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/tjsheppard/alarm.git
-    commit_sha: a96120812ed00edee9335fc2ab9609a739bbd87a
+    commit_sha: 1955e68a51c1f6b8f1f00c32e74e637845053469
 category: clocks
 short_description: A calm bedside alarm clock with a wake-up light, live weather and 18 sounds.
 description: |-
@@ -18,7 +18,7 @@ description: |-
 
   - **Quick to set:** turn the wheel to pick a time. Spin faster for bigger steps.
   - **Night light:** press **Start** to turn the light on or off. It goes out after 10 minutes.
-  - **18 alarm sounds:** listen to each one on the bar before you choose.
+  - **18 alarm sounds:** listen on the bar before you choose.
   - **Easy snooze:** 9 minutes, or anything from 1 to 30.
   - **Live weather:** 13 animated scenes, from clear skies to thunderstorms, as bold or as faint as you like.
   - **Sunrise and sunset:** see when the next one is before your alarm. While it happens, the sky behind the clock glows and the sun moves with it.
@@ -29,7 +29,7 @@ description: |-
 
   ## How to use it
 
-  1. Turn the wheel to set the time.
+  1. Turn the wheel to set the time. Next time, it's already there.
   2. Press **OK** or **Start** to turn the alarm on.
   3. When it rings, press **OK** to snooze, or **Start** or **Back** to stop it.
   4. The light glows for another 10 minutes. Press **Start** to turn it off sooner.
@@ -40,16 +40,16 @@ description: |-
 
   ## Choose what you see
 
-  With the alarm on, turn the wheel to show the time on its own, or next to your alarm, the temperature, or the next sunrise or sunset. Alarm remembers the one you leave it on.
+  With the alarm on, turn the wheel to show the time on its own, or next to your alarm, the temperature, or the next sunrise or sunset. Alarm remembers your choice.
 
   ## Quick settings
 
   With the alarm on, press **OK** and turn the wheel to go through them. Press **OK** again to change the one you see.
 
-  - **Brightness:** up to 100%, and then **Auto**.
-  - **Volume:** how loud your alarm is. Stop turning and you hear it.
+  - **Brightness:** turn it all the way down for **Auto**.
+  - **Volume:** how loud your alarm is. Stop turning to hear it.
   - **Sound:** turn to the next one, and it plays.
-  - **Background:** fades from nothing to full color. Overnight, the weather and the sky of a sunrise or sunset only show with it turned up.
+  - **Background:** the weather, or a sunrise or sunset, behind the clock. It starts at **Off**, so turn it up. You only get it when there's one to show.
 
   Press **Back** when you're done, or just wait a few seconds. Alarm remembers all four.
 
