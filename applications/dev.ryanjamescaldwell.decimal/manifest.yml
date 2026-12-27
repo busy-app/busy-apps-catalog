@@ -1,0 +1,32 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/RyanJamesCaldwell/busybar-marble-decimal.git
+    commit_sha: 26bd2608dbdb192ab98cab8766c01cc86636e308
+category: clocks
+short_description: Watch a decimal marble clock count minutes, tens and hours in a tiny animated mechanism.
+description: 'Read the time at a glance: teal marbles are single minutes, amber marbles are tens, and
+  steel marbles on the bottom rail are hours. At 08:47, the rails hold eight hours, four tens and seven
+  ones. The digital dial stays readable during movement. The hour rail repeats every 12 hours even when
+  the digital display uses 24-hour time.
+
+
+  Watch each new marble ride the lift, the ten-minute carry and the hour reset. The wheel plays the noon
+  or one-o’clock cascade and steps through time. The rear display shows live time and labeled rail counts
+  throughout the demos. The clock runs silently and offline, without an account, telemetry, or companion
+  application.'
+controls:
+  start: Press to return to the live clock.
+  encoder: Turn up for noon or down for the hour reset. Turn again to step a minute in either direction.
+  ok: Press for the guide. Hold to switch between 12- and 24-hour time.
+  back: Press to exit.
+changelog: First release.
+screenshots:
+- screenshots/catalog/front-1.png
+- screenshots/catalog/front-2.png
+- screenshots/catalog/front-3.png
+- screenshots/catalog/front-4.png
+back_screenshots:
+- screenshots/catalog/back-1.png
+- screenshots/catalog/back-2.png
+- screenshots/catalog/back-3.png
