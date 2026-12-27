@@ -1,0 +1,25 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/AtlasHomesGroup/busy-app.git
+    commit_sha: ebc9655e91aba177019b0c6fc326856a06c66d0f
+
+category: info-feeds
+
+short_description: Clock, weather, rain chart, crypto and stock prices that take turns on one display.
+
+description: "@CATALOG.md"
+
+controls:
+  encoder: Turn to the next or previous screen
+  ok: Hold the current screen. Press again to let the screens take turns
+  start: Hold the current screen. Press again to let the screens take turns
+  back: Quit
+
+changelog: "First release: clock, weather, a rain chart for the next 12 hours, up to three coins and up to four stocks."
+
+screenshots:
+  - screenshots/clock.png
+  - screenshots/weather.png
+  - screenshots/rain.png
+  - screenshots/bitcoin.png
