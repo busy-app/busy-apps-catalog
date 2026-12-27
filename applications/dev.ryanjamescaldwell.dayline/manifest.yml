@@ -1,0 +1,30 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/RyanJamesCaldwell/dayline-busybar.git
+    commit_sha: e2cd32fc8a2b1794d8cab615e4ce190c2c0da86d
+category: clocks
+short_description: Follow sunlight across Earth and turn the wheel to find shared working hours in two cities.
+description: |
+  See where the Sun is overhead, trace twilight across the continents and watch cities light up after dark.
+
+  Choose two of 21 cities in Setup. Turn the wheel in 15-minute steps up to a day either way. Press OK to swap cities, Start to return to live time or Back to exit.
+
+  The rear shows local time, the Sun's elevation and whether both cities are within weekday working hours from 09:00 to 17:00. The map uses public-domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) land polygons.
+
+  Runs offline using the device clock. Local time rules cover 2020–2035 UTC. Outside that range both clocks use UTC and work status is unavailable. No account, network service or personal-data transmission.
+controls:
+  encoder: Move time 15 minutes forward or backward per click. Offset stops at 24 hours in either direction.
+  ok: Swap the two cities without changing the displayed instant.
+  start: Return to live time while keeping the selected city.
+  back: Exit Dayline and release its timer and listener.
+changelog: |
+  First release.
+screenshots:
+  - screenshots/release/front-1.png
+  - screenshots/release/front-2.png
+  - screenshots/release/front-3.png
+back_screenshots:
+  - screenshots/release/back-1.png
+  - screenshots/release/back-2.png
+  - screenshots/release/back-3.png
