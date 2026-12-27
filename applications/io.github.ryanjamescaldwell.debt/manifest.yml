@@ -1,0 +1,35 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/RyanJamesCaldwell/busybar-us-debt-clock.git
+    commit_sha: 3fe7c3de27536e75aed64b0943108fd9d8d7afa2  # v1.0.0
+category: info-feeds
+short_description: Follow published US debt totals, daily changes and a 30-day chart from Treasury Fiscal Data.
+description: |
+  See the US national debt at a glance. The counter rolls only when a different total arrives.
+  The rear shows exact cents, the record date and the last successful check in UTC.
+
+  Browse changes, the public and intragovernmental shares, and dated history.
+  Missing days stay blank on the chart. A saved record remains available offline.
+
+  Treasury normally reports the preceding business day. The app makes no estimates.
+  Independent project with no government affiliation. No key, account or telemetry.
+controls:
+  encoder: Change views or browse the selected history record.
+  ok: Toggle details or enter and leave history browsing.
+  start: Check Treasury again, limited to once per five minutes.
+  back: Exit the app.
+changelog: |
+  First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
+  - screenshots/back-3.png
+  - screenshots/back-4.png
+  - screenshots/back-5.png
