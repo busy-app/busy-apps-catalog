@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/kurok/busybar-cclimits.git
-    commit_sha: "2aace969262c55b148e93f6a9db49cc8b6a42e24"
+    commit_sha: "6c321c449b1c072a40ddecc3b4c940e9886560a5"
     subdir: app
 category: dev-monitoring
 short_description: See Claude Code usage and reset times on BUSY Bar from a Python companion.
