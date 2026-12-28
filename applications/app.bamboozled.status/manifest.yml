@@ -1,0 +1,41 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/theendlessgamer3-boop/bamboozled.git
+    commit_sha: 886cc902ff405ffeaa9d2819af5aa5c1243d1d1c
+    subdir: app
+category: utilities
+short_description: Bambu Lab print status with a panda. Needs the free Bamboozled Link app on your Windows PC.
+description: |-
+  ## You also need the free PC app
+
+  The bar can't talk to the printer by itself. **[Download Bamboozled Link](https://github.com/theendlessgamer3-boop/bamboozled/releases/latest)**, a small free app for your Windows computer, then follow the [setup guide](https://github.com/theendlessgamer3-boop/bamboozled/blob/main/docs/SETUP.md). It takes about five minutes. The computer has to be on, and on the same network as the printer.
+
+  ## What it does
+
+  See your Bambu Lab print at a glance. A panda munches bamboo while a stalk grows across the screen and night turns to morning. You see:
+
+  - progress and time left
+  - nozzle and bed temperatures, also while they heat up
+  - layers and speed
+  - what's wrong, in flashing red, when the printer needs you
+
+  It only shows status and never controls the printer. No account and no cloud: everything stays on your home network.
+
+  Tried with a P1S. Not affiliated with or endorsed by Bambu Lab.
+controls:
+  start: Checks the printer again at once.
+  encoder: Flips through time left, temperatures, layer and speed.
+  ok: Stops an error's flashing.
+  back: Quits the app.
+changelog: First release.
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+  - screenshots/front-6.png
+  - screenshots/front-7.png
+back_screenshots:
+  - screenshots/back-2.png
