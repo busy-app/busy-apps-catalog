@@ -1,0 +1,46 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Programistich/busybar-shahed.git
+    commit_sha: 8991e65b716a902b6682143e4fcd1039f38c7b7d  # v0.1.0
+
+category: info-feeds
+
+short_description: Shows when a Shahed drone or another air threat is near you, how far away and in which direction.
+
+description: |-
+  Air threats over Ukraine near your address on your BUSY Bar.
+
+  **Not an official alert system.** The data comes from monitoring channels aggregated by [map.megainet.art](https://map.megainet.art/). It can be late or wrong. Always follow the official air raid alerts.
+
+  ## What you see
+
+  - **Red:** the closest enabled target inside your radius, its distance and compass direction, for example **Shahed** and **3.2km NE**. **x3** at the top right means three targets are inside the radius.
+  - **Green Clear:** nothing enabled inside the radius.
+  - **Offline:** no fresh data for 2 minutes.
+  - **Limit:** the data source rate-limited the bar. Add an API key.
+  - **No address:** the address could not be found. Try a city name or coordinates.
+
+  Targets reported only for a whole region, without a place, are skipped: they have no position to measure a distance to.
+
+  ## Setup
+
+  Open the app settings in the BUSY Bar web interface:
+
+  1. **Address:** a street address or city, or coordinates such as 50.45, 30.52. It is looked up once with OpenStreetMap Nominatim.
+  2. **Radius:** how close a target must be to show up, 5 to 100 km.
+  3. **Target types:** one switch per type: Shahed drones (on by default), recon drones, FPV drones, cruise missiles, ballistic missiles, guided bombs, MiG-31K takeoffs and other targets.
+  4. **API key** (optional): without a key the app refreshes every 5 minutes. A free key from [map.megainet.art/apikey](https://map.megainet.art/apikey/) refreshes every 90 seconds.
+
+  ## Controls
+
+  - **Start** or **OK**: refresh now and read the settings again.
+  - **Back**: leave the app.
+
+changelog: |-
+  First release: the closest air threat near your address, its distance and direction, with a switch for each target type.
+
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
