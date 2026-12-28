@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/kurok/busybar-calendar.git
-    commit_sha: "b815ba6ab75df9f90ae1e737c2dafd4a94bafafd"
+    commit_sha: "b985c01b86c3f0a9046ad95b071b1f84b2f79ddf"
     subdir: app
 category: productivity
 short_description: See CalDAV and ICS meeting reminders on BUSY Bar from a Python companion on your computer.
