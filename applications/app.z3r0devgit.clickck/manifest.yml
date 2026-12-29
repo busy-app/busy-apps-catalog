@@ -1,0 +1,14 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Z3R0devgit/clickck.git
+    commit_sha: 47e4f1d501e6082744231c6f487612d279121b83
+category: games
+short_description: a clicker, yeah its beautiful and satifying
+description: "it can CLICK its satisfying and bold and smooth... go use it \n\ni noticed that the busy bar had no clickers so i set out to make one and ask chatGPT to build it"
+changelog: CLICK CLICK CLICK
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+back_screenshots:
+  - screenshots/back-1.png
