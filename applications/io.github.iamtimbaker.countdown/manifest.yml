@@ -1,0 +1,49 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/IAmTimBaker/busybar-countdown.git
+    commit_sha: cea55984b081fc9eb0960f74189f810e411113d6  # v1.0.0
+
+category: clocks
+
+short_description: A live countdown to any event, with 19 animated themes and a fireworks finish.
+
+description: |
+  Count down to the days you look forward to, second by second, in a scene that suits them.
+
+  **19 themes:** Vacation, Birthday, Work Trip, Album Release Date, Film Release Date, Concert or Show, Wedding or Anniversary, Holiday, Game Day, New Baby, Graduation, Moving Day, Retirement, Race Day, Video Game Release, Product Launch, Deadline, Last Day of School, and Custom for everything else.
+
+  **A finish worth watching:** when the time comes, fireworks go off over your event's name and a message that fits the theme, such as "Happy birthday" or "Bon voyage!". They stay until you set the next event.
+
+  **Settings**
+
+  - Event name: shown above the countdown. A long name scrolls.
+  - Theme: the scene, the colors and the message at the end.
+  - Style: Animated, or Simple for the same picture held still.
+  - Month, day, year and time: when it happens, in your BUSY Bar's time zone.
+
+  Set your event on the BUSY Bar's web page, under Apps. Changes show within 15 seconds.
+
+  The back display shows the days left and the full date. The app needs no account and no computer. It works offline once the BUSY Bar knows the time.
+
+controls:
+  back: Leave the app
+
+changelog: |
+  First version: 19 themes, Animated and Simple styles, and a fireworks finish.
+
+screenshots:
+  - screenshots/birthday.png
+  - screenshots/vacation.png
+  - screenshots/film.png
+  - screenshots/finish.png
+  - screenshots/concert.png
+  - screenshots/album.png
+  - screenshots/holiday.png
+  - screenshots/game_day.png
+  - screenshots/product_launch.png
+  - screenshots/video_game.png
+
+back_screenshots:
+  - screenshots/back.png
+  - screenshots/back_finish.png
