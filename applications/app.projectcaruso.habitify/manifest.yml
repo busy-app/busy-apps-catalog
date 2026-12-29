@@ -1,0 +1,25 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/jcaruso001/habitify.git
+    commit_sha: ab943051a47328877f6f1aa212fb07db5c799820
+category: productivity
+short_description: Today's Habitify habits on your BUSY Bar, with goal progress, one-press check-in and reminders.
+description: |-
+  See today's Habitify habits on your BUSY Bar. The front screen shows each habit with its icon and color, plus a bar for that habit's own goal progress. Press OK or Start to mark the selected habit done, and turn the wheel to move between habits. When a Habitify time reminder is due, the app jumps to that habit and shows a bell, with an optional sound.
+
+  The back screen shows This Week, a 7-day grid for each habit with your best current streak. A short press of Back switches to Today, which shows how many habits are done and lists them with checkboxes and streaks. A long press of Back quits.
+
+  Setup: you need a paid Habitify plan with API access. In the Habitify app, open Settings, then AI & MCP, and generate an API key. Paste it into the app's Habitify API key setting in the BUSY app, then restart the app. Your key stays on your BUSY Bar and is only sent to Habitify's API.
+
+  This is an independent app. It is not made, affiliated with, or endorsed by Habitify.
+changelog: "First release: today's habits with goal progress, one-press check-in, reminders, and This Week and Today views on the back screen."
+screenshots:
+  - screenshots/front-1.png
+  - screenshots/front-2.png
+  - screenshots/front-3.png
+  - screenshots/front-4.png
+  - screenshots/front-5.png
+back_screenshots:
+  - screenshots/back-1.png
+  - screenshots/back-2.png
