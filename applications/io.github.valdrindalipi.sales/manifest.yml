@@ -1,0 +1,19 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/valdrindalipi/shop-sales-busybar.git
+    commit_sha: bf95ca3857bd62956035bf169b4c9aa794581614  # v1.0.0
+category: dev-monitoring
+short_description: "Today's Shopify sales at a glance, and an alert with sound and light for every new order."
+description: "@DESCRIPTION.md"
+controls:
+  start: "Next screen"
+  encoder: "Turn: today, month and number of orders"
+  ok: "Refresh now. Before setup: start the demo. Hold: show a sample order alert"
+  back: "Return to today, then leave the app"
+changelog: "First release: sales today and this month, number of orders, live order alerts, quiet hours and a demo."
+screenshots:
+  - screenshots/today.png
+  - screenshots/order.png
+  - screenshots/month.png
+  - screenshots/orders.png
