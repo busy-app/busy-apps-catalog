@@ -1,0 +1,36 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/MattieTK/busybar-apps.git
+    commit_sha: 8586b592bcb0dfe38528c1ee53bd647620f66a6a
+    subdir: transit
+
+category: info-feeds
+
+short_description: "London departures for up to three stops: Tube, Elizabeth line, Overground, DLR, trams and buses, with walking time."
+
+description: |
+  The next trains and buses from your stops, with each line in its own colour. Tell it how long the walk is, and it greys out what you can't catch and turns green the one to **leave now** for.
+
+  - Up to three stops: Tube, Elizabeth line, Overground, DLR, trams and buses.
+  - Filter by line or direction.
+  - Press **Start** for the state of your lines, with the worst first.
+
+  **Setup:** type the name of a station, or the 5-digit code on a bus stop sign, in the page your bar serves (open its address in a browser, then **Apps**). No account or API key needed. For London only.
+
+  **Privacy:** the stops you enter are only sent to Transport for London. Nothing goes to the author. [Privacy policy](https://github.com/MattieTK/busybar-apps/blob/main/PRIVACY.md).
+
+  Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights 2019. An independent app, not affiliated with or endorsed by TfL.
+
+controls:
+  start: "Line status; press again to close"
+  encoder: "Scroll through departures, or through lines in line status"
+  ok: "Next stop"
+  back: "Exit the app"
+
+changelog: "First release."
+
+screenshots:
+  - catalog/front-1.png
+  - catalog/front-2.png
+  - catalog/front-3.png
