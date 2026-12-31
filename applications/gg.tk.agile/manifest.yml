@@ -1,0 +1,44 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/MattieTK/busybar-apps.git
+    commit_sha: 8586b592bcb0dfe38528c1ee53bd647620f66a6a
+    subdir: agile
+
+category: utilities
+
+short_description: "Octopus Agile electricity prices: what it costs now, what comes next, and the cheapest time to run things."
+
+description: |
+  On the Octopus Agile tariff the price of electricity changes every half hour. This app keeps it on your desk: green when it is cheap, red when it is expensive, with the day's prices as a graph behind the number.
+
+  - **Now:** the price now and the next one. Turn the wheel to walk through the coming half-hours.
+  - **Best:** when to start something that runs for 30 minutes up to 8 hours, and what it will cost on average.
+  - **Day:** the lowest, average and highest price today, and tomorrow once it is published at around 4pm.
+
+  The back display has the exact numbers. Press **Start** on a time to be reminded: the bar chimes when it comes, as long as the app is open. It can also blink the LED when the price goes to zero or gets cheap.
+
+  **Setup:** choose your region from the list, or type your postcode in the page your bar serves (open its address in a browser, then **Apps**). No account or API key needed. It also shows Agile Outgoing (export) and, with a product code, other Octopus tariffs such as Cosy and Go. For Great Britain only.
+
+  **Privacy:** prices come from the public Octopus Energy API. Your postcode is only sent there, and only if you enter it. Nothing goes to the author. [Privacy policy](https://github.com/MattieTK/busybar-apps/blob/main/PRIVACY.md).
+
+  An independent app, not made by or affiliated with Octopus Energy.
+
+controls:
+  start: "Remind me at the time on screen; press again to cancel"
+  encoder: "Step through half-hours, running times, or today and tomorrow"
+  ok: "Next view: Now, Best, Day"
+  back: "Exit the app"
+
+changelog: "First release."
+
+screenshots:
+  - catalog/front-1.png
+  - catalog/front-2.png
+  - catalog/front-3.png
+  - catalog/front-4.png
+
+back_screenshots:
+  - catalog/back-1.png
+  - catalog/back-2.png
+  - catalog/back-3.png
