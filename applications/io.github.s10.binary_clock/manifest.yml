@@ -2,7 +2,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/s10/busybar-binary-clock-js.git
-    commit_sha: 56a3bd8ce303f4f2cd41287756264e25aeb7db2d  # 0.1.0
+    commit_sha: f1e9c946852cad579e058e76941270dac7000b3c  # 0.2.0
 category: clocks
 short_description: The time as columns of binary digits, with a choice of color, bit shape and spacing.
 description: |-
@@ -12,13 +12,13 @@ description: |-
 
   Each column is one decimal digit of the time: two columns for hours, two for minutes and two for seconds. A column has four bits, worth 8, 4, 2 and 1 from top to bottom. Add up the lit bits to get the digit.
 
-  In the first screenshot the columns read 1, 5, 1, 9, 0, 8, which is 15:19:08.
+  In the first screenshot the columns read 1, 5, 2, 3, 2, 5, which is 15:23:25.
 
   ## Settings
 
   - **Color:** green, amber, red, cyan, white or a custom color.
-  - **Bit shape:** square, rectangle, long rectangle or as wide as fits the bar.
-  - **Spacing:** tight, medium or wide.
+  - **Bit shape:** square, rectangle or long rectangle. Long rectangles are wider when seconds are off.
+  - **Column spacing:** tight, medium or loose. With seconds on, long rectangles use medium at most.
   - **Seconds:** on or off.
   - **Time format:** 24-hour or 12-hour. The 12-hour clock has no AM/PM mark.
   - **Change effect:** off, or a short fade when a bit changes.
@@ -26,7 +26,13 @@ description: |-
   The app reads its settings when it starts. Open it again to see a change.
 
   A short press of Back closes the app.
-changelog: First release.
+controls:
+  back: Press to close the app.
+changelog: |-
+  - Long rectangle is the new default bit shape. Long rectangles are wider when seconds are off.
+  - The clock always keeps a margin on the left and right.
+  - "Fill the bar" is removed. If you used it, the clock now shows long rectangles.
+  - "Spacing" is now "Column spacing", and its "Wide" option is now "Loose".
 screenshots:
   - screenshots/1.png
   - screenshots/2.png
